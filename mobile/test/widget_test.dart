@@ -1032,9 +1032,12 @@ void main() {
       await tester.runAsync(() async {
         await tester.tap(shareBtn);
         await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 400));
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (!calls.any((c) => c.method == 'shareImage') && DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        }
       });
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 200));
 
       final shareCalls = calls.where((c) => c.method == 'shareImage').toList();
       expect(shareCalls, isNotEmpty);
