@@ -268,6 +268,240 @@ class WatchDeviceInfo {
       (software == null || software!.isEmpty);
 }
 
+class WatchTelemetrySample {
+  const WatchTelemetrySample({
+    required this.epochSec,
+    this.rtcDriftSec,
+    this.batteryPercent,
+    this.isSyncEvent = false,
+  });
+
+  final int epochSec;
+  final int? rtcDriftSec;
+  final int? batteryPercent;
+  final bool isSyncEvent;
+
+  Map<String, dynamic> toJson() => {
+        't': epochSec,
+        if (rtcDriftSec != null) 'd': rtcDriftSec,
+        if (batteryPercent != null) 'b': batteryPercent,
+        if (isSyncEvent) 's': true,
+      };
+
+  static WatchTelemetrySample? fromJson(Map<String, dynamic> j) {
+    final t = (j['t'] as num?)?.toInt();
+    if (t == null || t <= 0) return null;
+    return WatchTelemetrySample(
+      epochSec: t,
+      rtcDriftSec: (j['d'] as num?)?.toInt(),
+      batteryPercent: (j['b'] as num?)?.toInt(),
+      isSyncEvent: j['s'] == true,
+    );
+  }
+}
+
+class WatchTelemetrySummary {
+  const WatchTelemetrySummary({
+    required this.sampleCount,
+    this.latestDriftSec,
+    this.meanAbsDriftSec,
+    this.dailyRateSecPerDay,
+    this.latestBatteryPercent,
+    this.estimatedDaysRemaining,
+    required this.driftSeries,
+    required this.batterySeries,
+  });
+
+  final int sampleCount;
+  final int? latestDriftSec;
+  final double? meanAbsDriftSec;
+  final double? dailyRateSecPerDay;
+  final int? latestBatteryPercent;
+  final int? estimatedDaysRemaining;
+  final List<int> driftSeries;
+  final List<int> batterySeries;
+
+  static WatchTelemetrySummary compute(List<WatchTelemetrySample> samples) {
+    if (samples.isEmpty) {
+      return const WatchTelemetrySummary(
+        sampleCount: 0,
+        driftSeries: [],
+        batterySeries: [],
+      );
+    }
+    final sorted = List<WatchTelemetrySample>.from(samples)
+      ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
+
+    final driftSamples = sorted.where((s) => s.rtcDriftSec != null).toList();
+    final naturalDrifts = driftSamples.where((s) => !s.isSyncEvent).toList();
+    final batterySamples = sorted.where((s) => s.batteryPercent != null).toList();
+
+    final latestDrift = driftSamples.isNotEmpty ? driftSamples.last.rtcDriftSec : null;
+    final meanSource = naturalDrifts.isNotEmpty ? naturalDrifts : driftSamples;
+    double? meanAbs;
+    if (meanSource.isNotEmpty) {
+      final sum = meanSource.fold<int>(0, (acc, s) => acc + s.rtcDriftSec!.abs());
+      meanAbs = sum / meanSource.length;
+    }
+
+    // Daily rate (s/day) from natural consecutive drift samples separated by >= 6h
+    // with no intervening syncRtc event.
+    double? dailyRate;
+    final rates = <double>[];
+    for (var i = 1; i < sorted.length; i++) {
+      final prev = sorted[i - 1];
+      final cur = sorted[i];
+      if (cur.isSyncEvent || prev.rtcDriftSec == null || cur.rtcDriftSec == null) continue;
+      final dtSec = cur.epochSec - prev.epochSec;
+      if (dtSec < 6 * 3600) continue;
+      final deltaSec = cur.rtcDriftSec! - prev.rtcDriftSec!;
+      rates.add(deltaSec / (dtSec / 86400.0));
+    }
+    if (rates.isNotEmpty) {
+      dailyRate = rates.reduce((a, b) => a + b) / rates.length;
+    }
+
+    final latestBat = batterySamples.isNotEmpty ? batterySamples.last.batteryPercent : null;
+    int? estDays;
+    if (batterySamples.length >= 2 && latestBat != null && latestBat > 0) {
+      final oldest = batterySamples.first;
+      final newest = batterySamples.last;
+      final spanDays = (newest.epochSec - oldest.epochSec) / 86400.0;
+      final dropPct = oldest.batteryPercent! - newest.batteryPercent!;
+      if (spanDays >= 1.0 && dropPct >= 1) {
+        final pctPerDay = dropPct / spanDays;
+        if (pctPerDay > 0) {
+          estDays = (latestBat / pctPerDay).round().clamp(1, 999);
+        }
+      }
+    }
+
+    return WatchTelemetrySummary(
+      sampleCount: sorted.length,
+      latestDriftSec: latestDrift,
+      meanAbsDriftSec: meanAbs,
+      dailyRateSecPerDay: dailyRate,
+      latestBatteryPercent: latestBat,
+      estimatedDaysRemaining: estDays,
+      driftSeries: driftSamples.map((s) => s.rtcDriftSec!).toList(),
+      batterySeries: batterySamples.map((s) => s.batteryPercent!).toList(),
+    );
+  }
+}
+
+class TravelJournalEntry {
+  const TravelJournalEntry({
+    required this.id,
+    required this.epochSec,
+    required this.fromCityIndex,
+    required this.toCityIndex,
+    required this.distanceKm,
+    this.note = '',
+  });
+
+  final String id;
+  final int epochSec;
+  final int fromCityIndex;
+  final int toCityIndex;
+  final int distanceKm;
+  final String note;
+
+  DateTime get dateTime => DateTime.fromMillisecondsSinceEpoch(epochSec * 1000);
+  int get year => dateTime.year;
+
+  TravelJournalEntry copyWith({String? note}) => TravelJournalEntry(
+        id: id,
+        epochSec: epochSec,
+        fromCityIndex: fromCityIndex,
+        toCityIndex: toCityIndex,
+        distanceKm: distanceKm,
+        note: note ?? this.note,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        't': epochSec,
+        'from': fromCityIndex,
+        'to': toCityIndex,
+        'km': distanceKm,
+        if (note.isNotEmpty) 'n': note,
+      };
+
+  static TravelJournalEntry? fromJson(Map<String, dynamic> j) {
+    final id = j['id']?.toString();
+    final t = (j['t'] as num?)?.toInt();
+    final from = (j['from'] as num?)?.toInt();
+    final to = (j['to'] as num?)?.toInt();
+    final km = (j['km'] as num?)?.toInt() ?? 0;
+    if (id == null || id.isEmpty || t == null || t <= 0 || from == null || to == null) {
+      return null;
+    }
+    return TravelJournalEntry(
+      id: id,
+      epochSec: t,
+      fromCityIndex: from,
+      toCityIndex: to,
+      distanceKm: km,
+      note: (j['n']?.toString() ?? '').trim(),
+    );
+  }
+}
+
+class TravelJournalSummary {
+  const TravelJournalSummary({
+    required this.year,
+    required this.entries,
+    required this.uniqueCityIndices,
+    required this.totalDistanceKm,
+    this.mostVisitedCityIndex,
+  });
+
+  /// Null means "All Years".
+  final int? year;
+  final List<TravelJournalEntry> entries;
+  final List<int> uniqueCityIndices;
+  final int totalDistanceKm;
+  final int? mostVisitedCityIndex;
+
+  int get tripCount => entries.length;
+  int get cityCount => uniqueCityIndices.length;
+
+  static TravelJournalSummary compute(List<TravelJournalEntry> all, {int? year}) {
+    final filtered = (year == null
+            ? List<TravelJournalEntry>.from(all)
+            : all.where((e) => e.year == year).toList())
+      ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
+
+    final unique = <int>[];
+    final counts = <int, int>{};
+    var totalKm = 0;
+
+    for (final e in filtered) {
+      totalKm += e.distanceKm;
+      if (!unique.contains(e.fromCityIndex)) unique.add(e.fromCityIndex);
+      if (!unique.contains(e.toCityIndex)) unique.add(e.toCityIndex);
+      counts[e.toCityIndex] = (counts[e.toCityIndex] ?? 0) + 1;
+    }
+
+    int? topCity;
+    var topCount = 0;
+    counts.forEach((cityIdx, c) {
+      if (c > topCount) {
+        topCount = c;
+        topCity = cityIdx;
+      }
+    });
+
+    return TravelJournalSummary(
+      year: year,
+      entries: filtered,
+      uniqueCityIndices: unique,
+      totalDistanceKm: totalKm,
+      mostVisitedCityIndex: topCity,
+    );
+  }
+}
+
 enum NaturalCommandType {
   alarmIn,
   alarmSet,

@@ -9,6 +9,7 @@ import '../../../../data/services/local_prefs_service.dart';
 import '../../../../data/services/moser_ble_service.dart';
 import '../../../../data/services/voice_input_service.dart';
 import '../../../../data/services/widget_bridge_service.dart';
+import '../../../../domain/models/astronomy.dart';
 import '../../../../domain/models/moser_protocol.dart';
 import '../../../../domain/models/watch_models.dart';
 import '../../../core/chime_player.dart';
@@ -81,6 +82,11 @@ class WatchViewModel extends ChangeNotifier {
   bool _soundEnabled = true;
   bool _phoneAlarmNotify = false;
   bool _autoRtcSync = false;
+  bool _autoConnect = true;
+  bool _travelNotify = false;
+  bool _autoConnecting = false;
+  DateTime? _lastAutoConnectAttemptAt;
+  int? _dismissedTravelOffsetMin;
   AiConfig _aiConfig = const AiConfig();
 
   bool _isConnected = false;
@@ -109,6 +115,9 @@ class WatchViewModel extends ChangeNotifier {
   StatusKind _statusKind = StatusKind.idle;
   int _celebrationNonce = 0;
   List<AiLogEntry> _aiHistory = const [];
+  List<WatchTelemetrySample> _telemetry = const [];
+  List<TravelJournalEntry> _travelJournal = const [];
+  bool _useMiles = false;
   bool _isListening = false;
   String _liveTranscript = '';
   double _voiceLevel = 0.0;
@@ -124,6 +133,7 @@ class WatchViewModel extends ChangeNotifier {
   WidgetDeepLinkAction? _pendingWidgetAction;
   int _widgetActionNonce = 0;
 
+  bool get isAutoConnecting => _autoConnecting;
   WidgetDeepLinkAction? get pendingWidgetAction => _pendingWidgetAction;
   int get widgetActionNonce => _widgetActionNonce;
 
@@ -188,7 +198,6 @@ class WatchViewModel extends ChangeNotifier {
             _now.millisecondsSinceEpoch >= _quickOnceTargetEpochSec! * 1000 + 2000) {
           _clearQuickOnceState();
           _widgetBridge.endLiveActivity();
-          _widgetBridge.cancelQuickAlarmNotification();
           _syncWidgetSnapshot();
         }
         notifyListeners();
@@ -232,8 +241,77 @@ class WatchViewModel extends ChangeNotifier {
   bool get soundEnabled => _soundEnabled;
   bool get phoneAlarmNotify => _phoneAlarmNotify;
   bool get autoRtcSync => _autoRtcSync;
+  bool get autoConnect => _autoConnect;
+  bool get travelNotify => _travelNotify;
 
   static const int autoRtcSyncThresholdSec = 2;
+
+  static bool shouldAutoConnect({
+    required bool enabled,
+    required bool isConnected,
+    required bool demoMode,
+    required String? lastWatchId,
+  }) {
+    return enabled && !isConnected && !demoMode && lastWatchId != null && lastWatchId.isNotEmpty;
+  }
+
+  /// Suggests a new Home City when the device's OS timezone UTC offset differs from the
+  /// watch's current active city (zero GPS/location permissions). Comparing UTC offset
+  /// avoids false positives between same-offset cities (e.g. Singapore vs Hong Kong).
+  static GmtCity? computeTravelSuggestion({
+    required bool isConnectedOrDemo,
+    required GmtCity activeCity,
+    required bool isDst,
+    Duration? deviceOffset,
+    String? deviceTzName,
+    DateTime? referenceUtc,
+    int? dismissedOffsetMin,
+  }) {
+    if (!isConnectedOrDemo) return null;
+    final nowLocal = DateTime.now();
+    final targetOffset = deviceOffset ?? nowLocal.timeZoneOffset;
+    if (dismissedOffsetMin != null && dismissedOffsetMin == targetOffset.inMinutes) {
+      return null;
+    }
+    final utc = referenceUtc ?? nowLocal.toUtc();
+    final watchOffsetMin = activeCity.nowInCity(baseUtc: utc, dstEnabled: isDst).timeZoneOffset.inMinutes;
+    if (watchOffsetMin == targetOffset.inMinutes) return null;
+    final suggested = findClosestCityToDevice(
+      offset: targetOffset,
+      timeZoneName: deviceTzName ?? nowLocal.timeZoneName,
+      referenceUtc: utc,
+    );
+    if (suggested.index == activeCity.index) return null;
+    return suggested;
+  }
+
+  GmtCity? get suggestedTravelCity => computeTravelSuggestion(
+        isConnectedOrDemo: _isConnected || _demoMode,
+        activeCity: activeCity,
+        isDst: _isDst,
+        referenceUtc: _now.toUtc(),
+        dismissedOffsetMin: _dismissedTravelOffsetMin,
+      );
+
+  void dismissTravelSuggestion() {
+    _dismissedTravelOffsetMin = DateTime.now().timeZoneOffset.inMinutes;
+    notifyListeners();
+  }
+
+  void refreshDeviceTimezone() {
+    _now = DateTime.now();
+    notifyListeners();
+  }
+
+  Future<void> applyTravelSuggestion({WatchPicker? picker}) async {
+    final target = suggestedTravelCity;
+    if (target == null) return;
+    final rest = _cityIndices.where((i) => i != target.index).toList();
+    _cityIndices = [target.index, ...rest].take(6).toList();
+    _dismissedTravelOffsetMin = null;
+    notifyListeners();
+    await saveCities(picker: picker);
+  }
 
   static bool shouldAutoSyncRtc({
     required bool enabled,
@@ -264,6 +342,138 @@ class WatchViewModel extends ChangeNotifier {
   StatusKind get statusKind => _statusKind;
   int get celebrationNonce => _celebrationNonce;
   List<AiLogEntry> get aiHistory => List.unmodifiable(_aiHistory);
+  List<WatchTelemetrySample> get telemetrySamples => List.unmodifiable(_telemetry);
+  WatchTelemetrySummary get telemetrySummary => WatchTelemetrySummary.compute(_telemetry);
+  List<TravelJournalEntry> get travelJournal => List.unmodifiable(_travelJournal);
+  bool get useMiles => _useMiles;
+
+  List<int> get travelJournalYears {
+    final years = _travelJournal.map((e) => e.year).toSet().toList()..sort((a, b) => b.compareTo(a));
+    final currentYear = _now.year;
+    if (!years.contains(currentYear)) years.insert(0, currentYear);
+    return years;
+  }
+
+  TravelJournalSummary travelJournalSummary({int? year}) =>
+      TravelJournalSummary.compute(_travelJournal, year: year);
+
+  Future<void> setUseMiles(bool value) async {
+    _useMiles = value;
+    await _prefs.setUseMiles(value);
+    notifyListeners();
+  }
+
+  static List<TravelJournalEntry> applyTravelTransition({
+    required List<TravelJournalEntry> existing,
+    required int fromCityIndex,
+    required int toCityIndex,
+    required int nowEpochSec,
+    String note = '',
+  }) {
+    if (fromCityIndex == toCityIndex) return existing;
+    final fromCity = kCityByIndex[fromCityIndex];
+    final toCity = kCityByIndex[toCityIndex];
+    if (fromCity == null || toCity == null) return existing;
+
+    final next = List<TravelJournalEntry>.from(existing);
+    if (next.isNotEmpty) {
+      final last = next.last;
+      // Undo accidental switch back within 10 minutes instead of adding noise.
+      if ((nowEpochSec - last.epochSec).abs() <= 600 &&
+          last.fromCityIndex == toCityIndex &&
+          last.toCityIndex == fromCityIndex) {
+        next.removeLast();
+        return next;
+      }
+      // Deduplicate identical consecutive switch within 10 minutes.
+      if ((nowEpochSec - last.epochSec).abs() <= 600 &&
+          last.fromCityIndex == fromCityIndex &&
+          last.toCityIndex == toCityIndex) {
+        return existing;
+      }
+    }
+
+    final km = AstronomyInfo.distanceKmBetweenCities(fromCity.name, toCity.name);
+    next.add(
+      TravelJournalEntry(
+        id: '${nowEpochSec}_${fromCityIndex}_$toCityIndex',
+        epochSec: nowEpochSec,
+        fromCityIndex: fromCityIndex,
+        toCityIndex: toCityIndex,
+        distanceKm: km,
+        note: note.trim(),
+      ),
+    );
+    if (next.length > 2000) {
+      return next.sublist(next.length - 2000);
+    }
+    return next;
+  }
+
+  Future<void> _recordTravelTransition(int fromCityIndex, int toCityIndex) async {
+    if (_demoMode || fromCityIndex == toCityIndex) return;
+    final updated = applyTravelTransition(
+      existing: _travelJournal,
+      fromCityIndex: fromCityIndex,
+      toCityIndex: toCityIndex,
+      nowEpochSec: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    );
+    _travelJournal = updated;
+    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    notifyListeners();
+  }
+
+  Future<void> addManualTravelEntry({
+    required int fromCityIndex,
+    required int toCityIndex,
+    required DateTime date,
+    String note = '',
+  }) async {
+    if (fromCityIndex == toCityIndex) return;
+    final fromCity = kCityByIndex[fromCityIndex];
+    final toCity = kCityByIndex[toCityIndex];
+    if (fromCity == null || toCity == null) return;
+    final epochSec = date.millisecondsSinceEpoch ~/ 1000;
+    final km = AstronomyInfo.distanceKmBetweenCities(fromCity.name, toCity.name);
+    final next = List<TravelJournalEntry>.from(_travelJournal)
+      ..add(
+        TravelJournalEntry(
+          id: '${epochSec}_${fromCityIndex}_${toCityIndex}_${_travelJournal.length}',
+          epochSec: epochSec,
+          fromCityIndex: fromCityIndex,
+          toCityIndex: toCityIndex,
+          distanceKm: km,
+          note: note.trim(),
+        ),
+      )
+      ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
+    _travelJournal = next.length > 2000 ? next.sublist(next.length - 2000) : next;
+    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    notifyListeners();
+  }
+
+  Future<void> updateTravelEntryNote(String id, String note) async {
+    _travelJournal = _travelJournal
+        .map((e) => e.id == id ? e.copyWith(note: note.trim()) : e)
+        .toList();
+    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    notifyListeners();
+  }
+
+  Future<void> deleteTravelEntry(String id) async {
+    _travelJournal = _travelJournal.where((e) => e.id != id).toList();
+    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    notifyListeners();
+  }
+
+  Future<void> clearTravelJournal() async {
+    _travelJournal = const [];
+    await _prefs.setTravelJournal(const []);
+    notifyListeners();
+  }
+
+  Future<bool> shareJourneyCardImage(Uint8List bytes, String filename) =>
+      _widgetBridge.shareImageBytes(bytes: bytes, filename: filename);
   bool get isListening => _isListening;
   String get liveTranscript => _liveTranscript;
   double get voiceLevel => _voiceLevel;
@@ -303,6 +513,8 @@ class WatchViewModel extends ChangeNotifier {
     _soundEnabled = await _prefs.getSoundEnabled();
     _phoneAlarmNotify = await _prefs.getPhoneAlarmNotify();
     _autoRtcSync = await _prefs.getAutoRtcSync();
+    _autoConnect = await _prefs.getAutoConnect();
+    _travelNotify = await _prefs.getTravelNotify();
     _is24h = await _prefs.getIs24h();
     _isDst = await _prefs.getIsDst();
     _aiConfig = await _prefs.getAiConfig();
@@ -316,6 +528,17 @@ class WatchViewModel extends ChangeNotifier {
     }
     final savedHist = await _prefs.getAiHistory();
     _aiHistory = savedHist.map(AiLogEntry.fromJson).where((e) => e.query.isNotEmpty).toList();
+    final savedTelemetry = await _prefs.getWatchTelemetry();
+    _telemetry = savedTelemetry
+        .map(WatchTelemetrySample.fromJson)
+        .whereType<WatchTelemetrySample>()
+        .toList();
+    final savedJournal = await _prefs.getTravelJournal();
+    _travelJournal = savedJournal
+        .map(TravelJournalEntry.fromJson)
+        .whereType<TravelJournalEntry>()
+        .toList();
+    _useMiles = await _prefs.getUseMiles();
     final savedLang = await _prefs.getLang();
     if (savedLang != null && AppStrings.supportedCodes.contains(savedLang)) {
       _langCode = savedLang;
@@ -334,7 +557,6 @@ class WatchViewModel extends ChangeNotifier {
           _now.millisecondsSinceEpoch >= _quickOnceTargetEpochSec! * 1000 + 2000) {
         _clearQuickOnceState();
         _widgetBridge.endLiveActivity();
-        _widgetBridge.cancelQuickAlarmNotification();
         _syncWidgetSnapshot();
       }
       notifyListeners();
@@ -372,8 +594,12 @@ class WatchViewModel extends ChangeNotifier {
         }
       },
     );
+    await _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
     _syncWidgetSnapshot();
     notifyListeners();
+    if (_onboardingDone) {
+      unawaited(trySilentAutoConnect());
+    }
   }
 
   @override
@@ -397,6 +623,7 @@ class WatchViewModel extends ChangeNotifier {
     _voiceLangOverride = null;
     _prefs.setLang(code);
     _prefs.setVoiceLang(null);
+    _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
     if (!_isConnected) {
       _statusMessage = strings.ready;
       _statusKind = StatusKind.idle;
@@ -443,6 +670,141 @@ class WatchViewModel extends ChangeNotifier {
     notifyListeners();
     if (_isConnected && shouldAutoSyncRtc(enabled: enabled, driftSec: _watchStatus?.rtcDriftSec)) {
       await syncRtc(picker: picker);
+    }
+  }
+
+  Future<void> setAutoConnect(bool enabled) async {
+    _autoConnect = enabled;
+    await _prefs.setAutoConnect(enabled);
+    notifyListeners();
+    if (enabled) {
+      await trySilentAutoConnect();
+    }
+  }
+
+  Future<void> setTravelNotify(bool enabled) async {
+    if (enabled) {
+      final granted = await _widgetBridge.requestNotificationPermission();
+      _travelNotify = granted;
+      await _prefs.setTravelNotify(granted);
+    } else {
+      _travelNotify = false;
+      await _prefs.setTravelNotify(false);
+    }
+    await _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
+    notifyListeners();
+  }
+
+  /// Silently reconnects to the previously paired watch (`_lastWatchId`) on app launch
+  /// or foreground resume. Never runs a full BLE scan, never pops a picker or error toast
+  /// when the watch is out of range, and enforces a 5s cooldown between attempts.
+  Future<void> clearTelemetry() async {
+    _telemetry = const [];
+    await _prefs.setWatchTelemetry(const []);
+    notifyListeners();
+  }
+
+  void _recordTelemetry({
+    int? rtcDriftSec,
+    int? batteryPercent,
+    bool isSyncEvent = false,
+  }) {
+    if (_demoMode) return;
+    if (rtcDriftSec == null && batteryPercent == null) return;
+    final nowSec = DateTime.now().toUtc().millisecondsSinceEpoch ~/ 1000;
+    if (!isSyncEvent && _telemetry.isNotEmpty) {
+      final last = _telemetry.last;
+      if (nowSec - last.epochSec < 600 &&
+          last.rtcDriftSec == rtcDriftSec &&
+          last.batteryPercent == batteryPercent) {
+        return;
+      }
+    }
+    final next = [
+      ..._telemetry,
+      WatchTelemetrySample(
+        epochSec: nowSec,
+        rtcDriftSec: rtcDriftSec,
+        batteryPercent: batteryPercent,
+        isSyncEvent: isSyncEvent,
+      ),
+    ];
+    _telemetry = next.length > 90 ? next.sublist(next.length - 90) : next;
+    _prefs.setWatchTelemetry(_telemetry.map((e) => e.toJson()).toList());
+  }
+
+  Future<void> trySilentAutoConnect() async {
+    if (!shouldAutoConnect(
+      enabled: _autoConnect,
+      isConnected: _isConnected || _ble.isConnected,
+      demoMode: _demoMode,
+      lastWatchId: _lastWatchId,
+    )) {
+      return;
+    }
+    if (_autoConnecting) return;
+    final now = DateTime.now();
+    if (_lastAutoConnectAttemptAt != null &&
+        now.difference(_lastAutoConnectAttemptAt!) < const Duration(seconds: 5)) {
+      return;
+    }
+    _autoConnecting = true;
+    _lastAutoConnectAttemptAt = now;
+    notifyListeners();
+    try {
+      final dev = await _ble.tryFastDirectDevice(_lastWatchId!);
+      if (dev == null) return;
+      await _ble.connectAndAuth(
+        device: dev,
+        userId: _userId,
+        onStep: (_) {},
+        handshakeTimeoutMsg: strings.errHandshakeTimeout,
+        authErrBuilder: strings.errAuth,
+      );
+      if (!_ble.isConnected) return;
+      _isConnected = true;
+      _battery = await _ble.readBattery();
+      final initialStatus = await _ble.readWatchStatus();
+      _applyStatus(initialStatus);
+      _recordTelemetry(
+        rtcDriftSec: initialStatus.rtcDriftSec,
+        batteryPercent: _battery,
+      );
+      final alarms = await _ble.readAlarms();
+      _applyAlarms(alarms);
+      try {
+        _deviceInfo = await _ble.readDeviceInfo();
+      } catch (_) {}
+      int? autoSyncedFromDrift;
+      if (shouldAutoSyncRtc(enabled: _autoRtcSync, driftSec: initialStatus.rtcDriftSec)) {
+        try {
+          autoSyncedFromDrift = initialStatus.rtcDriftSec;
+          _applyStatus(await _ble.syncRtc());
+        } catch (_) {
+          autoSyncedFromDrift = null;
+        }
+      }
+      if (autoSyncedFromDrift != null) {
+        _recordTelemetry(
+          rtcDriftSec: _watchStatus?.rtcDriftSec ?? 0,
+          batteryPercent: _battery,
+          isSyncEvent: true,
+        );
+        _setStatus(strings.msgAutoRtcOk(autoSyncedFromDrift), StatusKind.ok, celebrate: true);
+      } else {
+        _setStatus(strings.msgConnected(_ble.deviceName), StatusKind.ok);
+      }
+    } catch (_) {
+      // Silent failure when watch is out of range or Bluetooth is off.
+      _isConnected = _ble.isConnected;
+      if (!_isConnected) {
+        _statusKind = StatusKind.idle;
+        _statusMessage = strings.ready;
+        notifyListeners();
+      }
+    } finally {
+      _autoConnecting = false;
+      notifyListeners();
     }
   }
 
@@ -572,6 +934,14 @@ class WatchViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _setCaughtError(Object error) {
+    if (MoserBleService.isBluetoothOffError(error)) {
+      _setStatus(strings.errBluetoothOff, StatusKind.error);
+      return;
+    }
+    _setStatus('${strings.errPrefix}: $error', StatusKind.error);
+  }
+
   void _setStatus(String msg, StatusKind kind, {bool celebrate = false}) {
     _toastTimer?.cancel();
     _statusMessage = msg;
@@ -673,6 +1043,8 @@ class WatchViewModel extends ChangeNotifier {
       rethrow;
     }
 
+    if (!_ble.isConnected) return false;
+
     _isConnected = true;
     final idStr = chosenDevice.remoteId.str;
     if (_lastWatchId != idStr) {
@@ -735,9 +1107,13 @@ class WatchViewModel extends ChangeNotifier {
       _editMask = cur.repeatMask;
       _editEnabled = cur.enabled;
       if (!_alarms[1].enabled && _quickOnceTargetEpochSec != null) {
+        final beforeRing =
+            DateTime.now().millisecondsSinceEpoch < _quickOnceTargetEpochSec! * 1000;
         _clearQuickOnceState();
         _widgetBridge.endLiveActivity();
-        _widgetBridge.cancelQuickAlarmNotification();
+        if (beforeRing) {
+          _widgetBridge.cancelQuickAlarmNotification();
+        }
       }
       _syncWidgetSnapshot();
     }
@@ -795,6 +1171,10 @@ class WatchViewModel extends ChangeNotifier {
       _battery = await _ble.readBattery();
       final initialStatus = await _ble.readWatchStatus();
       _applyStatus(initialStatus);
+      _recordTelemetry(
+        rtcDriftSec: initialStatus.rtcDriftSec,
+        batteryPercent: _battery,
+      );
       var alarms = await _ble.readAlarms();
       _applyAlarms(alarms);
       try {
@@ -835,13 +1215,18 @@ class WatchViewModel extends ChangeNotifier {
         }
       }
       if (autoSyncedFromDrift != null) {
+        _recordTelemetry(
+          rtcDriftSec: _watchStatus?.rtcDriftSec ?? 0,
+          batteryPercent: _battery,
+          isSyncEvent: true,
+        );
         _setStatus(strings.msgAutoRtcOk(autoSyncedFromDrift), StatusKind.ok, celebrate: true);
       } else {
         _setStatus(strings.msgConnected(_ble.deviceName), StatusKind.ok);
       }
     } catch (e) {
       _isConnected = _ble.isConnected;
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1005,7 +1390,7 @@ class WatchViewModel extends ChangeNotifier {
       _syncWidgetSnapshot();
       _setStatus(strings.msgAlarmInOk(hhmm, minutes), StatusKind.ok, celebrate: true);
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1038,7 +1423,7 @@ class WatchViewModel extends ChangeNotifier {
       if (_selectedAlarmSlot == 2) await _prefs.setQuickOneShotMeta(null);
       _setStatus(strings.msgAlarmSaveOk(_selectedAlarmSlot, hhmm, _editEnabled), StatusKind.ok, celebrate: true);
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1078,7 +1463,7 @@ class WatchViewModel extends ChangeNotifier {
         celebrate: true,
       );
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1106,11 +1491,12 @@ class WatchViewModel extends ChangeNotifier {
       if (slot == 2) await _prefs.setQuickOneShotMeta(null);
       _setStatus(strings.msgAlarmOffOk(slot), StatusKind.ok, celebrate: true);
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
   Future<void> saveCities({WatchPicker? picker}) async {
+    final prevHomeIdx = _watchStatus?.homeCity?.index ?? _watchStatus?.activeCity?.index;
     _setStatus(strings.msgCitiesBusy, StatusKind.busy);
     if (_demoMode) {
       await Future<void>.delayed(const Duration(milliseconds: 160));
@@ -1121,9 +1507,12 @@ class WatchViewModel extends ChangeNotifier {
     try {
       if (!await _ensureConnected(picker)) return;
       _applyStatus(await _ble.writeCities(_cityIndices), forceWidgetReload: true);
+      if (prevHomeIdx != null && _cityIndices.isNotEmpty && prevHomeIdx != _cityIndices.first) {
+        unawaited(_recordTravelTransition(prevHomeIdx, _cityIndices.first));
+      }
       _setStatus(strings.msgCitiesOk, StatusKind.ok, celebrate: true);
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1165,7 +1554,7 @@ class WatchViewModel extends ChangeNotifier {
       } else {
         _isDst = prevVal;
       }
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1179,10 +1568,16 @@ class WatchViewModel extends ChangeNotifier {
     }
     try {
       if (!await _ensureConnected(picker)) return;
-      _applyStatus(await _ble.syncRtc());
+      final synced = await _ble.syncRtc();
+      _applyStatus(synced);
+      _recordTelemetry(
+        rtcDriftSec: synced.rtcDriftSec ?? 0,
+        batteryPercent: _battery,
+        isSyncEvent: true,
+      );
       _setStatus(strings.msgRtcOk, StatusKind.ok, celebrate: true);
     } catch (e) {
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 
@@ -1244,7 +1639,7 @@ class WatchViewModel extends ChangeNotifier {
       _isListening = false;
       _liveTranscript = '';
       _voiceLevel = 0.0;
-      _setStatus('${strings.errPrefix}: $e', StatusKind.error);
+      _setCaughtError(e);
     }
   }
 

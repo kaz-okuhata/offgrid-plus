@@ -19,8 +19,10 @@ import '../../../core/solar_horizon.dart';
 import '../../../core/theme.dart';
 import '../../../core/voice_wave.dart';
 import '../view_models/watch_view_model.dart';
+import 'widgets/chronometer_telemetry_card.dart';
 import 'widgets/device_info_card.dart';
 import 'widgets/tip_jar_card.dart';
+import 'widgets/travel_journal_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.vm});
@@ -31,7 +33,8 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   int _tabIndex = 0;
   bool _gmtEditMode = false;
   bool _editingUid = false;
@@ -59,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pageController = PageController(initialPage: _tabIndex);
     _flashController = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
     _uidController.text = widget.vm.userId.toString();
@@ -208,7 +212,19 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state == AppLifecycleState.resumed) {
+      widget.vm.refreshDeviceTimezone();
+      if (!widget.vm.needsOnboarding) {
+        widget.vm.trySilentAutoConnect();
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.vm.removeListener(_onVmChanged);
     _flashController.dispose();
     _uidController.dispose();
@@ -451,12 +467,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     ? '• 開発者によるデータ収集・トラッキング・広告は一切ありません。\n'
                         '• 設定・履歴・API キーはすべて端末内（Keychain / Keystore）にのみ保存されます。\n'
                         '• AI アシスタントを有効にした場合、入力した指示テキストのみが選択した AI プロバイダー（OpenAI / Gemini / Claude / Custom）へ直接送信されます。\n'
-                        '• 任意のアプリ内 Tip Jar 決済は Apple App Store 経由で処理され、開発者が決済情報を受け取ることはありません。\n'
+                        '• 任意のアプリ内 Tip Jar 決済は App Store または Google Play 経由で処理され、開発者が決済情報を受け取ることはありません。\n'
                         '• 本アプリは個人開発の非公式アプリ（AGPL-3.0 ライセンス・無保証）であり、時計メーカーとは一切関係ありません。'
                     : '• Zero developer data collection, analytics, or tracking.\n'
                         '• All preferences and API keys are stored strictly on-device (Keychain / Keystore).\n'
                         '• When BYOK AI is enabled, only your command text is sent directly to your chosen AI provider (OpenAI / Gemini / Claude / Custom).\n'
-                        '• Optional In-App Tip Jar payments are processed exclusively by Apple through the App Store; the developer never receives payment details.\n'
+                        '• Optional In-App Tip Jar payments are processed by the App Store or Google Play; the developer never receives payment details.\n'
                         '• Unofficial personal project under the AGPL-3.0 License (AS IS), unaffiliated with any watch manufacturer.',
                 style: const TextStyle(fontSize: 12.5, color: MoserPalette.muted, height: 1.55),
               ),
@@ -788,6 +804,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
                                   children: [
+                                    _buildTravelSuggestionBanner(vm, s, p),
                                     if (pageIndex == 0)
                                       _buildHeroDialCard(vm, s, p)
                                     else
@@ -973,6 +990,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   Widget _buildTopBar(WatchViewModel vm, AppStrings s, MoserPalette p) {
+    final reconnecting = vm.isAutoConnecting && !vm.isConnected;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -990,13 +1008,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           ],
         ),
         Flexible(
-          child: Container(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 240),
             decoration: BoxDecoration(
-              color: vm.isConnected ? p.accentSoft : MoserPalette.danger.withValues(alpha: 0.16),
+              color: (vm.isConnected || reconnecting)
+                  ? p.accentSoft
+                  : MoserPalette.danger.withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(999),
               border: Border.all(
-                color: vm.isConnected
-                    ? p.accent.withValues(alpha: 0.48)
+                color: (vm.isConnected || reconnecting)
+                    ? p.accent.withValues(alpha: reconnecting ? 0.56 : 0.48)
                     : MoserPalette.danger.withValues(alpha: 0.62),
               ),
             ),
@@ -1013,76 +1034,100 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 12,
-                        vertical: vm.isConnected ? 8 : 6,
+                        vertical: (vm.isConnected || reconnecting) ? 8 : 6,
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Container(
-                            width: 7,
-                            height: 7,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: vm.isConnected ? p.accent : MoserPalette.danger,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: (vm.isConnected ? p.accent : MoserPalette.danger).withValues(alpha: 0.75),
-                                  blurRadius: 6,
-                                ),
-                              ],
+                          if (reconnecting) ...[
+                            SizedBox(
+                              width: 11,
+                              height: 11,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.6,
+                                color: p.accent,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 6),
-                          if (vm.isConnected)
+                            const SizedBox(width: 7),
                             Flexible(
                               child: Text(
-                                vm.isDemoMode ? 'DEMO' : s.watchConnected,
+                                s.reconnecting,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 0.6,
                                   color: p.accent,
                                 ),
                               ),
-                            )
-                          else ...[
-                            MoserIcon(
-                              MoserSvgs.ble,
-                              size: 13.5,
-                              color: MoserPalette.danger,
                             ),
-                            const SizedBox(width: 6),
-                            Flexible(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    s.watchDisconnected,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 8.5,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 0.5,
-                                      height: 1.05,
-                                      color: MoserPalette.danger.withValues(alpha: 0.9),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 1.5),
-                                  Text(
-                                    s.tapToConnect,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w800,
-                                      height: 1.1,
-                                      color: MoserPalette.text,
-                                    ),
+                          ] else ...[
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: vm.isConnected ? p.accent : MoserPalette.danger,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: (vm.isConnected ? p.accent : MoserPalette.danger).withValues(alpha: 0.75),
+                                    blurRadius: 6,
                                   ),
                                 ],
                               ),
                             ),
+                            const SizedBox(width: 6),
+                            if (vm.isConnected)
+                              Flexible(
+                                child: Text(
+                                  vm.isDemoMode ? 'DEMO' : s.watchConnected,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.6,
+                                    color: p.accent,
+                                  ),
+                                ),
+                              )
+                            else ...[
+                              MoserIcon(
+                                MoserSvgs.ble,
+                                size: 13.5,
+                                color: MoserPalette.danger,
+                              ),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      s.watchDisconnected,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 8.5,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 0.5,
+                                        height: 1.05,
+                                        color: MoserPalette.danger.withValues(alpha: 0.9),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 1.5),
+                                    Text(
+                                      s.tapToConnect,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        height: 1.1,
+                                        color: MoserPalette.text,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ],
                         ],
                       ),
@@ -1218,9 +1263,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final a1 = vm.alarms[0];
     final a2 = vm.alarms[1];
     final astro = AstronomyInfo.compute(cityName: vm.activeCity.name, cityLocalTime: dt);
+    final reconnecting = vm.isAutoConnecting && !vm.isConnected;
     final cityLabel = vm.isDemoMode
         ? '● DEMO · ${vm.activeCity.name}'
-        : (vm.isConnected ? '● ${vm.activeCity.name}' : s.disconnected);
+        : (vm.isConnected
+            ? '● ${vm.activeCity.name}'
+            : (reconnecting ? s.findingWatch : s.disconnected));
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
@@ -1259,25 +1307,50 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         children: [
           Row(
             children: [
-              FumeDial(time: dt, palette: p, size: 114),
+              _BreathingDialAura(
+                active: reconnecting,
+                accent: p.accent,
+                size: 114,
+                child: FumeDial(time: dt, palette: p, size: 114),
+              ),
               const SizedBox(width: 18),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 240),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(
-                        color: vm.isConnected ? p.accentSoft : MoserPalette.card2,
+                        color: (vm.isConnected || reconnecting) ? p.accentSoft : MoserPalette.card2,
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: Text(
-                        cityLabel,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: vm.isConnected ? p.accent : MoserPalette.muted,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (reconnecting) ...[
+                            SizedBox(
+                              width: 9,
+                              height: 9,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.4,
+                                color: p.accent,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Flexible(
+                            child: Text(
+                              cityLabel,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: (vm.isConnected || reconnecting) ? p.accent : MoserPalette.muted,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1661,6 +1734,140 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTravelSuggestionBanner(WatchViewModel vm, AppStrings s, MoserPalette p) {
+    final suggested = vm.suggestedTravelCity;
+    if (suggested == null) return const SizedBox.shrink();
+
+    final fromCity = vm.activeCity.name;
+    final toCity = suggested.name;
+    final toOffset = suggested.utcOffsetLabel(dstEnabled: vm.isDst);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        key: const ValueKey('travel-suggestion-banner'),
+        padding: const EdgeInsets.fromLTRB(15, 13, 12, 13),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              p.accent.withValues(alpha: 0.24),
+              p.dial2.withValues(alpha: 0.94),
+              MoserPalette.card,
+            ],
+          ),
+          border: Border.all(color: p.accent.withValues(alpha: 0.82), width: 1.4),
+          boxShadow: [
+            BoxShadow(
+              color: p.accent.withValues(alpha: 0.28),
+              blurRadius: 20,
+              spreadRadius: 0,
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: p.accent.withValues(alpha: 0.22),
+                    border: Border.all(color: p.accent.withValues(alpha: 0.75), width: 1.0),
+                    boxShadow: [
+                      BoxShadow(color: p.accent.withValues(alpha: 0.45), blurRadius: 8),
+                    ],
+                  ),
+                  alignment: Alignment.center,
+                  child: MoserIcon(MoserSvgs.globe, size: 16, color: p.accent),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        s.travelDetectedTag,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.1,
+                          color: p.accent,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          '$fromCity  →  $toCity ($toOffset)',
+                          style: const TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w800,
+                            color: MoserPalette.text,
+                          ),
+                          maxLines: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  key: const ValueKey('travel-suggestion-dismiss'),
+                  onPressed: vm.dismissTravelSuggestion,
+                  icon: const Icon(Icons.close, size: 17, color: MoserPalette.muted),
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+                ),
+              ],
+            ),
+            const SizedBox(height: 11),
+            GestureDetector(
+              key: const ValueKey('travel-suggestion-apply'),
+              onTap: () => vm.applyTravelSuggestion(picker: _pickWatchDialog),
+              child: Container(
+                height: 38,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [p.accent, p.accent2],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: p.accent.withValues(alpha: 0.38),
+                      blurRadius: 10,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  '${s.travelApplyBtn} · $toCity',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.4,
+                    color: MoserPalette.bg,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -2397,7 +2604,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ],
             const SizedBox(height: 12),
             for (var slotIdx = 0; slotIdx < vm.cityIndices.length; slotIdx++)
-              _buildCityRow(vm, slotIdx, p),
+              _buildCityRow(vm, slotIdx, s, p),
             if (_gmtEditMode) ...[
               const SizedBox(height: 8),
               Row(
@@ -2423,18 +2630,81 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ],
             const SizedBox(height: 10),
             Text(s.gmtHint, style: const TextStyle(fontSize: 11.5, color: MoserPalette.muted, height: 1.5)),
+            const SizedBox(height: 14),
+            _buildWatchPassportBanner(vm, s, p),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCityRow(WatchViewModel vm, int slotIdx, MoserPalette p) {
+  Widget _buildWatchPassportBanner(WatchViewModel vm, AppStrings s, MoserPalette p) {
+    final summary = vm.travelJournalSummary(year: DateTime.now().year);
+    final distText = AstronomyInfo.formatDistance(summary.totalDistanceKm, useMiles: vm.useMiles);
+    return InkWell(
+      key: const Key('watch-passport-open-btn'),
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => TravelJournalSheet.show(context, vm: vm, strings: s, palette: p),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              p.dial2.withValues(alpha: 0.85),
+              MoserPalette.card2,
+            ],
+          ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: p.accent.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: p.accentSoft,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(Icons.flight_takeoff_rounded, size: 18, color: p.accent),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.journalTitle, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 2),
+                  Text(
+                    summary.tripCount > 0
+                        ? '${DateTime.now().year} · ${summary.cityCount} ${s.journalCitiesLbl} · $distText'
+                        : s.journalSubtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: MoserPalette.muted,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: p.accent, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCityRow(WatchViewModel vm, int slotIdx, AppStrings s, MoserPalette p) {
     final cityIdx = vm.cityIndices[slotIdx];
     final info = kCityByIndex[cityIdx] ?? kGmtCities[31];
     final dt = info.nowInCity(dstEnabled: vm.isDst);
     final hhmm = vm.formatTime(dt.hour, dt.minute);
-    final isDay = dt.hour >= 6 && dt.hour < 18;
+    final astro = AstronomyInfo.compute(cityName: info.name, cityLocalTime: dt);
+    final isDay = astro.isDaytime;
+    final isBusinessHours = dt.hour >= 9 && dt.hour < 18;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -2474,6 +2744,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         MoserIcon(isDay ? MoserSvgs.sun : MoserSvgs.moon, size: 14, color: isDay ? MoserPalette.warn : const Color(0xFF93C5FD)),
                         const SizedBox(width: 5),
                         Text(info.utcOffsetLabel(dstEnabled: vm.isDst), style: const TextStyle(fontSize: 12, color: MoserPalette.muted)),
+                        if (isBusinessHours) ...[
+                          const SizedBox(width: 8),
+                          Container(
+                            width: 6,
+                            height: 6,
+                            decoration: const BoxDecoration(
+                              color: MoserPalette.emerald,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            s.gmtBusinessHours,
+                            style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: MoserPalette.emerald),
+                          ),
+                        ],
                       ],
                     ),
                   ],
@@ -2665,7 +2951,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     onChanged: vm.setSoundEnabled,
                   ),
                 ),
-                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) ...[
+                if (!kIsWeb &&
+                    (defaultTargetPlatform == TargetPlatform.iOS ||
+                        defaultTargetPlatform == TargetPlatform.android)) ...[
                   const Divider(color: MoserPalette.border),
                   _prefRow(
                     icon: MoserSvgs.alarmTab,
@@ -2744,12 +3032,45 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     onChanged: (v) => vm.setAutoRtcSync(v, picker: _pickWatchDialog),
                   ),
                 ),
+                const Divider(color: MoserPalette.border),
+                _prefRow(
+                  icon: MoserSvgs.ble,
+                  title: s.prefAutoConnect,
+                  subtitle: s.prefAutoConnectSub,
+                  p: p,
+                  trailing: _buildMoserSwitch(
+                    key: const ValueKey('pref-auto-connect-switch'),
+                    value: vm.autoConnect,
+                    accent: p.accent,
+                    onChanged: (v) => vm.setAutoConnect(v),
+                  ),
+                ),
+                const Divider(color: MoserPalette.border),
+                _prefRow(
+                  icon: MoserSvgs.globe,
+                  title: s.prefTravelNotify,
+                  subtitle: s.prefTravelNotifySub,
+                  p: p,
+                  trailing: _buildMoserSwitch(
+                    key: const ValueKey('pref-travel-notify-switch'),
+                    value: vm.travelNotify,
+                    accent: p.accent,
+                    onChanged: (v) => vm.setTravelNotify(v),
+                  ),
+                ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 12),
         _buildAiSettingsCard(vm, s, p),
+        const SizedBox(height: 12),
+        ChronometerTelemetryCard(
+          summary: vm.telemetrySummary,
+          strings: s,
+          palette: p,
+          onClear: vm.clearTelemetry,
+        ),
         const SizedBox(height: 12),
         DeviceInfoCard(info: vm.deviceInfo, strings: s, palette: p),
         const SizedBox(height: 12),
@@ -2902,7 +3223,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Off-Grid+ (Mobile) · v1.1.0',
+              'Off-Grid+ (Mobile) · v1.1.1',
               style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
             ),
             const Text(' · ', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
@@ -3264,6 +3585,82 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           trailing,
         ],
       ),
+    );
+  }
+}
+
+class _BreathingDialAura extends StatefulWidget {
+  const _BreathingDialAura({
+    required this.active,
+    required this.accent,
+    required this.size,
+    required this.child,
+  });
+
+  final bool active;
+  final Color accent;
+  final double size;
+  final Widget child;
+
+  @override
+  State<_BreathingDialAura> createState() => _BreathingDialAuraState();
+}
+
+class _BreathingDialAuraState extends State<_BreathingDialAura>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
+    if (widget.active) {
+      _ctrl.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _BreathingDialAura oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !_ctrl.isAnimating) {
+      _ctrl.repeat(reverse: true);
+    } else if (!widget.active && _ctrl.isAnimating) {
+      _ctrl.stop();
+      _ctrl.value = 0.0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.active) return widget.child;
+    return AnimatedBuilder(
+      animation: _ctrl,
+      builder: (_, child) {
+        final t = Curves.easeInOut.transform(_ctrl.value);
+        return Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: widget.accent.withValues(alpha: 0.14 + 0.28 * t),
+                blurRadius: 16 + 14 * t,
+                spreadRadius: 1 + 4 * t,
+              ),
+            ],
+          ),
+          child: child,
+        );
+      },
+      child: widget.child,
     );
   }
 }

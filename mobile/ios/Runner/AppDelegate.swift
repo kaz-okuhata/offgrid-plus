@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreLocation
 import Flutter
 import Speech
 import StoreKit
@@ -10,7 +11,7 @@ import ActivityKit
 #endif
 
 @main
-@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, CLLocationManagerDelegate {
   private static weak var sharedInstance: AppDelegate?
   private static var pendingDeepLinkURL: String?
   private static var isFlutterWidgetBridgeReady = false
@@ -32,6 +33,7 @@ import ActivityKit
   private var pendingResult: FlutterResult?
   private var latestTranscript: String = ""
   private var lastLevelTime: TimeInterval = 0
+  private var travelLocationManager: CLLocationManager?
 
   override func application(
     _ application: UIApplication,
@@ -39,6 +41,19 @@ import ActivityKit
   ) -> Bool {
     AppDelegate.sharedInstance = self
     UNUserNotificationCenter.current().delegate = self
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(handleSystemTimeZoneDidChange),
+      name: NSNotification.Name.NSSystemTimeZoneDidChange,
+      object: nil
+    )
+    if let defaults = OffGridAppGroup.userDefaults,
+       defaults.bool(forKey: AppDelegate.travelNotifyEnabledKey) {
+      self.startTravelLocationMonitoringIfAuthorized()
+      if launchOptions?[.location] != nil {
+        AppDelegate.checkAndNotifyTimezoneChange(allowOnlyStrictlyBackground: false)
+      }
+    }
     AppDelegate.endExpiredLiveActivitiesIfNeeded()
     if let url = launchOptions?[.url] as? URL {
       AppDelegate.handleIncomingDeepLink(url)
@@ -151,6 +166,20 @@ import ActivityKit
       case "cancelQuickAlarmNotification":
         self.cancelQuickAlarmNotification()
         result(true)
+      case "setTravelNotifyConfig":
+        let args = (call.arguments as? [String: Any]) ?? [:]
+        let enabled = (args["enabled"] as? Bool) ?? false
+        let lang = (args["lang"] as? String) ?? "en"
+        self.setTravelNotifyConfig(enabled: enabled, lang: lang)
+        result(true)
+      case "shareImage":
+        let args = (call.arguments as? [String: Any]) ?? [:]
+        guard let typed = args["bytes"] as? FlutterStandardTypedData else {
+          result(false)
+          return
+        }
+        let filename = (args["filename"] as? String) ?? "offgrid-journey.png"
+        self.presentImageShareSheet(data: typed.data, filename: filename, result: result)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -422,6 +451,71 @@ import ActivityKit
   // MARK: - Local Quick Alarm Notification (Optional, Default OFF)
 
   private static let quickAlarmNotificationId = "offgrid_quick_alarm_2"
+  private static let travelTimezoneNotificationId = "offgrid_travel_tz_notice"
+  private static let travelNotifyEnabledKey = "offgrid_travel_notify_enabled"
+  private static let travelNotifyLangKey = "offgrid_travel_notify_lang"
+  private static let travelLastNotifiedOffsetKey = "offgrid_travel_last_notified_offset"
+
+  private func ensureTravelLocationManager() -> CLLocationManager {
+    if let existing = travelLocationManager {
+      return existing
+    }
+    let mgr = CLLocationManager()
+    mgr.delegate = self
+    mgr.allowsBackgroundLocationUpdates = true
+    mgr.pausesLocationUpdatesAutomatically = true
+    travelLocationManager = mgr
+    return mgr
+  }
+
+  private func startTravelLocationMonitoringIfAuthorized() {
+    guard CLLocationManager.significantLocationChangeMonitoringAvailable() else { return }
+    let mgr = ensureTravelLocationManager()
+    let status = mgr.authorizationStatus
+    if status == .authorizedAlways || status == .authorizedWhenInUse {
+      mgr.startMonitoringSignificantLocationChanges()
+    }
+  }
+
+  private func requestTravelLocationAuthorizationAndStart() {
+    guard CLLocationManager.significantLocationChangeMonitoringAvailable() else { return }
+    let mgr = ensureTravelLocationManager()
+    switch mgr.authorizationStatus {
+    case .notDetermined:
+      mgr.requestAlwaysAuthorization()
+    case .authorizedWhenInUse:
+      mgr.requestAlwaysAuthorization()
+      mgr.startMonitoringSignificantLocationChanges()
+    case .authorizedAlways:
+      mgr.startMonitoringSignificantLocationChanges()
+    case .denied, .restricted:
+      break
+    @unknown default:
+      break
+    }
+  }
+
+  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    guard let defaults = OffGridAppGroup.userDefaults,
+          defaults.bool(forKey: AppDelegate.travelNotifyEnabledKey) else {
+      return
+    }
+    let status = manager.authorizationStatus
+    if status == .authorizedAlways || status == .authorizedWhenInUse {
+      if CLLocationManager.significantLocationChangeMonitoringAvailable() {
+        manager.startMonitoringSignificantLocationChanges()
+      }
+    }
+  }
+
+  func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    // Coordinates are intentionally never read, stored, or transmitted.
+    // Significant Location Changes (cell-tower handover after landing) is used purely
+    // as a low-power wake trigger to compare the device's OS timezone against the watch city.
+    if UIApplication.shared.applicationState != .active {
+      AppDelegate.checkAndNotifyTimezoneChange(allowOnlyStrictlyBackground: false)
+    }
+  }
 
   override func userNotificationCenter(
     _ center: UNUserNotificationCenter,
@@ -429,6 +523,113 @@ import ActivityKit
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
     completionHandler([.banner, .sound, .list])
+  }
+
+  override func userNotificationCenter(
+    _ center: UNUserNotificationCenter,
+    didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
+    if response.notification.request.identifier == AppDelegate.travelTimezoneNotificationId,
+       let url = URL(string: "offgridplus://quick") {
+      AppDelegate.handleIncomingDeepLink(url)
+    }
+    completionHandler()
+  }
+
+  private func setTravelNotifyConfig(enabled: Bool, lang: String) {
+    if let defaults = OffGridAppGroup.userDefaults {
+      defaults.set(enabled, forKey: AppDelegate.travelNotifyEnabledKey)
+      defaults.set(lang, forKey: AppDelegate.travelNotifyLangKey)
+      if !enabled {
+        defaults.removeObject(forKey: AppDelegate.travelLastNotifiedOffsetKey)
+      }
+      defaults.synchronize()
+    }
+    if enabled {
+      DispatchQueue.main.async {
+        self.requestTravelLocationAuthorizationAndStart()
+      }
+    } else {
+      DispatchQueue.main.async {
+        self.travelLocationManager?.stopMonitoringSignificantLocationChanges()
+      }
+      let center = UNUserNotificationCenter.current()
+      center.removePendingNotificationRequests(withIdentifiers: [AppDelegate.travelTimezoneNotificationId])
+      center.removeDeliveredNotifications(withIdentifiers: [AppDelegate.travelTimezoneNotificationId])
+    }
+  }
+
+  @objc private func handleSystemTimeZoneDidChange() {
+    // Strictly require .background (NOT .inactive or .active) so waking the app to open it
+    // never fires a redundant notification on top of the prominent in-app Travel banner.
+    AppDelegate.checkAndNotifyTimezoneChange(allowOnlyStrictlyBackground: true)
+  }
+
+  private static func checkAndNotifyTimezoneChange(allowOnlyStrictlyBackground: Bool) {
+    guard let defaults = OffGridAppGroup.userDefaults,
+          defaults.bool(forKey: travelNotifyEnabledKey) else {
+      return
+    }
+    if allowOnlyStrictlyBackground && UIApplication.shared.applicationState != .background {
+      return
+    }
+    guard let snap = OffGridSharedSnapshot.loadIfPresent() else { return }
+    NSTimeZone.resetSystemTimeZone()
+    let now = Date()
+    let deviceTz = TimeZone.current
+    let deviceOffsetSec = deviceTz.secondsFromGMT(for: now)
+    let watchOffsetSec = snap.timeZone.secondsFromGMT(for: now)
+    guard deviceOffsetSec != watchOffsetSec else { return }
+
+    if defaults.object(forKey: travelLastNotifiedOffsetKey) != nil,
+       defaults.integer(forKey: travelLastNotifiedOffsetKey) == deviceOffsetSec {
+      return
+    }
+    defaults.set(deviceOffsetSec, forKey: travelLastNotifiedOffsetKey)
+    defaults.synchronize()
+
+    let sign = deviceOffsetSec < 0 ? "-" : "+"
+    let absMin = abs(deviceOffsetSec) / 60
+    let h = absMin / 60
+    let m = absMin % 60
+    let offsetStr = m == 0 ? "UTC\(sign)\(h)" : String(format: "UTC%@%d:%02d", sign, h, m)
+    let lang = (defaults.string(forKey: travelNotifyLangKey) ?? "en").lowercased()
+
+    let title: String
+    let body: String
+    switch lang {
+    case "ja":
+      title = "Off-Grid+ · タイムゾーン変更を検知"
+      body = "現在地（\(offsetStr)）に合わせて時計のホーム都市（\(snap.activeCityName)）を切り替えますか？"
+    case "fr":
+      title = "Off-Grid+ · Fuseau horaire détecté"
+      body = "Mettre à jour la ville d’origine (\(snap.activeCityName)) vers \(offsetStr) ?"
+    case "de":
+      title = "Off-Grid+ · Zeitzone erkannt"
+      body = "Heimatstadt (\(snap.activeCityName)) auf \(offsetStr) umstellen?"
+    case "it":
+      title = "Off-Grid+ · Fuso orario rilevato"
+      body = "Aggiornare la città Home (\(snap.activeCityName)) a \(offsetStr)?"
+    case "es":
+      title = "Off-Grid+ · Zona horaria detectada"
+      body = "¿Cambiar la ciudad local (\(snap.activeCityName)) a \(offsetStr)?"
+    default:
+      title = "Off-Grid+ · Travel Detected"
+      body = "Switch watch Home City (\(snap.activeCityName)) to \(offsetStr)?"
+    }
+
+    let content = UNMutableNotificationContent()
+    content.title = title
+    content.body = body
+    content.sound = .default
+
+    let req = UNNotificationRequest(
+      identifier: travelTimezoneNotificationId,
+      content: content,
+      trigger: nil
+    )
+    UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
   }
 
   private func requestNotificationPermission(result: @escaping FlutterResult) {
@@ -656,6 +857,36 @@ import ActivityKit
     silenceTimer?.invalidate()
     silenceTimer = Timer.scheduledTimer(withTimeInterval: seconds, repeats: false) { [weak self] _ in
       self?.finishListening()
+    }
+  }
+
+  private func presentImageShareSheet(data: Data, filename: String, result: @escaping FlutterResult) {
+    DispatchQueue.main.async {
+      let safeName = filename.replacingOccurrences(of: "/", with: "_")
+      let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+      do {
+        try data.write(to: fileURL, options: .atomic)
+      } catch {
+        result(false)
+        return
+      }
+      guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
+            var topVC = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+        result(false)
+        return
+      }
+      while let presented = topVC.presentedViewController {
+        topVC = presented
+      }
+      let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
+      if let popover = activityVC.popoverPresentationController {
+        popover.sourceView = topVC.view
+        popover.sourceRect = CGRect(x: topVC.view.bounds.midX, y: topVC.view.bounds.midY, width: 1, height: 1)
+        popover.permittedArrowDirections = []
+      }
+      topVC.present(activityVC, animated: true) {
+        result(true)
+      }
     }
   }
 

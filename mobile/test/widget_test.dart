@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moser_offgrid_mobile/data/services/ai_watch_parser_service.dart';
 import 'package:moser_offgrid_mobile/data/services/local_prefs_service.dart';
 import 'package:moser_offgrid_mobile/data/services/moser_ble_service.dart';
+import 'package:moser_offgrid_mobile/data/services/tip_jar_service.dart';
 import 'package:moser_offgrid_mobile/data/services/widget_bridge_service.dart';
 import 'package:moser_offgrid_mobile/domain/models/astronomy.dart';
 import 'package:moser_offgrid_mobile/ui/features/home/view_models/watch_view_model.dart';
@@ -24,6 +28,67 @@ void main() {
     test('buildHandshakePayload encodes guest (0) as 0xFFFFFFFE and integer ID as BE u32', () {
       expect(MoserProtocol.toHex(MoserProtocol.buildHandshakePayload(0)), 'bdfffffffe');
       expect(MoserProtocol.toHex(MoserProtocol.buildHandshakePayload(12345)), 'bd00003039');
+    });
+
+    test('handshakeStatusHex uses the first notify byte', () {
+      expect(MoserProtocol.handshakeStatusHex([0xAA]), 'aa');
+      expect(MoserProtocol.handshakeStatusHex([0xAA, 0x00]), 'aa');
+      expect(MoserProtocol.handshakeStatusHex([0xE1]), 'e1');
+      expect(MoserProtocol.handshakeStatusHex(const []), '');
+    });
+
+    test('isBluetoothOffError recognizes adapter-off failures on Android and iPhone', () {
+      expect(MoserBleService.isBluetoothOffError(const MoserBluetoothOffException()), isTrue);
+      expect(
+        MoserBleService.isBluetoothOffError(
+          Exception('PlatformException(startScan, Bluetooth must be turned on, null, null)'),
+        ),
+        isTrue,
+      );
+      expect(
+        MoserBleService.isBluetoothOffError(
+          Exception('bluetooth must be turned on. (CBManagerStatePoweredOff)'),
+        ),
+        isTrue,
+      );
+      expect(MoserBleService.isBluetoothOffError(Exception('Handshake timed out')), isFalse);
+      expect(AppStrings.of('ja').errBluetoothOff, 'Bluetooth をオンにしてください');
+    });
+
+    test('TipJarService is enabled on iPhone only (Android stays non-monetized)', () {
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final tipJar = TipJarService();
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      expect(tipJar.isSupportedPlatform, isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      expect(tipJar.isSupportedPlatform, isTrue);
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      expect(tipJar.isSupportedPlatform, isFalse);
+    });
+
+    test('androidReconnectSettleRemaining waits out the post-disconnect gap', () {
+      final closed = DateTime.utc(2026, 12, 25, 22, 43, 19);
+      expect(
+        MoserBleService.androidReconnectSettleRemaining(
+          lastClosedAt: closed,
+          now: closed.add(const Duration(milliseconds: 1710)),
+        ),
+        const Duration(milliseconds: 4290),
+      );
+      expect(
+        MoserBleService.androidReconnectSettleRemaining(
+          lastClosedAt: closed,
+          now: closed.add(const Duration(seconds: 6)),
+        ),
+        Duration.zero,
+      );
+      expect(
+        MoserBleService.androidReconnectSettleRemaining(
+          lastClosedAt: null,
+          now: closed,
+        ),
+        Duration.zero,
+      );
     });
 
     test('parseAlarmsResponse & buildAlarmWritePayload roundtrip and zero-mask safety', () {
@@ -343,6 +408,191 @@ void main() {
     expect(WatchViewModel.shouldAutoSyncRtc(enabled: true, driftSec: -7), isTrue);
   });
 
+  test('WatchTelemetrySummary.compute calculates drift rate, sync exclusion, and battery days', () {
+    final empty = WatchTelemetrySummary.compute(const []);
+    expect(empty.sampleCount, 0);
+    expect(empty.latestDriftSec, isNull);
+    expect(empty.dailyRateSecPerDay, isNull);
+    expect(empty.estimatedDaysRemaining, isNull);
+
+    const daySec = 86400;
+    final base = 1798000000;
+    final summary = WatchTelemetrySummary.compute([
+      WatchTelemetrySample(epochSec: base, rtcDriftSec: 0, batteryPercent: 100),
+      WatchTelemetrySample(epochSec: base + daySec, rtcDriftSec: 1, batteryPercent: 99),
+      // Sync event resets drift to 0 — should NOT skew daily rate calculation
+      WatchTelemetrySample(epochSec: base + daySec + 60, rtcDriftSec: 0, batteryPercent: 99, isSyncEvent: true),
+      WatchTelemetrySample(epochSec: base + 10 * daySec, rtcDriftSec: 9, batteryPercent: 95),
+    ]);
+    expect(summary.sampleCount, 4);
+    expect(summary.latestDriftSec, 9);
+    expect(summary.latestBatteryPercent, 95);
+    expect(summary.dailyRateSecPerDay, closeTo(1.0, 0.05));
+    // 5% drop over 10 days = 0.5%/day -> 95% / 0.5 = 190 days
+    expect(summary.estimatedDaysRemaining, 190);
+    expect(summary.driftSeries, [0, 1, 0, 9]);
+    expect(summary.batterySeries, [100, 99, 99, 95]);
+  });
+
+  test('Watch Passport calculates great-circle distance, km/mi formatting, undo-dedupe, and yearly summary', () {
+    final km = AstronomyInfo.distanceKmBetweenCities('SINGAPORE', 'TOKYO');
+    expect(km, inInclusiveRange(5250, 5360));
+    expect(AstronomyInfo.formatDistance(5310, useMiles: false), '5,310 km');
+    expect(AstronomyInfo.formatDistance(5310, useMiles: true), '3,299 mi');
+
+    // Singapore (27) -> Tokyo (31) at t0
+    final t0 = DateTime.utc(2026, 6, 15, 10, 0).millisecondsSinceEpoch ~/ 1000;
+    final afterFirst = WatchViewModel.applyTravelTransition(
+      existing: const [],
+      fromCityIndex: 27,
+      toCityIndex: 31,
+      nowEpochSec: t0,
+    );
+    expect(afterFirst.length, 1);
+    expect(afterFirst.first.distanceKm, km);
+
+    // Accidental switch back within 10 minutes undoes the entry cleanly
+    final undone = WatchViewModel.applyTravelTransition(
+      existing: afterFirst,
+      fromCityIndex: 31,
+      toCityIndex: 27,
+      nowEpochSec: t0 + 180,
+    );
+    expect(undone, isEmpty);
+
+    // Genuine return flight 2 days later is recorded
+    final afterReturn = WatchViewModel.applyTravelTransition(
+      existing: afterFirst,
+      fromCityIndex: 31,
+      toCityIndex: 27,
+      nowEpochSec: t0 + 172800,
+    );
+    expect(afterReturn.length, 2);
+
+    final summary2026 = TravelJournalSummary.compute(afterReturn, year: 2026);
+    expect(summary2026.tripCount, 2);
+    expect(summary2026.cityCount, 2);
+    expect(summary2026.totalDistanceKm, km * 2);
+    expect(TravelJournalSummary.compute(afterReturn, year: 2025).tripCount, 0);
+  });
+
+  test('WatchViewModel.computeTravelSuggestion detects timezone offset drift without false positives', () {
+    final decUtc = DateTime.utc(2026, 12, 25, 8, 0);
+    final tokyo = kCityByIndex[31]!; // UTC+9
+    final singapore = kCityByIndex[27]!; // UTC+8
+
+    // Disconnected -> never suggest
+    expect(
+      WatchViewModel.computeTravelSuggestion(
+        isConnectedOrDemo: false,
+        activeCity: tokyo,
+        isDst: true,
+        deviceOffset: const Duration(hours: 0),
+        deviceTzName: 'GMT',
+        referenceUtc: decUtc,
+      ),
+      isNull,
+    );
+
+    // Same UTC offset (Singapore UTC+8 vs Hong Kong HKT UTC+8) -> no false positive
+    expect(
+      WatchViewModel.computeTravelSuggestion(
+        isConnectedOrDemo: true,
+        activeCity: singapore,
+        isDst: true,
+        deviceOffset: const Duration(hours: 8),
+        deviceTzName: 'HKT',
+        referenceUtc: decUtc,
+      ),
+      isNull,
+    );
+
+    // Different UTC offset (Watch TOKYO UTC+9 -> Device GMT UTC+0) -> suggests LONDON
+    final london = WatchViewModel.computeTravelSuggestion(
+      isConnectedOrDemo: true,
+      activeCity: tokyo,
+      isDst: true,
+      deviceOffset: const Duration(hours: 0),
+      deviceTzName: 'GMT',
+      referenceUtc: decUtc,
+    );
+    expect(london?.name, 'LONDON');
+
+    // Dismissed for GMT (0 min) -> suppressed
+    expect(
+      WatchViewModel.computeTravelSuggestion(
+        isConnectedOrDemo: true,
+        activeCity: tokyo,
+        isDst: true,
+        deviceOffset: const Duration(hours: 0),
+        deviceTzName: 'GMT',
+        referenceUtc: decUtc,
+        dismissedOffsetMin: 0,
+      ),
+      isNull,
+    );
+
+    // Moved to a new timezone (EST UTC-5 = -300 min) -> re-appears with NEW YORK
+    final ny = WatchViewModel.computeTravelSuggestion(
+      isConnectedOrDemo: true,
+      activeCity: tokyo,
+      isDst: true,
+      deviceOffset: const Duration(hours: -5),
+      deviceTzName: 'EST',
+      referenceUtc: decUtc,
+      dismissedOffsetMin: 0,
+    );
+    expect(ny?.name, 'NEW YORK');
+  });
+
+  test('WatchViewModel.shouldAutoConnect requires enabled, disconnected, non-demo, and saved watch ID', () {
+    expect(
+      WatchViewModel.shouldAutoConnect(
+        enabled: true,
+        isConnected: false,
+        demoMode: false,
+        lastWatchId: 'AA:BB:CC:DD:EE:FF',
+      ),
+      isTrue,
+    );
+    expect(
+      WatchViewModel.shouldAutoConnect(
+        enabled: false,
+        isConnected: false,
+        demoMode: false,
+        lastWatchId: 'AA:BB:CC:DD:EE:FF',
+      ),
+      isFalse,
+    );
+    expect(
+      WatchViewModel.shouldAutoConnect(
+        enabled: true,
+        isConnected: true,
+        demoMode: false,
+        lastWatchId: 'AA:BB:CC:DD:EE:FF',
+      ),
+      isFalse,
+    );
+    expect(
+      WatchViewModel.shouldAutoConnect(
+        enabled: true,
+        isConnected: false,
+        demoMode: true,
+        lastWatchId: 'AA:BB:CC:DD:EE:FF',
+      ),
+      isFalse,
+    );
+    expect(
+      WatchViewModel.shouldAutoConnect(
+        enabled: true,
+        isConnected: false,
+        demoMode: false,
+        lastWatchId: null,
+      ),
+      isFalse,
+    );
+  });
+
   test('formatClockTime and GmtCity.nowInCity respect 12h/24h and DST flags', () {
     expect(formatClockTime(0, 5, is24h: true), '00:05');
     expect(formatClockTime(0, 5, is24h: false), '12:05 AM');
@@ -432,6 +682,103 @@ void main() {
     }
   });
 
+  testWidgets('Android Timezone Change Alert stays on only when notification permission is granted', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final calls = <MethodCall>[];
+    const channel = MethodChannel('offgrid/widget');
+    var granted = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        calls.add(call);
+        if (call.method == 'requestNotificationPermission') return granted;
+        return true;
+      },
+    );
+
+    final vm = WatchViewModel(
+      bleService: MoserBleService(),
+      prefsService: LocalPrefsService(),
+    );
+    try {
+      await tester.runAsync(() async {
+        await vm.setTravelNotify(true);
+      });
+      expect(vm.travelNotify, isFalse);
+      expect(
+        calls.where((c) => c.method == 'setTravelNotifyConfig').last.arguments,
+        {'enabled': false, 'lang': 'ja'},
+      );
+
+      granted = true;
+      calls.clear();
+      await tester.runAsync(() async {
+        await vm.setTravelNotify(true);
+      });
+      expect(vm.travelNotify, isTrue);
+      expect(
+        calls.where((c) => c.method == 'setTravelNotifyConfig').last.arguments,
+        {'enabled': true, 'lang': 'ja'},
+      );
+    } finally {
+      vm.dispose();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('Android quick alarm phone notify stays off until permission is granted', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final calls = <MethodCall>[];
+    const channel = MethodChannel('offgrid/widget');
+    var granted = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        calls.add(call);
+        if (call.method == 'requestNotificationPermission') return granted;
+        if (call.method == 'scheduleQuickAlarmNotification') return true;
+        if (call.method == 'cancelQuickAlarmNotification') return true;
+        return true;
+      },
+    );
+
+    final vm = WatchViewModel(
+      bleService: MoserBleService(),
+      prefsService: LocalPrefsService(),
+    );
+    try {
+      vm.setSoundEnabled(false);
+      expect(vm.phoneAlarmNotify, isFalse);
+      await tester.runAsync(() async {
+        await vm.setPhoneAlarmNotify(true);
+      });
+      expect(vm.phoneAlarmNotify, isFalse);
+
+      granted = true;
+      await tester.runAsync(() async {
+        await vm.setPhoneAlarmNotify(true);
+        await vm.startDemoMode();
+        await vm.setAlarm2InMinutes(8, presetLabel: 'TEA');
+      });
+      expect(vm.phoneAlarmNotify, isTrue);
+      expect(calls.any((c) => c.method == 'scheduleQuickAlarmNotification'), isTrue);
+      final scheduled = calls.lastWhere((c) => c.method == 'scheduleQuickAlarmNotification');
+      expect((scheduled.arguments as Map)['title'], 'Off-Grid+ Alarm 2 · TEA');
+
+      await tester.runAsync(() async {
+        await vm.cancelQuickOnceAlarm();
+      });
+      expect(calls.any((c) => c.method == 'cancelQuickAlarmNotification'), isTrue);
+    } finally {
+      vm.dispose();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
   testWidgets('MoserOffGridApp enters Demo Mode and toggles Settings switch', (tester) async {
     await tester.pumpWidget(const MoserOffGridApp());
     await tester.pumpAndSettle();
@@ -474,5 +821,230 @@ void main() {
     await tester.tap(soundSwitch);
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('Settings footer shows the pubspec app version', (tester) async {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final version = RegExp(r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)', multiLine: true)
+        .firstMatch(pubspec)!
+        .group(1)!;
+
+    await tester.pumpWidget(const MoserOffGridApp());
+    await tester.pumpAndSettle();
+
+    final demoEn = find.text('Try Demo Mode');
+    final demoJa = find.text('デモモードで試す');
+    if (demoEn.evaluate().isNotEmpty) {
+      await tester.tap(demoEn);
+      await tester.pumpAndSettle();
+    } else if (demoJa.evaluate().isNotEmpty) {
+      await tester.tap(demoJa);
+      await tester.pumpAndSettle();
+    }
+
+    final settingsJa = find.text('設定');
+    final settingsEn = find.text('Settings');
+    await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+    await tester.pumpAndSettle();
+
+    final footer = find.text('Off-Grid+ (Mobile) · v$version');
+    await tester.scrollUntilVisible(
+      footer,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(footer, findsOneWidget);
+    expect(find.text('Off-Grid+ (Mobile) · v1.1.0'), findsNothing);
+    expect(find.text('開発者を応援する（Tip Jar）'), findsNothing);
+    expect(find.text('Support Off-Grid+ (Tip Jar)'), findsNothing);
+  });
+
+  testWidgets('Settings shows Tip Jar after store prices load', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    const channel = MethodChannel('offgrid/tipjar');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'fetchProducts') {
+        return [
+          {'id': TipJarService.coffeeId, 'displayPrice': r'$2.99'},
+          {'id': TipJarService.lunchId, 'displayPrice': r'$7.99'},
+          {'id': TipJarService.patronId, 'displayPrice': r'$14.99'},
+        ];
+      }
+      if (call.method == 'purchase') return 'purchased';
+      return null;
+    });
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    await tester.pumpWidget(const MoserOffGridApp());
+    await tester.pumpAndSettle();
+
+    final demoEn = find.text('Try Demo Mode');
+    final demoJa = find.text('デモモードで試す');
+    if (demoEn.evaluate().isNotEmpty) {
+      await tester.tap(demoEn);
+      await tester.pumpAndSettle();
+    } else if (demoJa.evaluate().isNotEmpty) {
+      await tester.tap(demoJa);
+      await tester.pumpAndSettle();
+    }
+
+    final settingsJa = find.text('設定');
+    final settingsEn = find.text('Settings');
+    await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+    await tester.pumpAndSettle();
+
+    final tipJa = find.text('開発者を応援する（Tip Jar）');
+    final tipEn = find.text('Support Off-Grid+ (Tip Jar)');
+    final tipTitle = tipJa.evaluate().isNotEmpty ? tipJa : tipEn;
+    await tester.scrollUntilVisible(
+      tipTitle,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(tipTitle, findsOneWidget);
+    expect(find.text(r'$2.99'), findsOneWidget);
+    expect(find.text(r'$7.99'), findsOneWidget);
+    expect(find.text(r'$14.99'), findsOneWidget);
+
+    await tester.tap(find.text(r'$2.99'));
+    await tester.pumpAndSettle();
+    final thanksJa = find.text('温かいご支援ありがとうございます！今後の開発の励みにします。');
+    final thanksEn = find.text('Thank you so much for supporting Off-Grid+!');
+    expect(
+      thanksJa.evaluate().isNotEmpty || thanksEn.evaluate().isNotEmpty,
+      isTrue,
+    );
+  });
+
+  testWidgets('Watch Passport manual Add Trip saves and shows the journey', (tester) async {
+    await tester.pumpWidget(const MoserOffGridApp());
+    await tester.pumpAndSettle();
+
+    final demoEn = find.text('Try Demo Mode');
+    final demoJa = find.text('デモモードで試す');
+    if (demoEn.evaluate().isNotEmpty) {
+      await tester.tap(demoEn);
+      await tester.pumpAndSettle();
+    } else if (demoJa.evaluate().isNotEmpty) {
+      await tester.tap(demoJa);
+      await tester.pumpAndSettle();
+    } else {
+      final settingsJa = find.text('設定');
+      final settingsEn = find.text('Settings');
+      await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+      await tester.pumpAndSettle();
+      final btnEn = find.text('Try Demo Mode');
+      final btnJa = find.text('デモモードで試す');
+      final target = btnEn.evaluate().isNotEmpty ? btnEn : btnJa;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    final gmtJa = find.text('GMT都市');
+    final gmtEn = find.text('GMT');
+    await tester.tap(gmtJa.evaluate().isNotEmpty ? gmtJa : gmtEn);
+    await tester.pumpAndSettle();
+
+    final passportBtn = find.byKey(const Key('watch-passport-open-btn'));
+    await tester.ensureVisible(passportBtn);
+    await tester.tap(passportBtn);
+    await tester.pumpAndSettle();
+
+    final addTrip = find.byKey(const Key('watch-passport-add-trip'));
+    await tester.dragUntilVisible(
+      addTrip,
+      find.byKey(const Key('watch-passport-scroll')),
+      const Offset(0, -240),
+    );
+    await tester.tap(addTrip);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('watch-passport-save-trip')));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('TOKYO'), findsWidgets);
+    expect(find.textContaining('SCHAFFHAUSEN'), findsWidgets);
+  });
+
+  testWidgets('Android Watch Passport share sends the PNG to the system share sheet', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final calls = <MethodCall>[];
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        calls.add(call);
+        if (call.method == 'shareImage') return true;
+        if (call.method == 'syncSnapshot') return true;
+        if (call.method == 'setTravelNotifyConfig') return true;
+        return null;
+      },
+    );
+
+    try {
+      await tester.pumpWidget(const MoserOffGridApp());
+      await tester.pumpAndSettle();
+
+      final demoEn = find.text('Try Demo Mode');
+      final demoJa = find.text('デモモードで試す');
+      if (demoEn.evaluate().isNotEmpty) {
+        await tester.tap(demoEn);
+        await tester.pumpAndSettle();
+      } else if (demoJa.evaluate().isNotEmpty) {
+        await tester.tap(demoJa);
+        await tester.pumpAndSettle();
+      } else {
+        final settingsJa = find.text('設定');
+        final settingsEn = find.text('Settings');
+        await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+        await tester.pumpAndSettle();
+        final btnEn = find.text('Try Demo Mode');
+        final btnJa = find.text('デモモードで試す');
+        final target = btnEn.evaluate().isNotEmpty ? btnEn : btnJa;
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      final gmtJa = find.text('GMT都市');
+      final gmtEn = find.text('GMT');
+      await tester.tap(gmtJa.evaluate().isNotEmpty ? gmtJa : gmtEn);
+      await tester.pumpAndSettle();
+
+      final passportBtn = find.byKey(const Key('watch-passport-open-btn'));
+      await tester.ensureVisible(passportBtn);
+      await tester.tap(passportBtn);
+      await tester.pumpAndSettle();
+
+      final shareBtn = find.byKey(const Key('watch-passport-share'));
+      await tester.dragUntilVisible(
+        shareBtn,
+        find.byKey(const Key('watch-passport-scroll')),
+        const Offset(0, -240),
+      );
+      await tester.runAsync(() async {
+        await tester.tap(shareBtn);
+        await tester.pump();
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      });
+      await tester.pumpAndSettle();
+
+      final shareCalls = calls.where((c) => c.method == 'shareImage').toList();
+      expect(shareCalls, isNotEmpty);
+      final args = shareCalls.first.arguments as Map;
+      expect(args['filename'], startsWith('offgrid-passport-'));
+      expect((args['bytes'] as Uint8List).length, greaterThan(100));
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 }

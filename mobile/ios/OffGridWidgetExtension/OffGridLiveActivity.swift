@@ -20,33 +20,19 @@ struct OffGridLiveActivity: Widget {
         ? "\(context.state.presetLabel!.uppercased()) · +\(context.state.minutesSet)m"
         : "ONCE · +\(context.state.minutesSet)m"
       let bottomLabel = (context.state.presetLabel?.isEmpty == false)
-        ? "ALARM 2 · \(context.state.presetLabel!.uppercased())"
-        : "CALIBRE D10 · ALARM 2"
+        ? context.state.presetLabel!.uppercased()
+        : "ALARM 2"
 
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) {
-          HStack(spacing: 11) {
-            OffGridPureFumeDial(
-              palette: palette,
-              targetDate: context.state.targetDate,
-              timeZone: tz,
-              expired: expired,
-              dialSize: 42
-            )
-
-            VStack(alignment: .leading, spacing: 2) {
-              Text("OFF-GRID+")
-                .font(.system(size: 9.5, weight: .bold, design: .rounded))
-                .tracking(1.4)
-                .foregroundColor(palette.accent)
-              Text(context.state.cityLabel)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
-                .foregroundColor(OffGridFumePalette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.68)
-            }
-          }
-          .padding(.leading, 4)
+          OffGridPureFumeDial(
+            palette: palette,
+            targetDate: context.state.targetDate,
+            timeZone: tz,
+            expired: expired,
+            dialSize: 42
+          )
+          .padding(.leading, 6)
         }
 
         DynamicIslandExpandedRegion(.trailing) {
@@ -56,7 +42,7 @@ struct OffGridLiveActivity: Widget {
                 .font(.system(size: 9.5, weight: .bold))
                 .foregroundColor(palette.accent.opacity(0.9))
               Text(context.state.alarmTimeText)
-                .font(.system(size: 16, weight: .bold, design: .monospaced))
+                .font(.system(size: 15, weight: .bold, design: .monospaced))
                 .foregroundColor(OffGridFumePalette.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
@@ -80,20 +66,26 @@ struct OffGridLiveActivity: Widget {
 
         DynamicIslandExpandedRegion(.bottom) {
           VStack(spacing: 7) {
-            HStack(alignment: .lastTextBaseline) {
+            HStack(alignment: .lastTextBaseline, spacing: 6) {
               HStack(spacing: 5) {
                 Circle()
                   .fill(expired ? OffGridFumePalette.muted : palette.accent)
                   .frame(width: 5, height: 5)
                   .shadow(color: expired ? .clear : palette.accent.opacity(0.9), radius: 3)
-                Text(bottomLabel)
-                  .font(.system(size: 9.5, weight: .bold, design: .rounded))
-                  .tracking(1.1)
+                Text(context.state.cityLabel)
+                  .font(.system(size: 14, weight: .bold, design: .rounded))
+                  .foregroundColor(OffGridFumePalette.text)
+                  .lineLimit(1)
+                  .minimumScaleFactor(0.70)
+                Text("· \(bottomLabel)")
+                  .font(.system(size: 9.5, weight: .semibold, design: .rounded))
+                  .tracking(0.6)
                   .foregroundColor(OffGridFumePalette.muted)
                   .lineLimit(1)
+                  .minimumScaleFactor(0.8)
               }
 
-              Spacer(minLength: 8)
+              Spacer(minLength: 6)
 
               if expired {
                 Text("DONE")
@@ -107,6 +99,7 @@ struct OffGridLiveActivity: Widget {
                   .foregroundColor(palette.accent)
                   .shadow(color: palette.accent.opacity(0.42), radius: 8, x: 0, y: 0)
                   .multilineTextAlignment(.trailing)
+                  .frame(maxWidth: 94, alignment: .trailing)
               }
             }
 
@@ -142,17 +135,11 @@ struct OffGridLiveActivity: Widget {
             .font(.system(size: 11, weight: .bold, design: .rounded))
             .foregroundColor(OffGridFumePalette.muted)
         } else {
-          HStack(spacing: 4) {
-            Circle()
-              .fill(palette.accent)
-              .frame(width: 4, height: 4)
-              .shadow(color: palette.accent.opacity(0.9), radius: 2.5)
-            Text(timerInterval: startDate...endDate, countsDown: true)
-              .font(.system(size: 13, weight: .bold, design: .monospaced))
-              .monospacedDigit()
-              .foregroundColor(palette.accent)
-              .frame(maxWidth: 50, alignment: .trailing)
-          }
+          Text(timerInterval: startDate...endDate, countsDown: true)
+            .font(.system(size: 13, weight: .bold, design: .monospaced))
+            .monospacedDigit()
+            .foregroundColor(palette.accent)
+            .frame(maxWidth: 52, alignment: .trailing)
         }
       } minimal: {
         OffGridBezelProgressDial(

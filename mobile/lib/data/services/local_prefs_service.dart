@@ -23,6 +23,8 @@ class LocalPrefsService {
   static const _kSound = 'moser_sound_enabled';
   static const _kPhoneAlarmNotify = 'moser_phone_alarm_notify';
   static const _kAutoRtcSync = 'moser_auto_rtc_sync';
+  static const _kAutoConnect = 'moser_auto_connect';
+  static const _kTravelNotify = 'moser_travel_notify';
   static const _kAiProvider = 'moser_ai_provider';
   static const _kAiApiKey = 'moser_ai_api_key';
   static const _kAiModel = 'moser_ai_model';
@@ -31,9 +33,12 @@ class LocalPrefsService {
   static const _kAiHistory = 'moser_ai_history';
   static const _kLastWatchId = 'moser_last_watch_id';
   static const _kOnboardingDone = 'moser_onboarding_done';
+  static const _kTravelJournal = 'moser_travel_journal_v1';
+  static const _kUseMiles = 'moser_distance_miles';
   static const _kLastActiveCityIndex = 'moser_last_active_city_index';
   static const _kIs24h = 'moser_is_24h';
   static const _kIsDst = 'moser_is_dst';
+  static const _kWatchTelemetry = 'moser_watch_telemetry_v1';
 
   Future<int> getUserId() async {
     final prefs = await SharedPreferences.getInstance();
@@ -107,6 +112,26 @@ class LocalPrefsService {
   Future<void> setAutoRtcSync(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kAutoRtcSync, enabled);
+  }
+
+  Future<bool> getAutoConnect() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_kAutoConnect) ?? true;
+  }
+
+  Future<void> setAutoConnect(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kAutoConnect, enabled);
+  }
+
+  Future<bool> getTravelNotify() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_kTravelNotify) ?? false;
+  }
+
+  Future<void> setTravelNotify(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kTravelNotify, enabled);
   }
 
   Future<AiConfig> getAiConfig() async {
@@ -239,5 +264,59 @@ class LocalPrefsService {
   Future<void> setIsDst(bool isDst) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kIsDst, isDst);
+  }
+
+  Future<List<Map<String, dynamic>>> getWatchTelemetry() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_kWatchTelemetry);
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList();
+      }
+    } catch (_) {}
+    return const [];
+  }
+
+  Future<void> setWatchTelemetry(List<Map<String, dynamic>> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (items.isEmpty) {
+      await prefs.remove(_kWatchTelemetry);
+    } else {
+      await prefs.setString(_kWatchTelemetry, jsonEncode(items));
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getTravelJournal() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_kTravelJournal);
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList();
+      }
+    } catch (_) {}
+    return const [];
+  }
+
+  Future<void> setTravelJournal(List<Map<String, dynamic>> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (items.isEmpty) {
+      await prefs.remove(_kTravelJournal);
+    } else {
+      await prefs.setString(_kTravelJournal, jsonEncode(items));
+    }
+  }
+
+  Future<bool> getUseMiles() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_kUseMiles) ?? false;
+  }
+
+  Future<void> setUseMiles(bool useMiles) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kUseMiles, useMiles);
   }
 }
