@@ -409,6 +409,14 @@
     .obs-city-sub.biz-on { color: #6ee7b7; font-weight: 700; }
     .obs-city-time { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
+    .obs-story-note {
+      margin: 0 0 34px; padding: 20px 26px; border-left: 2px solid var(--accent);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), rgba(13, 19, 32, 0.35));
+      border-radius: 0 16px 16px 0;
+    }
+    .obs-story-note p { font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--text); }
+    .obs-story-note span { color: var(--accent); }
+
     /* Chapter 3: Watch Passport & Smart Companion (v1.1.1) */
     .passport-stage {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 36px;
@@ -1104,6 +1112,11 @@
           </div>
         </div>
 
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
+
         <div class="editorial-3">
           <div class="editorial-col">
             <span class="editorial-sub" data-i18n="obs1_sub">GOLDEN &amp; BLUE HOUR</span>
@@ -1332,6 +1345,11 @@
         <h2 class="chapter-title" data-i18n="c2_title">Fine Watchmaking, Native to Every Glance.</h2>
         <p class="chapter-lead" data-i18n="c2_lead">Designed with the restraint of a Swiss dial—extending your timepiece onto Dynamic Island, your Lock Screen, and 37 world cities.</p>
 
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
+
         <div class="editorial-3">
           <div class="editorial-col">
             <span class="ed-num">01</span>
@@ -1429,6 +1447,11 @@
         <blockquote class="maison-quote" data-i18n-html="story_quote">
           “What I actually reach for every day isn’t a repeating alarm—it’s a <span>7-minute pasta timer</span>, a <span>20-minute power nap</span>, or switching GMT cities the moment my flight lands.”
         </blockquote>
+
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
 
         <div class="editorial-3">
           <div class="editorial-col">
@@ -1652,6 +1675,8 @@
         obs_r_desc: "Drag the horological scrubber below to preview up to six registered cities simultaneously. Overlapping business hours glow in emerald so cross-border calls take a single glance.",
         obs_scrub_sub: "DRAG TO SCRUB 24 HOURS", obs_leg_sweet: "Sweet Spot", obs_leg_day: "Daylight", obs_jump_sweet: "✦ Jump to Sweet Spot",
         obs_r_note: "Tap any city inside the GMT tab to expand its live Destination Sky, Golden Hour window, and solar elevation—plus refreshed 1:1 Fumé Dial iOS widgets.",
+        obs_story_kicker: "MAKER’S NOTE · BUILT FOR MY OWN WRIST",
+        obs_story: "“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”",
         obs1_sub: "GOLDEN & BLUE HOUR", obs1_t: "One-Tap -15m Watch Alarm",
         obs1_d: "Color-temperature solar arcs reveal warm golden light and twilight edges—tap 🔔 -15m to schedule Alarm 2 and launch Dynamic Island right before the shot.",
         obs2_sub: "MARÉOGRAPHE 3D FLIP", obs2_t: "Tides Without a Signal",
@@ -1712,7 +1737,7 @@
         va_r3: "Interprets compound intent and updates both alarm schedule and watch format.",
         va_note: "Your key stays encrypted exclusively inside your phone's secure vault and speaks directly to your chosen AI provider—zero proxy servers, with automatic fallback to Offline Voice whenever you are offline.",
         c4_label: "07 · PEACE OF MIND",
-        story_quote: "“What I actually reach for every day isn’t a repeating alarm—it’s a <span>7-minute pasta timer</span>, a <span>20-minute power nap</span>, or switching GMT cities the moment my flight lands.”",
+        story_quote: "“Every feature in Off-Grid+ was built because I wanted it myself—a <span>7-minute voice pasta timer</span>, the <span>golden hour for a travel photo</span>, the <span>tide at a seaside resort</span>, and switching GMT cities the moment my flight lands.”",
         pm1_tag: "ZERO RISK TO YOUR WATCH", pm1_t: "Never Alters Watch Firmware",
         pm1_d: "Off-Grid+ only adjusts everyday settings—alarms, world cities, time sync, and display format. It never flashes firmware or touches internal calibration.",
         pm2_tag: "COMPLETELY REVERSIBLE", pm2_t: "Return to the Official App Anytime",
@@ -1774,6 +1799,8 @@
         obs_r_desc: "下のスクラバーを左右にドラッグすると、登録した最大 6 都市の時刻と昼夜がリアルタイムに連動。ビジネス時間帯が重なる Sweet Spot がエメラルドに浮かび上がります。",
         obs_scrub_sub: "左右にドラッグして 24 時間をプレビュー", obs_leg_sweet: "Sweet Spot（重複）", obs_leg_day: "昼間", obs_jump_sweet: "✦ Sweet Spot へ移動",
         obs_r_note: "アプリ内の GMT タブで都市をタップすると、その都市の太陽軌道と Golden Hour（Destination Sky）が展開。iOS ウィジェットも 1:1 の段差シリンジ針へ刷新しました。",
+        obs_story_kicker: "MAKER’S NOTE · 自分が欲しい機能だけを、自分の時計のために",
+        obs_story: "「旅の思い出をいちばん美しく残せる<span>ゴールデンアワーの撮影時間</span>を知りたい。海辺のリゾートで時計の傍らに<span>潮汐（Tide）</span>も添えたい。声だけでタイマーを掛けたい——Off-Grid+ のすべての機能は、オーナーである自分自身が本当に欲しいから作りました。」",
         obs1_sub: "GOLDEN & BLUE HOUR", obs1_t: "撮影15分前のワンタップ時計アラーム",
         obs1_d: "サンセットオレンジからトワイライトまで色温度で移ろう太陽弧。🔔 -15m を押すだけで、美しい光の15分前に時計の Alarm 2 と Dynamic Island を予約できます。",
         obs2_sub: "MARÉOGRAPHE 3D フリップ", obs2_t: "圏外の海辺でも読める、月齢潮汐計",
@@ -1834,7 +1861,7 @@
         va_r3: "複合的な依頼を整理し、アラーム設定と表示形式を同時に整えます。",
         va_note: "API キーは端末内の暗号化金庫のみに厳重保管され、仲介サーバーを介さず各 AI へ直接通信します。圏外や機内モード時は自動で標準オフライン音声へ切り替わります。",
         c4_label: "07 · PEACE OF MIND",
-        story_quote: "「毎日本当に使いたかったのは毎朝の目覚ましではなく、<span>パスタを茹でる 7 分タイマー</span>や<span>20 分のパワーナップ</span>、そして着陸した瞬間の GMT 切替でした。」",
+        story_quote: "「Off-Grid+ の機能はすべて、自分自身が欲しいから作りました——声で掛ける<span>パスタの 7 分タイマー</span>、旅の思い出を残す<span>ゴールデンアワー</span>、リゾートでの<span>潮汐（Tide）</span>、そして着陸した瞬間の GMT 切替まで。」",
         pm1_tag: "時計を傷つけない設計", pm1_t: "時計内部のプログラムは一切書き換えません",
         pm1_d: "行うのはアラーム・都市・時刻合わせ・表示形式といった通常のユーザー設定のみ。時計のファームウェアや内部較正には一切触れません。",
         pm2_tag: "いつでも元に戻せる", pm2_t: "公式アプリへいつでもそのまま復帰可能",
