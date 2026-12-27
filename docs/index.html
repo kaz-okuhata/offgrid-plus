@@ -417,35 +417,49 @@
     .obs-story-note p { font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--text); }
     .obs-story-note span { color: var(--accent); }
 
-    /* Chapter 3: Watch Passport & Smart Companion (v1.1.1) */
-    .passport-stage {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 36px;
+    /* Chapter 3: Watch Passport & Quiet Companion (Celestial Poetics Taste) */
+    .pp-globe-stage {
+      background: radial-gradient(circle at 50% 42%, rgba(14, 58, 92, 0.42), rgba(4, 7, 14, 0.96) 72%);
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 20px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
-    .passport-card {
-      background: linear-gradient(160deg, rgba(13, 19, 32, 0.86), rgba(4, 6, 12, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 24px; padding: 14px;
-      cursor: zoom-in; text-align: left; color: var(--text); font: inherit;
-      display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .pp-globe-stage.is-noir {
+      background: radial-gradient(circle at 50% 42%, rgba(214, 198, 165, 0.14), rgba(5, 5, 7, 0.98) 72%);
+      border-color: rgba(214, 198, 165, 0.34);
     }
-    .passport-card:hover {
-      transform: translateY(-4px); border-color: var(--accent);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-soft);
+    .pp-globe-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pp-globe-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1.8px; color: var(--accent); text-transform: uppercase; }
+    .pp-globe-stage.is-noir .pp-globe-kicker { color: #d6c6a5; }
+    .pp-globe-year { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: 0.4px; margin-top: 2px; }
+    .pp-globe-stats {
+      display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr; gap: 10px;
+      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .passport-card img {
-      width: 100%; height: auto; display: block; border-radius: 15px; background: #05070c;
+    .pp-stat-label { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: var(--muted); text-transform: uppercase; }
+    .pp-stat-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--text); }
+    .pp-globe-stage.is-noir .pp-stat-val.accent { color: #e7dbc0; }
+    .pp-stat-val.accent { color: #7dd3fc; }
+    .pp-comp-stage {
+      background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px; padding: 20px; min-height: 256px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .passport-meta { padding: 4px 8px 6px; display: flex; flex-direction: column; gap: 4px; }
-    .passport-meta .cel-kicker { margin-bottom: 0; }
-    .passport-meta strong { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text); line-height: 1.25; }
-    .passport-meta span.p-sub { font-size: 13px; color: var(--muted); line-height: 1.65; }
-    .editorial-4 {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    .pp-comp-kicker { font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: var(--accent); text-transform: uppercase; }
+    .pp-comp-title { font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.3; margin-top: 4px; }
+    .pp-comp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .pp-comp-visual {
+      background: rgba(13, 21, 34, 0.78); border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px; padding: 14px 16px;
     }
-    .editorial-4 .editorial-col { padding: 28px 22px; }
-    .editorial-4 .editorial-col:first-child { padding-left: 0; }
-    .editorial-4 .editorial-col:last-child { border-right: none; padding-right: 0; }
+    @keyframes ppAuraPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+    .pp-aura-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #38bdf8;
+      display: inline-block; animation: ppAuraPulse 2.4s ease-in-out infinite;
+    }
 
     /* Chapter 3: Celestial Poetics (Antique Moon Face & 6 Seasonal Constellations) */
     .celestial-showcase {
@@ -1137,57 +1151,120 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: WATCH PASSPORT & SMART COMPANION -->
+    <!-- CHAPTER 3: WATCH PASSPORT & QUIET COMPANION -->
     <section id="passport">
       <div class="container">
-        <span class="chapter-label" data-i18n="pp_label">03 · WATCH PASSPORT &amp; SMART COMPANION</span>
-        <h2 class="chapter-title" data-i18n="pp_title">A Living 3D Chronicle of Every Mile—And a Watch That Greets You Silently.</h2>
-        <p class="chapter-lead" data-i18n="pp_lead">Built for collectors who cross time zones. Watch Passport turns your GMT switches into a 10-year 3D horological globe, while silent auto-connect, arrival alerts, and observatory-grade telemetry keep your watch poised without ever draining battery or storing GPS.</p>
+        <span class="chapter-label" data-i18n="pp_label">03 · WATCH PASSPORT &amp; QUIET COMPANION</span>
+        <h2 class="chapter-title" data-i18n="pp_title">A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.</h2>
+        <p class="chapter-lead" data-i18n="pp_lead">Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.</p>
 
-        <div class="passport-stage">
-          <button type="button" class="passport-card" onclick="openLightbox('blueprints', 0)">
-            <img src="./v1.1.1-watch-passport.svg" alt="3D Horological Watch Passport Globe &amp; Shareable Annual Journey Cards" loading="lazy" />
-            <div class="passport-meta">
-              <span class="cel-kicker" data-i18n="pp_card1_k">3D WATCH PASSPORT GLOBE · FUMÉ &amp; NOIR</span>
-              <strong data-i18n="pp_card1_t">Interactive 3D Globe &amp; 3× Shareable Journey Cards</strong>
-              <span class="p-sub" data-i18n="pp_card1_d">Pinch-to-zoom orthographic Earth with live solar twilight penumbra, great-circle flight arcs, 10-year 2,000-journey archive, and instant Fumé / Noir PNG export.</span>
+        <div class="celestial-showcase">
+          <!-- LEFT: INTERACTIVE 3D WATCH PASSPORT (FUMÉ ⇄ NOIR / KM ⇄ MI) -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="pp_card1_k">3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM</span>
+              <h3 data-i18n="pp_card1_t">Every City &amp; Every Moon, Engraved in Fumé or Noir</h3>
+              <p data-i18n="pp_card1_d">Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.</p>
             </div>
-          </button>
 
-          <button type="button" class="passport-card" onclick="openLightbox('blueprints', 1)">
-            <img src="./v1.1.1-smart-companion.svg" alt="Smart Auto-Connect, Arrival Timezone Alerts &amp; Chronometer Telemetry" loading="lazy" />
-            <div class="passport-meta">
-              <span class="cel-kicker" data-i18n="pp_card2_k">SMART COMPANION · ZERO BATTERY DRAIN</span>
-              <strong data-i18n="pp_card2_t">Silent Auto-Connect, Flight Arrival &amp; Observatory Log</strong>
-              <span class="p-sub" data-i18n="pp_card2_d">Reconnects quietly to your remembered timepiece on open, detects new time zones on landing, and charts 30-day chronometer drift and remaining power reserve.</span>
+            <div class="obs-controls">
+              <div class="obs-pill-group" role="tablist" aria-label="Watch Passport Edition">
+                <button type="button" class="obs-pill active" id="ppFinishFume" onclick="setPassportFinish('fume')">Fumé Blue</button>
+                <button type="button" class="obs-pill" id="ppFinishNoir" onclick="setPassportFinish('noir')">Noir Obsidian</button>
+              </div>
+              <div class="obs-pill-group" role="tablist" aria-label="Distance Unit">
+                <button type="button" class="obs-pill active" id="ppUnitKm" onclick="setPassportUnit('km')">km</button>
+                <button type="button" class="obs-pill" id="ppUnitMi" onclick="setPassportUnit('mi')">mi</button>
+              </div>
             </div>
-          </button>
-        </div>
 
-        <div class="editorial-4">
-          <div class="editorial-col">
-            <span class="ed-num">01</span>
-            <span class="ed-sub" data-i18n="pp1_sub">3D PASSPORT GLOBE</span>
-            <h3 data-i18n="pp1_t">Every City, Archived for 10 Years</h3>
-            <p data-i18n="pp1_d">Each Home city switch appends an offline great-circle leg—summing total distance in Earth-circumference multiples with optional Fumé or Noir 3× PNG export.</p>
+            <div class="pp-globe-stage" id="ppGlobeStage">
+              <div class="pp-globe-head">
+                <div>
+                  <div class="pp-globe-kicker" id="ppEditionLabel">FUMÉ EDITION · TIMEPIECE PASSPORT</div>
+                  <div class="pp-globe-year">CHRONICLE 2026</div>
+                </div>
+                <div style="text-align:right;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;">
+                  <div style="letter-spacing:1.2px;font-weight:700;">LUNAR</div>
+                  <div style="color:var(--text);font-weight:700;font-size:11.5px;">MOON 15.8</div>
+                </div>
+              </div>
+
+              <svg viewBox="0 0 360 154" style="width:100%;height:auto;" aria-label="Interactive Watch Passport 3D Globe Preview">
+                <defs>
+                  <radialGradient id="ppSphereFume" cx="42%" cy="38%" r="60%">
+                    <stop offset="0%" stop-color="#12476b"/>
+                    <stop offset="65%" stop-color="#071b2e"/>
+                    <stop offset="100%" stop-color="#030811"/>
+                  </radialGradient>
+                  <radialGradient id="ppSphereNoir" cx="42%" cy="38%" r="60%">
+                    <stop offset="0%" stop-color="#27241e"/>
+                    <stop offset="65%" stop-color="#11100e"/>
+                    <stop offset="100%" stop-color="#050506"/>
+                  </radialGradient>
+                </defs>
+                <!-- Subtle orbital ring -->
+                <circle cx="180" cy="77" r="71" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 5"/>
+                <!-- Globe body -->
+                <circle id="ppSphereCircle" cx="180" cy="77" r="64" fill="url(#ppSphereFume)" stroke="rgba(125,211,252,0.42)" stroke-width="1.3"/>
+                <!-- Minimalist continent silhouettes -->
+                <path d="M138 46 Q156 38 178 44 Q198 48 214 58 Q224 72 214 86 Q200 84 190 94 Q176 92 168 82 Q154 78 144 68 Z" fill="rgba(226,232,240,0.12)" stroke="rgba(226,232,240,0.22)" stroke-width="0.8"/>
+                <path d="M196 100 Q212 98 224 108 Q220 120 204 118 Z" fill="rgba(226,232,240,0.10)" stroke="rgba(226,232,240,0.18)" stroke-width="0.7"/>
+                <!-- Luminous great-circle flight arcs -->
+                <path id="ppArc1" d="M 146 50 Q 176 58 192 94" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+                <path id="ppArc2" d="M 192 94 Q 218 76 226 56" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Cities -->
+                <circle cx="146" cy="50" r="3.4" fill="#ffffff"/>
+                <circle cx="192" cy="94" r="4" fill="#ffffff"/>
+                <circle cx="226" cy="56" r="3.4" fill="#ffffff"/>
+                <text x="136" y="42" text-anchor="end" fill="#cbd5e1" font-size="8.5" font-weight="700" letter-spacing="0.8">SCHAFFHAUSEN</text>
+                <text x="192" y="109" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="800" letter-spacing="0.8">SINGAPORE</text>
+                <text x="236" y="55" text-anchor="start" fill="#cbd5e1" font-size="8.5" font-weight="700" letter-spacing="0.8">TOKYO</text>
+              </svg>
+
+              <div class="pp-globe-stats">
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_dist">DISTANCE</div>
+                  <div class="pp-stat-val accent" id="ppDistVal">48,200 km</div>
+                </div>
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_cities">CITIES</div>
+                  <div class="pp-stat-val">7</div>
+                </div>
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_orbit">EARTH ORBITS</div>
+                  <div class="pp-stat-val">1.2×</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cel-footnote" data-i18n="pp_l_note">Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.</div>
           </div>
-          <div class="editorial-col">
-            <span class="ed-num">02</span>
-            <span class="ed-sub" data-i18n="pp2_sub">SILENT AUTO-CONNECT</span>
-            <h3 data-i18n="pp2_t">Ready the Instant You Open</h3>
-            <p data-i18n="pp2_d">Directly reconnects to your last watch ID with a breathing Fumé aura—eliminating manual scan friction while keeping idle Bluetooth draw at zero.</p>
-          </div>
-          <div class="editorial-col">
-            <span class="ed-num">03</span>
-            <span class="ed-sub" data-i18n="pp3_sub">ARRIVAL TIMEZONE</span>
-            <h3 data-i18n="pp3_t">One-Tap Home Switch on Landing</h3>
-            <p data-i18n="pp3_d">Opt-in cellular-tower region change alerts suggest the matching city when you land—zero continuous GPS, zero stored coordinates.</p>
-          </div>
-          <div class="editorial-col">
-            <span class="ed-num">04</span>
-            <span class="ed-sub" data-i18n="pp4_sub">OBSERVATORY LOG</span>
-            <h3 data-i18n="pp4_t">Chronometer Drift &amp; Autonomy</h3>
-            <p data-i18n="pp4_d">Subtle sparklines record your Calibre D10's 30-day RTC precision (s/day) and estimated days of power reserve—stored 100% locally.</p>
+
+          <!-- RIGHT: INTERACTIVE QUIET COMPANION STAGE (ARRIVAL / AUTO-CONNECT / OBSERVATORY) -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="pp_card2_k">QUIET COMPANION · EFFORTLESS DAILY RITUAL</span>
+              <h3 data-i18n="pp_card2_t">Silent Reconnect, Arrival Prompt &amp; Observatory Log</h3>
+              <p data-i18n="pp_card2_d">Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.</p>
+            </div>
+
+            <div class="constellation-pills" role="tablist" aria-label="Quiet Companion Modes" style="margin-top: 0;">
+              <button type="button" class="con-pill active" data-comp="arrival" onclick="selectCompanionTab('arrival')" data-i18n="pp_tab_arrival">Arrival Prompt</button>
+              <button type="button" class="con-pill" data-comp="connect" onclick="selectCompanionTab('connect')" data-i18n="pp_tab_connect">Silent Auto-Connect</button>
+              <button type="button" class="con-pill" data-comp="chronometer" onclick="selectCompanionTab('chronometer')" data-i18n="pp_tab_chrono">Observatory Log</button>
+            </div>
+
+            <div class="pp-comp-stage" id="ppCompStage" aria-live="polite">
+              <div>
+                <div class="pp-comp-kicker" id="ppCompKicker">FLIGHT ARRIVAL · ZERO GPS TRACKING</div>
+                <div class="pp-comp-title" id="ppCompTitle">One-Tap Home Switch the Moment You Land</div>
+              </div>
+              <div class="pp-comp-visual" id="ppCompVisual"></div>
+              <p class="pp-comp-desc" id="ppCompDesc">Opt-in arrival awareness notices when your phone enters a new time zone and offers a single tap to align your watch—never tracking continuous GPS or saving coordinates.</p>
+            </div>
+
+            <div class="cel-footnote" data-i18n="pp_r_note">All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.</div>
           </div>
         </div>
       </div>
@@ -1683,23 +1760,19 @@
         obs2_d: "An offline M2/S2 lunar tide model computes coastal High/Low tides and Spring/Neap cycles—or honest lunar tidal force % when you are inland.",
         obs3_sub: "1:1 WIDGET CRAFT", obs3_t: "Syringe Hands & Golden Arc",
         obs3_d: "iOS Home Widgets now mirror the app’s stepped syringe hands, 3-layer center pinion hub, and Golden/Blue Hour sky arc in balanced proportion.",
-        pp_label: "03 · WATCH PASSPORT & SMART COMPANION",
-        pp_title: "A Living 3D Chronicle of Every Mile—And a Watch That Greets You Silently.",
-        pp_lead: "Built for collectors who cross time zones. Watch Passport turns your GMT switches into a 10-year 3D horological globe, while silent auto-connect, arrival alerts, and observatory-grade telemetry keep your watch poised without ever draining battery or storing GPS.",
-        pp_card1_k: "3D WATCH PASSPORT GLOBE · FUMÉ & NOIR",
-        pp_card1_t: "Interactive 3D Globe & 3× Shareable Journey Cards",
-        pp_card1_d: "Pinch-to-zoom orthographic Earth with live solar twilight penumbra, great-circle flight arcs, 10-year 2,000-journey archive, and instant Fumé / Noir PNG export.",
-        pp_card2_k: "SMART COMPANION · ZERO BATTERY DRAIN",
-        pp_card2_t: "Silent Auto-Connect, Flight Arrival & Observatory Log",
-        pp_card2_d: "Reconnects quietly to your remembered timepiece on open, detects new time zones on landing, and charts 30-day chronometer drift and remaining power reserve.",
-        pp1_sub: "3D PASSPORT GLOBE", pp1_t: "Every City, Archived for 10 Years",
-        pp1_d: "Each Home city switch appends an offline great-circle leg—summing total distance in Earth-circumference multiples with optional Fumé or Noir 3× PNG export.",
-        pp2_sub: "SILENT AUTO-CONNECT", pp2_t: "Ready the Instant You Open",
-        pp2_d: "Directly reconnects to your last watch ID with a breathing Fumé aura—eliminating manual scan friction while keeping idle Bluetooth draw at zero.",
-        pp3_sub: "ARRIVAL TIMEZONE", pp3_t: "One-Tap Home Switch on Landing",
-        pp3_d: "Opt-in cellular-tower region change alerts suggest the matching city when you land—zero continuous GPS, zero stored coordinates.",
-        pp4_sub: "OBSERVATORY LOG", pp4_t: "Chronometer Drift & Autonomy",
-        pp4_d: "Subtle sparklines record your Calibre D10's 30-day RTC precision (s/day) and estimated days of power reserve—stored 100% locally.",
+        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
+        pp_title: "A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.",
+        pp_lead: "Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.",
+        pp_card1_k: "3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM",
+        pp_card1_t: "Every City & Every Moon, Engraved in Fumé or Noir",
+        pp_card1_d: "Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.",
+        pp_stat_dist: "DISTANCE", pp_stat_cities: "CITIES", pp_stat_orbit: "EARTH ORBITS",
+        pp_l_note: "Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.",
+        pp_card2_k: "QUIET COMPANION · EFFORTLESS DAILY RITUAL",
+        pp_card2_t: "Silent Reconnect, Arrival Prompt & Observatory Log",
+        pp_card2_d: "Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.",
+        pp_tab_arrival: "Arrival Prompt", pp_tab_connect: "Silent Auto-Connect", pp_tab_chrono: "Observatory Log",
+        pp_r_note: "All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.",
         cel_label: "04 · CELESTIAL POETICS", cel_title: "An Engraved Moon Face & Six Seasonal Constellations.",
         cel_lead: "Inspired by classic Geneva moonphase pocket watches, Off-Grid+ calculates the sky above all 37 cities completely offline—revealing a living Antique Moon Face and the true constellations of each season and hemisphere.",
         moon_kicker: "ANTIQUE MOON FACE · 29.53-DAY LUNAR CYCLE", moon_title: "Four Subtle Expressions Carved Into Moonlight",
@@ -1807,23 +1880,19 @@
         obs2_d: "完全オフラインの M2/S2 潮汐モデルが満潮・干潮と大潮/中潮/小潮を算出。内陸都市では月の潮汐力（%）へ切り替わる誠実な計器設計です。",
         obs3_sub: "1:1 ウィジェット造形", obs3_t: "段差シリンジ針 & Golden Hour アーク",
         obs3_d: "iOS ホーム画面ウィジェットをアプリ本体と 1:1 の針・3層ハブ造形へ刷新。色温度グラデーション太陽弧とスリムな Voice ピルで黄金比に整えました。",
-        pp_label: "03 · WATCH PASSPORT & SMART COMPANION",
+        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
         pp_title: "時計と巡った旅を 3D 地球儀に刻み、開くだけで静かに寄り添う。",
-        pp_lead: "時差を越える愛好家のために。都市切替を 10 年分の 3D ウォッチパスポートへ自動アーカイブし、開くだけのサイレント自動接続・着陸時差提案・クロノメーター精度ログを、電池消費ゼロ・GPS 座標保存ゼロで実現しました。",
-        pp_card1_k: "3D ウォッチパスポート地球儀 · FUMÉ & NOIR",
-        pp_card1_t: "回転する 3D 地球儀 & 3× 高解像度シェアカード",
-        pp_card1_d: "ピンチズーム＆昼夜薄明ペンアンブラ付き正射影 3D 地球儀。最大 10 年・2,000 旅をオフライン保存し、Fumé / Noir 切替で高解像度 PNG シェア可能。",
-        pp_card2_k: "スマートコンパニオン · 待機消費ゼロ",
-        pp_card2_t: "サイレント自動接続・着陸時差提案・天文台ログ",
-        pp_card2_d: "起動直後に記憶済み時計へ静かに再接続し、着陸時のタイムゾーン変化をワンタップ提案。30 日間の日差トレンドと電池残存日数を見守ります。",
-        pp1_sub: "3D パスポート地球儀", pp1_t: "巡った全都市を 10 年アーカイブ",
-        pp1_d: "ホーム都市を切り替えるだけで大圏航路と総移動距離（地球周回倍率）をオフライン記録。Fumé / Noir の 3× 高解像度カードで共有できます。",
-        pp2_sub: "サイレント自動接続", pp2_t: "アプリを開いた瞬間、静かに繋がる",
-        pp2_d: "前回の時計 ID へ直接再接続し、呼吸するようなフュメのオーラで接続状態を表現。待機中の無駄なバッテリー消費は一切ありません。",
-        pp3_sub: "着陸時タイムゾーン提案", pp3_t: "旅先に降りたら、1タップでホーム切替",
-        pp3_d: "任意 ON の基地局ベース大幅移動検知で新しい時差をお知らせ。常時 GPS 追跡も位置座標の保存も一切行いません。",
-        pp4_sub: "天文台テレメトリ", pp4_t: "クロノメーター日差 & 残存日数ログ",
-        pp4_d: "Calibre D10 の 30 日平均日差（秒/日）と推定パワーリザーブ残存日数を、端正なスパークラインで端末内に静かに記録します。",
+        pp_lead: "新しい街に降り立ってホーム都市を切り替えるたび、航路と距離、そしてその夜に浮かんでいた月まで 10 年ぶんオフラインで静かに記録。日常の接続や精度の見守りも、気配を感じさせない自然さに整えました。",
+        pp_card1_k: "3D ウォッチパスポート · 10 年残る旅のアーカイブ",
+        pp_card1_t: "巡った都市と月を、Fumé と Noir の 2 つの装いで",
+        pp_card1_d: "下のボタンで仕上げを切り替えられます。最大 2,000 旅を完全オフラインの 3D 地球儀に刻み、Fumé / Noir の 3× 高解像度カードとして大切な記憶を手元に残せます。",
+        pp_stat_dist: "総移動距離", pp_stat_cities: "訪問都市", pp_stat_orbit: "地球周回",
+        pp_l_note: "実際の時計での都市切替だけを自動記録（10分以内の誤操作アンドゥ付き）。地図サーバーへの通信も位置追跡も一切ありません。",
+        pp_card2_k: "静かなコンパニオン · 気配を消した日常の心地よさ",
+        pp_card2_t: "着陸時の時差提案、開くだけの自動接続、私設天文台ログ",
+        pp_card2_d: "必要な瞬間だけ静かに手を差し伸べる設計。新しい街への着陸、アプリを開いた瞬間の再接続、30 日間の精度とバッテリー残存日数を穏やかに見守ります。",
+        pp_tab_arrival: "着陸時の時差提案", pp_tab_connect: "開くだけの自動接続", pp_tab_chrono: "天文台ログ",
+        pp_r_note: "精度ログも着陸通知もすべて端末内完結。待機中のバッテリー消費はゼロです。",
         cel_label: "04 · CELESTIAL POETICS", cel_title: "月齢で表情を変える月と、季節の 6 星座。",
         cel_lead: "ジュネーブの古典的なムーンフェイズ懐中時計に倣い、GPS も通信も使わずに全 37 都市の空を算出。静かに表情を変えるアンティーク・ムーンフェイスと、その都市・その季節に実際に昇る星座を漆黒の夜空に刻みます。",
         moon_kicker: "アンティーク・ムーンフェイス · 29.53日の朔望周期", moon_title: "月光に彫り出される、4 つの繊細な表情",
@@ -2113,6 +2182,158 @@
       updateObsScrubber(990);
     }
 
+    // Chapter 3 Interactive Watch Passport & Quiet Companion
+    let ppFinish = "fume";
+    let ppUnit = "km";
+    let ppCompTab = "arrival";
+
+    function setPassportFinish(f) {
+      ppFinish = f;
+      document.getElementById("ppFinishFume")?.classList.toggle("active", f === "fume");
+      document.getElementById("ppFinishNoir")?.classList.toggle("active", f === "noir");
+      renderPassportCard();
+    }
+
+    function setPassportUnit(u) {
+      ppUnit = u;
+      document.getElementById("ppUnitKm")?.classList.toggle("active", u === "km");
+      document.getElementById("ppUnitMi")?.classList.toggle("active", u === "mi");
+      renderPassportCard();
+    }
+
+    function renderPassportCard() {
+      const stage = document.getElementById("ppGlobeStage");
+      if (!stage) return;
+      const isNoir = ppFinish === "noir";
+      stage.classList.toggle("is-noir", isNoir);
+      const ed = document.getElementById("ppEditionLabel");
+      if (ed) {
+        ed.textContent = isNoir
+          ? (lang === "ja" ? "NOIR OBSIDIAN · ウォッチパスポート" : "NOIR OBSIDIAN · TIMEPIECE PASSPORT")
+          : (lang === "ja" ? "FUMÉ EDITION · ウォッチパスポート" : "FUMÉ EDITION · TIMEPIECE PASSPORT");
+      }
+      const sphere = document.getElementById("ppSphereCircle");
+      if (sphere) {
+        sphere.setAttribute("fill", isNoir ? "url(#ppSphereNoir)" : "url(#ppSphereFume)");
+        sphere.setAttribute("stroke", isNoir ? "rgba(214,198,165,0.48)" : "rgba(125,211,252,0.42)");
+      }
+      const a1 = document.getElementById("ppArc1");
+      const a2 = document.getElementById("ppArc2");
+      if (a1) a1.setAttribute("stroke", isNoir ? "#d6c6a5" : "#38bdf8");
+      if (a2) a2.setAttribute("stroke", isNoir ? "#f1e6cf" : "#7dd3fc");
+      const dist = document.getElementById("ppDistVal");
+      if (dist) dist.textContent = ppUnit === "km" ? "48,200 km" : "29,950 mi";
+    }
+
+    const COMPANION_TABS = {
+      arrival: {
+        en: {
+          kicker: "FLIGHT ARRIVAL · ZERO GPS TRACKING",
+          title: "One-Tap Home Switch the Moment You Land",
+          desc: "Opt-in arrival awareness notices when you enter a new time zone and offers a single tap to align your timepiece—without continuous GPS or storing location history.",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">LANDED IN TOKYO (UTC+9)?</div>
+              <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">Singapore (UTC+8) → Tokyo (UTC+9)</div>
+            </div>
+            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">Switch Home</span>
+          </div>`
+        },
+        ja: {
+          kicker: "着陸時の時差提案 · 常時 GPS 追跡なし",
+          title: "旅先に降り立った瞬間、1 タップで現地時刻へ",
+          desc: "任意 ON の着陸検知が新しいタイムゾーンへの移動を静かに捉え、ワンタップで時計のホーム都市を切り替えられます。位置座標の保存は一切行いません。",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">東京（UTC+9）に到着しましたか？</div>
+              <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">シンガポール (UTC+8) → 東京 (UTC+9)</div>
+            </div>
+            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">ホームを切替</span>
+          </div>`
+        }
+      },
+      connect: {
+        en: {
+          kicker: "SILENT AUTO-CONNECT · ZERO IDLE DRAIN",
+          title: "Poised & Connected the Instant You Open",
+          desc: "A breathing Fumé aura quietly reconnects to your remembered watch as soon as you open the app—no manual scan screens, and zero background battery drain when closed.",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pp-aura-dot"></span>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#f8fafc;">Reconnecting silently…</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:1px;">Calibre D10 · Ready in under 2 seconds</div>
+              </div>
+            </div>
+            <span style="padding:5px 10px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.42);font-size:10.5px;font-weight:800;color:#6ee7b7;">● Connected · 92%</span>
+          </div>`
+        },
+        ja: {
+          kicker: "サイレント自動接続 · 待機消費ゼロ",
+          title: "アプリを開いた瞬間、気配なく時計と繋がる",
+          desc: "スキャン画面を開く手間もなく、呼吸するようなフュメのオーラとともに記憶済みの時計へ静かに再接続。アプリを閉じている間の電池消費は一切ありません。",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pp-aura-dot"></span>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#f8fafc;">時計へ静かに再接続中…</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:1px;">Calibre D10 · 操作不要で即座に同期</div>
+              </div>
+            </div>
+            <span style="padding:5px 10px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.42);font-size:10.5px;font-weight:800;color:#6ee7b7;">● 接続中 · 92%</span>
+          </div>`
+        }
+      },
+      chronometer: {
+        en: {
+          kicker: "PRIVATE OBSERVATORY LEDGER · 30-DAY LOG",
+          title: "Chronometer Rate & Remaining Autonomy",
+          desc: "Like a quiet Geneva observatory sheet kept solely on your phone—follow your timepiece's 30-day precision rate and estimated days of power reserve at a glance.",
+          visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
+            <div>
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">PRECISION RATE</div>
+              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 s/day</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30-day local average</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">POWER RESERVE</div>
+              <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-top:2px;">88% · ~42d</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">Estimated autonomy</div>
+            </div>
+          </div>`
+        },
+        ja: {
+          kicker: "私設天文台ログ · 30日間の静かな記録",
+          title: "クロノメーター日差とパワーリザーブ残存日数",
+          desc: "ジュネーブ天文台の検定書のように、腕元の時計が刻む 30 日間の日差トレンドと推定バッテリー残存日数を、端末内だけに端正なグラフで記録します。",
+          visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
+            <div>
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">平均日差</div>
+              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 秒/日</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30日間ローカル記録</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">残存パワーリザーブ</div>
+              <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-top:2px;">88% · 約42日</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">推定稼働日数</div>
+            </div>
+          </div>`
+        }
+      }
+    };
+
+    function selectCompanionTab(tab) {
+      ppCompTab = tab;
+      document.querySelectorAll("[data-comp]").forEach(b => b.classList.toggle("active", b.dataset.comp === tab));
+      const d = COMPANION_TABS[tab][lang];
+      const k = document.getElementById("ppCompKicker");
+      if (!k) return;
+      k.textContent = d.kicker;
+      document.getElementById("ppCompTitle").textContent = d.title;
+      document.getElementById("ppCompVisual").innerHTML = d.visual;
+      document.getElementById("ppCompDesc").textContent = d.desc;
+    }
+
     let lang = (navigator.language || "en").startsWith("ja") ? "ja" : "en";
     function applyLang() {
       const c = COPY[lang];
@@ -2130,6 +2351,8 @@
       selectConstellation(curCon);
       renderObsPlace();
       updateObsScrubber(obsScrubMins);
+      renderPassportCard();
+      selectCompanionTab(ppCompTab);
       const sh = document.getElementById("selfHostLink");
       if (sh) {
         sh.href = lang === "ja"
