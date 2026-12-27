@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.1.1`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.0`)
 
 > [!WARNING]
 > **ご注意（非公式アプリ・自己責任でのご利用について）**
@@ -8,13 +8,13 @@
 
 > **Language / 言語**: **日本語** | [English](./README.en.md)
 > **アプリ名**: `Off-Grid+`（Calibre D10 Companion）
-> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.1.1+1`）
-> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`main` = 公開中 `v1.1.0` · 本ブランチ = 次期 `v1.1.1+1`）
+> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.0+1`）
+> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`main` = 公開中 `v1.1.1` · 本ブランチ = 次期 `v1.2.0+1`）
 
 <!-- Quick Navigation Menu -->
 | ドキュメント | ページ内メニュー | リソース & リリース |
 | :--- | :--- | :--- |
-| [日本語 README](./README.md) · [English](./README.en.md) | [v1.1.1 新機能ハイライト](#whats-new-in-v111--開くだけで繋がり旅と精度を見守るスマートコンパニオン) · [v1.1.0 ハイライト](#whats-new-in-v110--腕元の高級時計を-iphone-全体へ拡張) | [紹介ページ & 26秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [日本語 README](./README.md) · [English](./README.en.md) | [v1.2.0 新機能ハイライト](#whats-new-in-v120--world-time-observatory--天文潮汐コンプリケーション) · [v1.1.1 ハイライト](#whats-new-in-v111--開くだけで繋がり旅と精度を見守るスマートコンパニオン) | [紹介ページ & 26秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [サポート / FAQ](./SUPPORT.md) · [プライバシー](./PRIVACY.md) | [オンデバイス自然語](#オンデバイス自然語コマンドガイドaiapiキー不要完全オフライン) · [使い方 & ゲストモード](#使い方エンドユーザー向け) | [Web 版 (`web/`)](./web) · [モバイル版 (`mobile/`)](./mobile) |
 | [ライセンス (AGPL-3.0)](./LICENSE) | [システム構成](#システム構成図) · [ファイルマップ](#リポジトリ構成全ファイルマップ) · [引き継ぎ仕様](#ai-エージェント開発者向け-100-引き継ぎ技術仕様) | [図解 (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -31,6 +31,21 @@
 </p>
 
 **H. Moser & Cie. Streamliner Off-Grid（Calibre D10 / Sequent 基盤）** を、公式アプリなし・バックエンド不要・完全オフラインで操作できる **ネイティブ iOS / Android アプリ（Flutter）＋ セルフホスト Web Bluetooth PWA** スイートです。
+
+---
+
+## What's New in `v1.2.0` — World Time Observatory & 天文・潮汐コンプリケーション
+
+> **旅の思い出を残す最高の光、海辺のリゾートの潮汐、そして世界の時間を — 100% オフラインで。**  
+> `v1.2.0+1` では、すべて「オーナー自身が旅と日常で本当に欲しかった計器」を、スイス高級時計の美意識そのままに完全オフラインで実装しました。
+
+| | 新機能 | 体験のポイント |
+| :--- | :--- | :--- |
+| **01** | **World Time Observatory（24時間タイムスクラバー & Sweet Spot）** | GMT タブで指を滑らせるだけで最大 6 都市の時刻・昼夜・ビジネス時間帯を 24 時間同時プレビュー。複数都市の営業時間が重なる **Sweet Spot** を 3 段階コントラスト＋ヘアライン枠で強調し、稼働都市カウンター（`● 3/4 Business`）と都市タップ展開の **Destination Sky** を備えます。 |
+| **02** | **Travel Photographer's Sky（色温度太陽弧・Golden / Blue Hour）** | 日の出・日没のサンセットオレンジからゴールド、シャンパン、日中の空、両端の **Blue Hour（トワイライト）** まで滑らかに移ろう太陽弧を Quick & GMT に搭載。オフライン NOAA 太陽高度・方位角（`SUN 18° · 246° WSW`）と、撮影 15 分前に時計の Alarm 2＋Dynamic Island を予約する **`🔔 -15m` ワンタップ時計アラーム** を追加。 |
+| **03** | **Maréographe（3D フリップ潮汐コンプリケーション）** | Quick タブ上部の文字盤カードを **3D Y軸フリップ** すると、完全オフライン M2/S2 二重調和モデルによる **月齢連動の潮汐計（マレオグラフ）** へ裏返ります。沿岸都市では 24 時間マリン・フュメ波・満潮/干潮・大潮/中潮/小潮を表示し、内陸都市（シャフハウゼン等）では誠実に「月の潮汐力（%）」を表示します。 |
+| **04** | **iOS ウィジェット刷新（1:1 文字盤造形 & Golden Hour アーク）** | ホーム画面ウィジェットの針・ハブ・ベゼルをアプリ本体の `FumeDial` と **1:1 完全統一**（段差シリンジ白針・3 層センターハブ・シャープな白ベゼル）。Golden / Blue Hour 色温度アーク対応と Medium ウィジェットの黄金比バランス（`24pt` Voice ピル・`40pt` 天空アーク・`90pt` 文字盤）を実装。 |
+| **05** | **AI / 音声ワンタイムアラーム精度改善** | 「20時35分にワンタイムのアラーム」のような時刻指定＋単発指示を、`repeat_mask: 0`（`ONCE`）かつリアルタイム時計基準で 1 分のズレもなく正確に設定できるよう修正（AI・オフライン双方対応）。 |
 
 ---
 
@@ -59,10 +74,13 @@
 
 ### プラットフォーム別バージョン・機能対応表（iOS / Android / Web）
 
-iOS・Android は同じ Flutter コードベース（`1.1.1+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 通知トリガー）の違いは以下のとおりです。
+iOS・Android は同じ Flutter コードベース（`1.2.0+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 通知トリガー）の違いは以下のとおりです。
 
-| 機能カテゴリ | iOS (`v1.1.1+1`) | Android (`v1.1.1+1`) | Web (`v1.1.0`) | 違い・補足 |
+| 機能カテゴリ | iOS (`v1.2.0+1`) | Android (`v1.2.0+1`) | Web (`v1.1.0`) | 違い・補足 |
 | :--- | :---: | :---: | :---: | :--- |
+| **World Time Observatory（24h スクラバー & Sweet Spot）** | ✅ | ✅ | — | 24 時間同時プレビュー・ビジネス重複ハイライト・Destination Sky 展開 |
+| **Travel Photographer's Sky（Golden/Blue Hour & `-15m`）** | ✅ | ✅ | — | 色温度太陽弧・太陽高度/方位角・ワンタップ `-15m` 時計アラーム |
+| **Maréographe（3D フリップ月齢潮汐計）** | ✅ | ✅ | — | 完全オフライン M2/S2 潮汐モデル（沿岸は潮汐波、内陸は月の潮汐力 %） |
 | **BLE 接続・ハンドシェイク・自動再接続** | ✅ | ✅ | ✅ *(手動)* | iOS/Android とも起動時サイレント自動接続対応。Android は切断後の BLE クールダウン待機も内蔵 |
 | **クイックアラーム 2（1回だけ鳴動・±30秒丸め）** | ✅ | ✅ | ✅ | 36目盛りホロジカルゲージ・次回接続時自動 OFF |
 | **クイックアラーム端末通知（任意・デフォルト OFF）** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` / Android: `AlarmManager` 正確アラーム（`QuickAlarmNotify.kt`） |
@@ -75,7 +93,7 @@ iOS・Android は同じ Flutter コードベース（`1.1.1+1`）で **アプリ
 | **NOAA 太陽軌道・季節星座 & アンティーク・ムーンフェイス** | ✅ | ✅ | — | 全 37 都市完全オフライン計算（アプリ本体は iOS/Android 完全同一） |
 | **Dynamic Island & ロック画面 Live Activity** | ✅ | — | — | iOS `ActivityKit` 固有機能（Android はアプリ内ライブカウントダウン＋端末通知で対応） |
 | **Home / Lock Screen ウィジェット（`↻` 即時同期）** | ✅ | — | — | iOS `WidgetKit` 固有機能（Android ウィジェットは未実装） |
-| **アプリ内 Tip Jar（ドネーション）** | ✅ | ✅ | — | iOS は StoreKit 2、Android は Google Play Billing の消耗型 IAP。Web は GitHub Sponsors |
+| **アプリ内 Tip Jar（ドネーション）** | ✅ | — | — | iOS は StoreKit 2 消耗型 IAP。Android は Google Play Non-Trader プライバシー保護のため完全非課金（Billing SDK 非搭載）。Web は GitHub Sponsors |
 
 ---
 
@@ -369,8 +387,8 @@ flowchart LR
 | `.github/workflows/auto-close-prs.yml` / `.github/PULL_REQUEST_TEMPLATE.md` | オーナー＆`dependabot[bot]` 以外の外部 PR を案内コメント付きで自動クローズ |
 | `.github/dependabot.yml` / `.github/FUNDING.yml` | 週次依存脆弱性チェック（GitHub Actions / Flutter pub）および GitHub Sponsors 設定 |
 | `SECURITY.md` | Public リポジトリ向け脆弱性報告ポリシー・セキュリティ設計要約 |
-| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD / `robots.txt` / `sitemap.xml` / 26秒 v1.1.1 動画 / 8枚スクリーンショットギャラリー / v1.1.1 Watch Passport・Smart Companion・天文・ウィジェット図解付き） |
-| `docs/appstore-screenshots-v1.1.1/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / 3D Watch Passport / 天文月齢 / ウィジェット / 音声 / Smart Companion / GMT / 3テーマ）＆申請メタデータ・SNS ローンチキット |
+| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD / `robots.txt` / `sitemap.xml` / 26秒動画 / `v1.2.0` 8枚ギャラリー / インタラクティブ 3D 潮汐フリップ・24h スクラバー・Watch Passport・天文図解付き） |
+| `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / Golden & Blue Hour / 3D Lunar Tide / 24h Observatory / 3D Watch Passport / 1:1 Fumé Widgets / Voice & AI / 3 Themes）＆申請メタデータ・SNS ローンチキット |
 | `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.1.1` 3D Watch Passport＆Smart Companion 図解**、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
 | `README.md` / `README.en.md` | 日本語 / 英語 100% 引き継ぎドキュメント |
 
@@ -524,7 +542,7 @@ sequenceDiagram
      - **GMT 昼夜＆営業時間インジケーター＆3D 天球儀 Watch Passport（`v1.1.1`）**: GMT タブの各都市行を NOAA `AstronomyInfo.compute` に基づく正確な昼夜判定＋現地 9:00–18:00 の営業中インジケーターへ刷新。Home 都市切替時に端末内 `SharedPreferences`（`moser_travel_journal_v1`・最大 2,000 件・10分以内の戻し誤操作を自動取消・`moser_distance_miles` で `km / mi` 切替・削除確認ダイアログ付き・手動追加の到着都市デフォルトは `SCHAFFHAUSEN`）へ大圏距離（Haversine 公式）付きで自動記録。`TravelJournalSheet` では **1本指慣性回転＋2本指ピンチズーム（地図タッチ時スクロール完全ロック）＋`3D/2D` 切替＋ソフト・トワイライト昼夜半影＋季節星座＋左リアルタイム文字盤＆右アンティーク・ムーンフェイス＋`Fumé / Noir` 装丁切替＋地球周回サブタイトル＋各旅の過去月齢** を備え、好きな 3D 角度のまま `RepaintBoundary` 3× PNG として共有可能。iOS は `UIActivityViewController`、Android はシステムの共有シートを使う（外部パッケージゼロ）。
      - **完全ボイス主役 UI（案B）**: テキスト入力欄とタップ実行チップを廃止し、中央の「タップして話す」ボイスステージ＋非タップ型の静かな 2×2 話しかけガイド（タイマー／アラーム／GMT 都市／時計設定）＋最近の操作履歴に統一。下部タブはオンデバイス時 `音声 / Voice`（マイクアイコン）、BYOK AI 設定時のみ `AI`（✨アイコン）に動的切替し、音声認識言語（`🎤 JA ▾`）は `setLang` 時にアプリ設定言語へ自動追従リセットされる（個別上書きも可）。
    - **iOS / Android 実装パリティ＆リリース引き継ぎマトリクス（AI エージェント向け 100% 引き継ぎ）**:
-     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.1.1+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner`（`FLUTTER_BUILD_NAME` / `FLUTTER_BUILD_NUMBER`）・設定画面フッター（動的表示）の唯一の正。
+     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.0+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）・設定画面フッター（動的表示）の唯一の正。
        - **注意（App Store 提出前チェック）**: `mobile/ios/Runner.xcodeproj/project.pbxproj` の `OffGridWidgetExtension` ターゲットは現在 `MARKETING_VERSION = 1.0` / `CURRENT_PROJECT_VERSION = 1` になっているため、App Store Connect へアーカイブ提出する前にメインアプリ（`1.1.1` / `1`）と一致させること。
        - **Web 版（`web/`）**: `v1.1.0` 維持（`web/index.html`・`web/sw.js`）。モバイル専用の `v1.1.1` 機能（自動接続・通知・テレメトリ・Watch Passport）は Web 版には含まない。
      - **ネイティブブリッジ（`MethodChannel('offgrid/widget')` / `MethodChannel('offgrid/voice')`）の OS 別実装対応表**:

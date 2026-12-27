@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.1.1`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.0`)
 
 > [!WARNING]
 > **Disclaimer (Unofficial Project — Use at Your Own Risk)**
@@ -8,13 +8,13 @@
 
 > **Language / 言語**: [日本語](./README.md) | **English**
 > **App Name**: `Off-Grid+` (Calibre D10 Companion)
-> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.1.1+1`)
-> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`main` = live release `v1.1.0` · this branch = upcoming `v1.1.1+1`)
+> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.0+1`)
+> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`main` = live release `v1.1.1` · this branch = upcoming `v1.2.0+1`)
 
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
 | :--- | :--- | :--- |
-| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.1.1](#whats-new-in-v111--effortless-connection-travel-awareness--chronometer-telemetry) · [v1.1.0 Highlights](#whats-new-in-v110--your-timepiece-across-all-of-iphone) | [Product Page & 26s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.2.0](#whats-new-in-v120--world-time-observatory--celestial-complications) · [v1.1.1 Highlights](#whats-new-in-v111--effortless-connection-travel-awareness--chronometer-telemetry) | [Product Page & 26s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [Support / FAQ](./SUPPORT.md) · [Privacy Policy](./PRIVACY.md) | [On-Device Voice Guide](#on-device-natural-language-guide-zero-ai-key--100-offline) · [Getting Started](#getting-started-end-users) | [Web Edition (`web/`)](./web) · [Mobile (`mobile/`)](./mobile) |
 | [License (AGPL-3.0)](./LICENSE) | [Architecture](#system-architecture) · [File Map](#repository-file-map) · [Technical Handoff](#technical-handoff-specification-for-ai-agents--developers) | [Diagrams (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -31,6 +31,21 @@
 </p>
 
 An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bluetooth PWA** suite for controlling the **H. Moser & Cie. Streamliner Off-Grid (Calibre D10 / Sequent platform)** directly from your phone or desktop—no official app and no backend required for BLE.
+
+---
+
+## What's New in `v1.2.0` — World Time Observatory & Celestial Complications
+
+> **Read the golden light, the lunar tide, and every world time zone—100% offline.**  
+> `v1.2.0+1` brings together the travel, photography, and horological complications crafted for life with a Streamliner Off-Grid—zero GPS, zero network, zero accounts.
+
+| | Highlight | Experience |
+| :--- | :--- | :--- |
+| **01** | **World Time Observatory (24h Time Scrubber & Sweet Spot)** | Glide across 24 hours in the GMT tab to preview up to 6 registered cities simultaneously. Overlapping business hours glow in a 3-tier emerald **Sweet Spot** with a live active-city counter (`● 3/4 Business`), hairline legend, and tap-to-expand **Destination Sky**. |
+| **02** | **Travel Photographer's Sky (Golden & Blue Hour)** | Seamless camera color-temperature solar arc (Sunset Orange → Gold → Champagne → Sky + royal Blue Hour twilight edges) on both Quick and GMT tabs, offline NOAA solar elevation & azimuth (`SUN 18° · 246° WSW`), and a one-tap **Golden Hour `-15m` watch alarm** (Alarm 2 `ONCE` + Dynamic Island). |
+| **03** | **Maréographe (3D Lunar Tide Flip)** | Flip the Quick Hero card in 3D along the Y-axis to reveal an offline **M2/S2 dual-harmonic lunar tide** complication—24h marine Fumé wave, High/Low tides, Spring/Moderate/Neap cycles for coastal cities, and honest Lunar Tidal Force % for inland cities like Schaffhausen. |
+| **04** | **Refreshed iOS Widgets (1:1 Fumé Dial & Golden Hour)** | Home Screen widgets now match the main app's `FumeDial` **1:1** (stepped syringe white hands, 3-layer center pinion hub, crisp bezel, Snell Roundhand script) with the Golden/Blue Hour color-temperature arc and a refined Medium widget balance (`24pt` Voice pill, `40pt` arc, `90pt` dial). |
+| **05** | **Precision One-Time Voice & AI Alarms** | Explicit clock-time one-shot requests (e.g. "20:35 one-time alarm") now preserve `repeat_mask: 0` (`ONCE`) and compute against live watch time with zero drift across both BYOK AI and offline parsers. |
 
 ---
 
@@ -59,10 +74,13 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 
 ### Platform Version & Feature Parity Matrix (iOS / Android / Web)
 
-iOS and Android share the exact same Flutter codebase (`v1.1.1+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background notification triggers) differ by platform:
+iOS and Android share the exact same Flutter codebase (`v1.2.0+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background notification triggers) differ by platform:
 
-| Feature Area | iOS (`v1.1.1+1`) | Android (`v1.1.1+1`) | Web (`v1.1.0`) | Platform Notes |
+| Feature Area | iOS (`v1.2.0+1`) | Android (`v1.2.0+1`) | Web (`v1.1.0`) | Platform Notes |
 | :--- | :---: | :---: | :---: | :--- |
+| **World Time Observatory (24h Scrubber & Sweet Spot)** | ✅ | ✅ | — | Simultaneous 6-city 24h preview, overlapping Business Sweet Spot, tap-to-expand Destination Sky |
+| **Travel Photographer's Sky (Golden/Blue Hour & `-15m`)** | ✅ | ✅ | — | Color-temperature solar arc, NOAA sun elevation/azimuth, one-tap `-15m` watch alarm |
+| **Maréographe (3D Lunar Tide Flip)** | ✅ | ✅ | — | 100% offline M2/S2 lunar tide model (coastal marine wave & inland lunar tidal force %) |
 | **BLE Handshake & Silent Auto-Connect** | ✅ | ✅ | ✅ *(manual)* | Direct launch/resume reconnect on both mobile OSes; Android adds post-disconnect BLE settle delay |
 | **Quick Alarm 2 (One-Shot ±30s Rounding)** | ✅ | ✅ | ✅ | 36-tick horological gauge + auto-OFF on next reconnect |
 | **Quick Alarm Phone Notification (Opt-In)** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` · Android: `AlarmManager` exact alarm (`QuickAlarmNotify.kt`) |
@@ -75,7 +93,7 @@ iOS and Android share the exact same Flutter codebase (`v1.1.1+1`), delivering *
 | **NOAA Solar Horizon, Constellations & Moon Face** | ✅ | ✅ | — | 100% offline across all 37 Moser cities (identical in-app rendering on iOS & Android) |
 | **Dynamic Island & Lock Screen Live Activity** | ✅ | — | — | iOS `ActivityKit` exclusive (Android uses in-app live countdown + phone notification) |
 | **Home & Lock Screen Widgets (`↻` Sync)** | ✅ | — | — | iOS `WidgetKit` exclusive (Android home widgets not yet implemented) |
-| **In-App Tip Jar (Donationware)** | ✅ | ✅ | — | iOS StoreKit 2 and Android Google Play Billing consumable IAP (Web via GitHub Sponsors) |
+| **In-App Tip Jar (Donationware)** | ✅ | — | — | iOS StoreKit 2 consumable IAP. Android stays 100% non-monetized (zero Billing SDK) to preserve Non-Trader privacy on Google Play. Web via GitHub Sponsors |
 
 ---
 
@@ -458,9 +476,8 @@ flowchart LR
      - **GMT Day/Night & Business Hours + 3D Celestial Watch Passport (`v1.1.1`)**: Upgrades GMT city rows with offline NOAA `AstronomyInfo.compute` day/night icons and a subtle local business-hours (9:00–18:00) indicator. Automatically logs Home city transitions locally (`moser_travel_journal_v1`, max 2,000 entries, 10-min accidental-return undo, delete confirmation dialog, `moser_distance_miles` for `km / mi` toggle, manual Add Trip defaults destination to `SCHAFFHAUSEN`) with offline Haversine great-circle distance. `TravelJournalSheet` renders an interactive **3D Antique Celestial Globe** (1-finger inertial spin, 2-finger pinch zoom with parent scroll-lock, `3D/2D` toggle, soft feathered solar twilight penumbra, upper-left seasonal constellation, live watch dial + today's `AntiqueMoonFacePainter`, `Fumé / Noir` finishes, Earth-orbit subtitle, and per-trip historical moon phases) and exports a 3× retina 4:5 PNG through the native share sheet: iOS `UIActivityViewController`, Android `ACTION_SEND`, with zero extra packages.
      - **Pure Voice-First Tab (Option B)**: Removed the text field and tappable example chips in favor of a centered Tap-to-Speak voice stage + non-interactive 2×2 visual command guide (Timer / Alarm / GMT City / Watch) + recent history. Bottom tab dynamically switches between `Voice` (mic icon) when On-Device and `AI` (✨ icon) when BYOK AI is configured; changing app language (`setLang`) resets `_voiceLangOverride` so voice recognition automatically tracks the app language by default.
    - **iOS / Android Implementation Parity & Release Handoff Matrix (100% AI-Agent Ready)**:
-     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.1.1+1`) drives Android (`flutter.versionName` / `flutter.versionCode`), iOS `Runner` (`FLUTTER_BUILD_NAME` / `FLUTTER_BUILD_NUMBER`), and the dynamic Settings footer version string.
-       - **Pre-App-Store Reminder**: `OffGridWidgetExtension` in `mobile/ios/Runner.xcodeproj/project.pbxproj` currently has `MARKETING_VERSION = 1.0` / `CURRENT_PROJECT_VERSION = 1`; align it to `1.1.1` / `1` before uploading an archive to App Store Connect.
-       - **Web Edition (`web/`)**: Remains at `v1.1.0` (`web/index.html`, `web/sw.js`); mobile-only `v1.1.1` features (auto-connect, alerts, telemetry, Watch Passport) are intentionally omitted from Web.
+     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.2.0+1`) drives Android (`flutter.versionName` / `flutter.versionCode`), iOS `Runner` & `OffGridWidgetExtension` (`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`), and the dynamic Settings footer version string.
+       - **Web Edition (`web/`)**: Remains at `v1.1.0` (`web/index.html`, `web/sw.js`); mobile-only `v1.1.1`–`v1.2.0` features (auto-connect, alerts, telemetry, Watch Passport, Observatory, Tide) are intentionally omitted from Web.
      - **Native Bridge (`MethodChannel('offgrid/widget')` & `MethodChannel('offgrid/voice')`) Platform Map**:
 
        | Capability / Method | Dart Guard (`widget_bridge_service.dart` / `voice_input_service.dart`) | iOS Native (`mobile/ios/Runner/`) | Android Native (`mobile/android/.../moser_offgrid_mobile/`) |
