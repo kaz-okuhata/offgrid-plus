@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#0d263b"/>
+      <stop offset="55%" stop-color="#07101b"/>
+      <stop offset="100%" stop-color="#03050a"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1726"/>
+      <stop offset="100%" stop-color="#060b13"/>
+    </linearGradient>
+    <linearGradient id="tideCardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#092236"/>
+      <stop offset="100%" stop-color="#050d17"/>
+    </linearGradient>
+    <linearGradient id="skyTemp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f7cff"/>
+      <stop offset="10%" stop-color="#f97316"/>
+      <stop offset="24%" stop-color="#fbbf24"/>
+      <stop offset="38%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="62%" stop-color="#fde68a"/>
+      <stop offset="76%" stop-color="#fbbf24"/>
+      <stop offset="90%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#4f7cff"/>
+    </linearGradient>
+    <linearGradient id="tideFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="fumeDial" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#0e6292"/>
+      <stop offset="58%" stop-color="#073554"/>
+      <stop offset="100%" stop-color="#03111c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1120" height="560" rx="24" fill="url(#bgGlow)" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="42" y="48" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">OFF-GRID+ v1.2.0 · WORLD TIME OBSERVATORY &amp; CELESTIAL COMPLICATIONS</text>
+  <text x="42" y="70" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" letter-spacing="0.4">Golden &amp; Blue Hour Photographer's Sky · 3D Lunar Tide Maréographe (M2/S2) · 24h Time Scrubber &amp; Sweet Spot · 1:1 Fumé Dial Widgets — 100% Offline</text>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 1: TRAVEL PHOTOGRAPHER'S SKY (GOLDEN & BLUE HOUR)   -->
+  <!-- ========================================================= -->
+  <g transform="translate(40, 96)">
+    <rect width="332" height="426" rx="20" fill="url(#cardBg)" stroke="#fbbf24" stroke-opacity="0.34" stroke-width="1.2"/>
+    <text x="22" y="32" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1.8">01 · PHOTOGRAPHER'S SKY</text>
+    <text x="22" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Golden &amp; Blue Hour</text>
+    <text x="22" y="74" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">SINGAPORE · SUN 18° · 246° WSW</text>
+
+    <!-- Solar Color-Temp Arc -->
+    <g transform="translate(20, 96)">
+      <rect width="292" height="156" rx="14" fill="#050912" stroke="rgba(255,255,255,0.09)"/>
+      <line x1="16" y1="98" x2="276" y2="98" stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4"/>
+      <path d="M 18 108 Q 28 103 38 98" fill="none" stroke="#4f7cff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 254 98 Q 264 103 274 108" fill="none" stroke="#4f7cff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 38 98 Q 146 8 254 98" fill="none" stroke="url(#skyTemp)" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="216" cy="70" r="14" fill="#fbbf24" fill-opacity="0.24"/>
+      <circle cx="216" cy="70" r="7.5" fill="#07111d" stroke="#fbbf24" stroke-width="2.2"/>
+      <circle cx="216" cy="70" r="3.4" fill="#fde047"/>
+      <text x="18" y="128" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">SUNRISE 07:04</text>
+      <text x="18" y="143" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">✦ 07:04–07:49</text>
+      <text x="274" y="128" text-anchor="end" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">SUNSET 19:06</text>
+      <text x="274" y="143" text-anchor="end" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">18:21–19:06 ✦</text>
+    </g>
+
+    <!-- Blue Hour Schedule -->
+    <g transform="translate(20, 266)">
+      <rect width="292" height="44" rx="11" fill="rgba(79,124,255,0.10)" stroke="rgba(79,124,255,0.34)"/>
+      <text x="14" y="19" fill="#93c5fd" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2">BLUE HOUR TWILIGHT</text>
+      <text x="14" y="34" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">06:40–07:04  ·  19:06–19:30</text>
+    </g>
+
+    <!-- One-Tap -15m Watch Alarm -->
+    <g transform="translate(20, 322)">
+      <rect width="292" height="54" rx="12" fill="rgba(245,176,65,0.12)" stroke="rgba(245,176,65,0.42)"/>
+      <text x="14" y="23" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1">✦ GOLDEN HOUR IN 36M</text>
+      <text x="14" y="40" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="11">Arms Alarm 2 (ONCE) + Live Activity</text>
+      <rect x="218" y="13" width="62" height="28" rx="8" fill="rgba(251,191,36,0.24)" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <text x="249" y="31" text-anchor="middle" fill="#fef3c7" font-family="-apple-system, sans-serif" font-size="11" font-weight="800">🔔 -15m</text>
+    </g>
+
+    <text x="22" y="406" fill="#64748b" font-family="-apple-system, sans-serif" font-size="10.5">Offline NOAA solar ephemeris · Zero GPS or network</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 2: MARÉOGRAPHE (3D FLIP LUNAR TIDE)                 -->
+  <!-- ========================================================= -->
+  <g transform="translate(394, 96)">
+    <rect width="332" height="426" rx="20" fill="url(#tideCardBg)" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1.2"/>
+    <text x="22" y="32" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1.8">02 · MARÉOGRAPHE · 3D FLIP</text>
+    <text x="22" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Solar ⇄ Lunar Tide</text>
+    <text x="22" y="74" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">HONOLULU · M2 / S2 DUAL-HARMONIC</text>
+
+    <!-- 24h Marine Wave -->
+    <g transform="translate(20, 96)">
+      <rect width="292" height="156" rx="14" fill="#040b14" stroke="rgba(56,189,248,0.22)"/>
+      <line x1="12" y1="84" x2="280" y2="84" stroke="rgba(148,163,184,0.22)" stroke-dasharray="4 4"/>
+      <path d="M 12 96 C 36 124, 58 124, 82 82 C 106 40, 128 40, 152 84 C 176 126, 198 126, 222 82 C 246 40, 266 40, 280 78 L 280 144 L 12 144 Z" fill="url(#tideFill)"/>
+      <path d="M 12 96 C 36 124, 58 124, 82 82 C 106 40, 128 40, 152 84 C 176 126, 198 126, 222 82 C 246 40, 266 40, 280 78" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="117" cy="52" r="3.5" fill="#7dd3fc"/>
+      <text x="117" y="38" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">HIGH 09:42</text>
+      <circle cx="187" cy="114" r="3.5" fill="#94a3b8"/>
+      <text x="187" y="134" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">LOW 15:54</text>
+      <circle cx="246" cy="54" r="11" fill="#38bdf8" fill-opacity="0.26"/>
+      <circle cx="246" cy="54" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="202" y="12" width="78" height="20" rx="10" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="241" y="25.5" text-anchor="middle" fill="#7dd3fc" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="800">SPRING TIDE</text>
+    </g>
+
+    <!-- Rising Tide Banner -->
+    <g transform="translate(20, 266)">
+      <rect width="292" height="46" rx="11" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.36)"/>
+      <text x="14" y="20" fill="#7dd3fc" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1">↗ RISING TIDE · 78% LEVEL</text>
+      <text x="14" y="36" fill="#e0f2fe" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Next High 22:08 · Moon 15.1</text>
+    </g>
+
+    <!-- Inland Honest Fallback -->
+    <g transform="translate(20, 324)">
+      <rect width="292" height="52" rx="12" fill="rgba(15,23,36,0.78)" stroke="rgba(148,163,184,0.22)"/>
+      <text x="14" y="21" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2">INLAND HONEST MODE</text>
+      <text x="14" y="39" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700">SCHAFFHAUSEN · Lunar Tidal Force 94%</text>
+    </g>
+
+    <text x="22" y="406" fill="#64748b" font-family="-apple-system, sans-serif" font-size="10.5">3D Y-axis flip on Quick Hero card · 100% offline</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- PANEL 3: 24H TIME SCRUBBER & 1:1 FUMÉ DIAL WIDGET         -->
+  <!-- ========================================================= -->
+  <g transform="translate(748, 96)">
+    <rect width="332" height="426" rx="20" fill="url(#cardBg)" stroke="#34d399" stroke-opacity="0.34" stroke-width="1.2"/>
+    <text x="22" y="32" fill="#34d399" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1.8">03 · WORLD OBSERVATORY &amp; WIDGET</text>
+    <text x="22" y="54" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">24h Scrubber &amp; 1:1 Dial</text>
+    <text x="22" y="74" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">SWEET SPOT OVERLAP · 1:1 SYRINGE HANDS</text>
+
+    <!-- 24h Scrubber -->
+    <g transform="translate(20, 96)">
+      <rect width="292" height="132" rx="14" fill="#050912" stroke="rgba(255,255,255,0.09)"/>
+      <text x="14" y="24" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800">16:30 SGT · Sweet Spot</text>
+      <rect x="190" y="10" width="88" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="234" y="23.5" text-anchor="middle" fill="#6ee7b7" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800">● 3/4 Business</text>
+      <!-- 3-tier bar -->
+      <rect x="14" y="42" width="264" height="24" rx="7" fill="#0c1524" stroke="rgba(148,163,184,0.18)"/>
+      <rect x="166" y="42" width="54" height="24" fill="rgba(52,211,153,0.34)"/>
+      <line x1="166" y1="42" x2="220" y2="42" stroke="#34d399" stroke-width="2"/>
+      <line x1="166" y1="66" x2="220" y2="66" stroke="#34d399" stroke-width="2"/>
+      <line x1="186" y1="39" x2="186" y2="69" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="186" cy="54" r="6" fill="#ffffff" stroke="#38bdf8" stroke-width="2.2"/>
+      <!-- City mini rows -->
+      <text x="14" y="92" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">SINGAPORE <tspan fill="#6ee7b7">16:30</tspan></text>
+      <text x="156" y="92" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">SCHAFFHAUSEN <tspan fill="#6ee7b7">09:30</tspan></text>
+      <text x="14" y="114" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">LONDON <tspan fill="#94a3b8">08:30</tspan></text>
+      <text x="156" y="114" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">TOKYO <tspan fill="#6ee7b7">17:30</tspan></text>
+    </g>
+
+    <!-- 1:1 Fumé Dial Medium Widget Preview -->
+    <g transform="translate(20, 242)">
+      <rect width="292" height="134" rx="16" fill="#071320" stroke="#38bdf8" stroke-opacity="0.34"/>
+      <text x="14" y="20" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" letter-spacing="1.4">iOS MEDIUM WIDGET · 1:1 DIAL PARITY</text>
+      <!-- 1:1 FumeDial miniature -->
+      <g transform="translate(58, 78)">
+        <circle r="40" fill="url(#fumeDial)" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+        <rect x="-2.2" y="-35" width="1.8" height="6" rx="0.9" fill="#ffffff"/>
+        <rect x="0.4" y="-35" width="1.8" height="6" rx="0.9" fill="#ffffff"/>
+        <rect x="-0.9" y="29" width="1.8" height="5.5" rx="0.9" fill="#ffffff" opacity="0.9"/>
+        <rect x="29" y="-0.9" width="5.5" height="1.8" rx="0.9" fill="#ffffff" opacity="0.9"/>
+        <rect x="-34.5" y="-0.9" width="5.5" height="1.8" rx="0.9" fill="#ffffff" opacity="0.9"/>
+        <line x1="0" y1="0" x2="-15" y2="-11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="21" y2="-13" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle r="3.4" fill="#ffffff"/><circle r="1.7" fill="#060c14"/><circle r="0.8" fill="#ffffff"/>
+      </g>
+      <!-- Right side Golden Hour arc + slim 24pt Voice pill -->
+      <g transform="translate(114, 34)">
+        <rect width="164" height="54" rx="10" fill="#040811" stroke="rgba(251,191,36,0.26)"/>
+        <path d="M 12 42 Q 82 2 152 42" fill="none" stroke="url(#skyTemp)" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="128" cy="28" r="4" fill="#07111d" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="10" y="16" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="8" font-weight="800">✦ GOLDEN HOUR</text>
+        <rect y="62" width="164" height="24" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-opacity="0.45"/>
+        <text x="82" y="77.5" text-anchor="middle" fill="#e0f2fe" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" letter-spacing="0.8">🎙 VOICE · 24PT PILL</text>
+      </g>
+    </g>
+
+    <text x="22" y="406" fill="#64748b" font-family="-apple-system, sans-serif" font-size="10.5">Destination Sky + 1:1 stepped syringe hands &amp; hub</text>
+  </g>
+</svg>

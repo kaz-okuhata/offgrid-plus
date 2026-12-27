@@ -36,6 +36,10 @@
 
 ## What's New in `v1.2.0` — World Time Observatory & 天文・潮汐コンプリケーション
 
+<p align="center">
+  <img src="./docs/v1.2-world-observatory.svg" alt="Off-Grid+ v1.2.0 — Golden & Blue Hour Photographer's Sky, 3D Lunar Tide Maréographe, 24h World Time Scrubber & 1:1 Fumé Dial Widgets" width="100%" />
+</p>
+
 > **旅の思い出を残す最高の光、海辺のリゾートの潮汐、そして世界の時間を — 100% オフラインで。**  
 > `v1.2.0+1` では、すべて「オーナー自身が旅と日常で本当に欲しかった計器」を、スイス高級時計の美意識そのままに完全オフラインで実装しました。
 
@@ -373,7 +377,8 @@ flowchart LR
 | `mobile/ios/Runner/OffGridTipJar.storekit` | Xcode ローカル課金テスト用 StoreKit Configuration（USD `$2.99` / `$7.99` / `$14.99`） |
 | `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer` による `moser/voice` 実装。認識はアプリ内で行い、途中経過と音量を `onPartial` / `onLevel` で返す。Watch Passport の PNG は `FileProvider` 経由でシステムの共有シートへ渡す。Tip Jar は `offgrid/tipjar` |
 | `mobile/android/app/src/main/kotlin/.../TipJarBilling.kt` | Google Play Billing の消耗型 Tip Jar（`offgrid_tip_coffee` / `offgrid_tip_lunch` / `offgrid_tip_patron`）。購入後に consume して再購入できるようにする |
-| `mobile/test/widget_test.dart` | プロトコル・BYOK AI・6言語・`#XXXX` 抽出・Deep Link・`:00`秒＆RTCズレ補正・四捨五入・天文計算・端末タイムゾーン初期都市・自動時刻同期（±2秒以上）・テーマ連動＆ライブカウントダウン・Watch Passport・Smart Auto-Connect・デモモード回帰テスト（**全32テスト**） |
+| `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.0`)** 色温度グラデーション太陽弧・Blue Hour・太陽高度/方位角、オフライン M2/S2 潮汐波（Maréographe）、24時間ホロジカル・タイムスクラバー（Sweet Spot ハイライト＋稼働都市カウンター） |
+| `mobile/test/widget_test.dart` | プロトコル・BYOK AI・6言語・`#XXXX` 抽出・Deep Link・`:00`秒＆RTCズレ補正・四捨五入・天文計算・端末タイムゾーン初期都市・自動時刻同期（±2秒以上）・テーマ連動＆ライブカウントダウン・Watch Passport・Smart Auto-Connect・Golden/Blue Hour・Sweet Spot・Lunar Tide・3D フリップ・デモモード回帰テスト（**全37テスト**） |
 | `mobile/ios/Flutter/Debug.xcconfig` / `Release.xcconfig` | `TARGETED_DEVICE_FAMILY = 1`・デフォルト Bundle ID 設定＋`#include? "LocalSigning.xcconfig"`（個人署名は `.gitignore` 済みローカルファイルへ完全分離） |
 | `mobile/ios/Runner/PrivacyInfo.xcprivacy` | iOS 17+ 必須の Privacy Manifest（トラッキングなし・`UserDefaults` `CA92.1` 宣言、`project.pbxproj` で `Runner.app` へバンドル済み） |
 | `mobile/ios/Runner/{en,ja,fr,de,it,es}.lproj/InfoPlist.strings` | Bluetooth / マイク / 音声認識の iOS 権限ダイアログ 6言語ローカライズ（`project.pbxproj` の `PBXVariantGroup` で `Runner.app` へバンドル済み） |
@@ -389,7 +394,7 @@ flowchart LR
 | `SECURITY.md` | Public リポジトリ向け脆弱性報告ポリシー・セキュリティ設計要約 |
 | `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD / `robots.txt` / `sitemap.xml` / 26秒動画 / `v1.2.0` 8枚ギャラリー / インタラクティブ 3D 潮汐フリップ・24h スクラバー・Watch Passport・天文図解付き） |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / Golden & Blue Hour / 3D Lunar Tide / 24h Observatory / 3D Watch Passport / 1:1 Fumé Widgets / Voice & AI / 3 Themes）＆申請メタデータ・SNS ローンチキット |
-| `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.1.1` 3D Watch Passport＆Smart Companion 図解**、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
+| `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解**、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
 | `README.md` / `README.en.md` | 日本語 / 英語 100% 引き継ぎドキュメント |
 
 > **プライバシー厳守ルール**: `config.json`, `ble_scan.json`, `gatt_dump.json`, `*.py`, **`mobile/ios/Flutter/LocalSigning.xcconfig`** は `.gitignore` 済み。**個人の `m1_user_id`、時計 MAC アドレス／末尾4桁、個人 Railway URL、および個人 Apple Team ID / Bundle ID は絶対に Git にコミットしないこと**（iOS 実機署名は必ず `LocalSigning.xcconfig` に記載し、`project.pbxproj` を汚さないこと）。
@@ -543,6 +548,12 @@ sequenceDiagram
      - **完全ボイス主役 UI（案B）**: テキスト入力欄とタップ実行チップを廃止し、中央の「タップして話す」ボイスステージ＋非タップ型の静かな 2×2 話しかけガイド（タイマー／アラーム／GMT 都市／時計設定）＋最近の操作履歴に統一。下部タブはオンデバイス時 `音声 / Voice`（マイクアイコン）、BYOK AI 設定時のみ `AI`（✨アイコン）に動的切替し、音声認識言語（`🎤 JA ▾`）は `setLang` 時にアプリ設定言語へ自動追従リセットされる（個別上書きも可）。
    - **iOS / Android 実装パリティ＆リリース引き継ぎマトリクス（AI エージェント向け 100% 引き継ぎ）**:
      - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.0+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）・設定画面フッター（動的表示）の唯一の正。
+     - **`v1.2.0` 必須不変条件（Observatory・Photographer's Sky・Maréographe・1:1 Widget・AI 時刻精度）**:
+       - `WorldTimeScrubber`（`world_time_scrubber.dart`）は 96 スロット（15 分刻み）でビジネス重複 Sweet Spot を算出し、3 段階コントラスト＋稼働都市カウンター＋2 項目凡例を維持する。
+       - `SolarHorizonWidget`（`solar_horizon.dart`）は色温度グラデーション太陽弧・Blue Hour トワイライト・NOAA 太陽高度/方位角・Golden Hour `-15m` ワンタップアラーム（`setGoldenHourAlarm` → `QuickRepeatMode.once` + `setAlarm2InMinutes`）を Quick & GMT 双方で提供する。
+       - Quick Hero カードは 3D Y 軸フリップで `TideHorizonWidget`（`tide_horizon.dart`・M2/S2 二重調和オフライン潮汐モデル）へ裏返り、内陸都市では架空の海潮を描かず誠実に月の潮汐力 % を表示する。
+       - iOS ホーム画面ウィジェット（`OffGridHomeWidget.swift` / `OffGridSharedState.swift`）は `FumeDial` と 1:1 の段差シリンジ白針・3 層センターハブ・Golden/Blue Hour アークを維持する。
+       - `AiWatchParserService` および `_executeAiAction` は `repeat_mask: 0`（`ONCE`）を保持し、現在時刻として接続時スナップショットではなく `_liveWatchUtc` と現地時刻を渡す。
        - **注意（App Store 提出前チェック）**: `mobile/ios/Runner.xcodeproj/project.pbxproj` の `OffGridWidgetExtension` ターゲットは現在 `MARKETING_VERSION = 1.0` / `CURRENT_PROJECT_VERSION = 1` になっているため、App Store Connect へアーカイブ提出する前にメインアプリ（`1.1.1` / `1`）と一致させること。
        - **Web 版（`web/`）**: `v1.1.0` 維持（`web/index.html`・`web/sw.js`）。モバイル専用の `v1.1.1` 機能（自動接続・通知・テレメトリ・Watch Passport）は Web 版には含まない。
      - **ネイティブブリッジ（`MethodChannel('offgrid/widget')` / `MethodChannel('offgrid/voice')`）の OS 別実装対応表**:
