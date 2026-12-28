@@ -55,11 +55,11 @@ void main() {
       expect(AppStrings.of('ja').errBluetoothOff, 'Bluetooth をオンにしてください');
     });
 
-    test('TipJarService is enabled on iPhone only (Android stays non-monetized)', () {
+    test('TipJarService is available on iPhone and Android', () {
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       final tipJar = TipJarService();
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      expect(tipJar.isSupportedPlatform, isFalse);
+      expect(tipJar.isSupportedPlatform, isTrue);
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       expect(tipJar.isSupportedPlatform, isTrue);
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
