@@ -1158,6 +1158,17 @@ void main() {
     } else if (demoJa.evaluate().isNotEmpty) {
       await tester.tap(demoJa);
       await tester.pumpAndSettle();
+    } else {
+      final settingsJa = find.text('設定');
+      final settingsEn = find.text('Settings');
+      await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+      await tester.pumpAndSettle();
+      final btnEn = find.text('Try Demo Mode');
+      final btnJa = find.text('デモモードで試す');
+      final target = btnEn.evaluate().isNotEmpty ? btnEn : btnJa;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
     }
 
     final gmtJa = find.text('GMT都市');
@@ -1168,14 +1179,40 @@ void main() {
     expect(find.byKey(const Key('world-time-scrubber-track')), findsOneWidget);
     expect(find.byKey(const Key('gmt-city-sky-0')), findsNothing);
 
+    await tester.ensureVisible(find.byKey(const Key('gmt-city-row-0')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('gmt-city-row-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('gmt-city-sky-0')), findsOneWidget);
 
     // Tap again collapses cleanly
+    await tester.ensureVisible(find.byKey(const Key('gmt-city-row-0')));
     await tester.tap(find.byKey(const Key('gmt-city-row-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('gmt-city-sky-0')), findsNothing);
+
+    // Jump to Sweet Spot and verify participating city cards highlight in emerald surface
+    final sweetBtn = find.byKey(const Key('world-scrubber-sweetspot-btn'));
+    expect(sweetBtn, findsOneWidget);
+    await tester.ensureVisible(sweetBtn);
+    await tester.tap(sweetBtn);
+    await tester.pumpAndSettle();
+
+    var highlightedCount = 0;
+    var quietCount = 0;
+    for (var i = 0; i < 6; i++) {
+      final f = find.byKey(Key('gmt-city-card-$i'));
+      if (f.evaluate().isEmpty) break;
+      final c = tester.widget<AnimatedContainer>(f);
+      final dec = c.decoration as BoxDecoration?;
+      if (dec?.color == const Color(0xFF0A241E)) {
+        highlightedCount++;
+      } else {
+        quietCount++;
+      }
+    }
+    expect(highlightedCount, greaterThanOrEqualTo(3));
+    expect(quietCount, greaterThanOrEqualTo(1));
   });
 
   test('TideInfo computes coastal high/low tides, spring/neap cycles, and inland fallback', () {

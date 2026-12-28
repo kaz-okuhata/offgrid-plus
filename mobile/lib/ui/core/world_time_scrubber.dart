@@ -67,9 +67,7 @@ class WorldTimeScrubber extends StatelessWidget {
     final isAtAllMatch = sweetSpot.totalCities >= 2 && activeMatches == sweetSpot.totalCities;
     final isAtPeak = sweetSpot.maxMatches >= 2 && activeMatches == sweetSpot.maxMatches;
     final peakColor = sweetSpot.isAllCitiesOverlap ? MoserPalette.emerald : accent;
-    final counterColor = isAtAllMatch
-        ? MoserPalette.emerald
-        : (isAtPeak ? accent : MoserPalette.muted);
+    final counterColor = isAtPeak ? MoserPalette.emerald : MoserPalette.muted;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -77,7 +75,9 @@ class WorldTimeScrubber extends StatelessWidget {
         color: MoserPalette.bg.withValues(alpha: 0.72),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isPreview ? accent.withValues(alpha: 0.45) : MoserPalette.border,
+          color: isAtPeak
+              ? MoserPalette.emerald.withValues(alpha: 0.48)
+              : (isPreview ? accent.withValues(alpha: 0.45) : MoserPalette.border),
         ),
       ),
       child: Column(
@@ -216,33 +216,50 @@ class WorldTimeScrubber extends StatelessWidget {
             ],
           ),
           if (sweetSpot.totalCities >= 2) ...[
-            const SizedBox(height: 7),
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Live counter of cities in business hours at the scrubbed time
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: counterColor,
-                      ),
+                // Live counter pill of cities in business hours at the scrubbed time
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: isAtPeak
+                        ? MoserPalette.emerald.withValues(alpha: 0.14)
+                        : Colors.white.withValues(alpha: 0.04),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: isAtPeak
+                          ? MoserPalette.emerald.withValues(alpha: 0.46)
+                          : Colors.white.withValues(alpha: 0.10),
                     ),
-                    const SizedBox(width: 5),
-                    Text(
-                      '$activeMatches/${sweetSpot.totalCities} $businessLabel',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: counterColor,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: counterColor,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 5),
+                      Text(
+                        isAtAllMatch
+                            ? '✦ $activeMatches/${sweetSpot.totalCities} $businessLabel'
+                            : '$activeMatches/${sweetSpot.totalCities} $businessLabel',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w800,
+                          color: counterColor,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 // Minimal 2-item hairline legend for bar color bands
                 Row(

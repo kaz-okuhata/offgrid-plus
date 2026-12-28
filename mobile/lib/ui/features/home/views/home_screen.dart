@@ -3186,6 +3186,14 @@ class _HomeScreenState extends State<HomeScreen>
         .map((c) => c.nowInCity(baseUtc: nowUtc, dstEnabled: vm.isDst))
         .toList();
     final sweetSpot = WorldTimeSweetSpot.compute(cityTimesNow);
+    final scrubSlotIdx = (_worldScrubOffsetMin ~/ WorldTimeSweetSpot.slotMinutes)
+        .clamp(0, WorldTimeSweetSpot.totalSlots - 1);
+    final activeBusinessMatches = sweetSpot.slotMatches.isNotEmpty
+        ? sweetSpot.slotMatches[scrubSlotIdx]
+        : 0;
+    final isAtSweetSpot = !_gmtEditMode &&
+        sweetSpot.hasOverlap &&
+        activeBusinessMatches == sweetSpot.maxMatches;
     String? sweetSpotLabel;
     if (sweetSpot.hasOverlap && cities.isNotEmpty) {
       final home = cities.first;
@@ -3272,7 +3280,14 @@ class _HomeScreenState extends State<HomeScreen>
             ],
             const SizedBox(height: 12),
             for (var slotIdx = 0; slotIdx < vm.cityIndices.length; slotIdx++)
-              _buildCityRow(vm, slotIdx, s, p, baseUtc: nowUtc),
+              _buildCityRow(
+                vm,
+                slotIdx,
+                s,
+                p,
+                baseUtc: nowUtc,
+                isAtSweetSpot: isAtSweetSpot,
+              ),
             if (_gmtEditMode) ...[
               const SizedBox(height: 8),
               Row(
@@ -3371,6 +3386,7 @@ class _HomeScreenState extends State<HomeScreen>
     AppStrings s,
     MoserPalette p, {
     required DateTime baseUtc,
+    bool isAtSweetSpot = false,
   }) {
     final cityIdx = vm.cityIndices[slotIdx];
     final info = kCityByIndex[cityIdx] ?? kGmtCities[31];
@@ -3388,18 +3404,51 @@ class _HomeScreenState extends State<HomeScreen>
         astro.solarPhase == SolarPhaseKind.goldenEvening;
     final isBusinessHours = dt.hour >= 9 && dt.hour < 18;
     final isSkyExpanded = !_gmtEditMode && _expandedSkySlot == slotIdx;
+    final isSweetSpotCity = !_gmtEditMode && isAtSweetSpot && isBusinessHours;
+    final isQuietOffHours = !_gmtEditMode && isAtSweetSpot && !isBusinessHours;
+
+    final Color cardBg;
+    final Color cardBorder;
+    final double cardBorderWidth;
+    if (isSkyExpanded) {
+      cardBg = p.dial2.withValues(alpha: 0.52);
+      cardBorder = isSweetSpotCity
+          ? MoserPalette.emerald.withValues(alpha: 0.72)
+          : p.accent.withValues(alpha: 0.72);
+      cardBorderWidth = 1.25;
+    } else if (isSweetSpotCity) {
+      cardBg = const Color(0xFF0A241E);
+      cardBorder = MoserPalette.emerald.withValues(alpha: 0.64);
+      cardBorderWidth = 1.25;
+    } else if (!_gmtEditMode && isBusinessHours) {
+      cardBg = const Color(0xFF0A1C1B);
+      cardBorder = MoserPalette.emerald.withValues(alpha: 0.34);
+      cardBorderWidth = 1.0;
+    } else {
+      cardBg = MoserPalette.card2;
+      cardBorder = (slotIdx == 0 && !isQuietOffHours)
+          ? p.accent.withValues(alpha: 0.65)
+          : MoserPalette.border;
+      cardBorderWidth = 1.0;
+    }
 
     return AnimatedContainer(
+      key: Key('gmt-city-card-$slotIdx'),
       duration: const Duration(milliseconds: 220),
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: isSkyExpanded ? p.dial2.withValues(alpha: 0.52) : MoserPalette.card2,
+        color: cardBg,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isSkyExpanded
-              ? p.accent.withValues(alpha: 0.72)
-              : (slotIdx == 0 ? p.accent.withValues(alpha: 0.65) : MoserPalette.border),
-        ),
+        border: Border.all(color: cardBorder, width: cardBorderWidth),
+        boxShadow: isSweetSpotCity
+            ? [
+                BoxShadow(
+                  color: MoserPalette.emerald.withValues(alpha: 0.14),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : null,
       ),
       child: !_gmtEditMode
           ? InkWell(
@@ -3441,12 +3490,18 @@ class _HomeScreenState extends State<HomeScreen>
                                     child: Text(
                                       info.name,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: isQuietOffHours
+                                            ? MoserPalette.text.withValues(alpha: 0.66)
+                                            : MoserPalette.text,
+                                      ),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 5),
                               Row(
                                 children: [
                                   MoserIcon(
@@ -3468,17 +3523,42 @@ class _HomeScreenState extends State<HomeScreen>
                                   if (isBusinessHours) ...[
                                     const SizedBox(width: 8),
                                     Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: const BoxDecoration(
-                                        color: MoserPalette.emerald,
-                                        shape: BoxShape.circle,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: isSweetSpotCity ? 7 : 0,
+                                        vertical: isSweetSpotCity ? 1.5 : 0,
                                       ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      s.gmtBusinessHours,
-                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: MoserPalette.emerald),
+                                      decoration: isSweetSpotCity
+                                          ? BoxDecoration(
+                                              color: MoserPalette.emerald.withValues(alpha: 0.16),
+                                              borderRadius: BorderRadius.circular(999),
+                                              border: Border.all(
+                                                color: MoserPalette.emerald.withValues(alpha: 0.38),
+                                                width: 0.8,
+                                              ),
+                                            )
+                                          : null,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            width: 6,
+                                            height: 6,
+                                            decoration: const BoxDecoration(
+                                              color: MoserPalette.emerald,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            s.gmtBusinessHours,
+                                            style: TextStyle(
+                                              fontSize: 10.5,
+                                              fontWeight: isSweetSpotCity ? FontWeight.w800 : FontWeight.w700,
+                                              color: MoserPalette.emerald,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ],
@@ -3495,7 +3575,11 @@ class _HomeScreenState extends State<HomeScreen>
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w800,
-                                color: p.accent,
+                                color: isSweetSpotCity
+                                    ? Colors.white
+                                    : (isQuietOffHours
+                                        ? MoserPalette.text.withValues(alpha: 0.50)
+                                        : p.accent),
                                 fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
@@ -3503,7 +3587,11 @@ class _HomeScreenState extends State<HomeScreen>
                             Icon(
                               isSkyExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                               size: 18,
-                              color: isSkyExpanded ? p.accent : MoserPalette.muted.withValues(alpha: 0.7),
+                              color: isSkyExpanded
+                                  ? p.accent
+                                  : (isSweetSpotCity
+                                      ? MoserPalette.emerald.withValues(alpha: 0.85)
+                                      : MoserPalette.muted.withValues(alpha: 0.7)),
                             ),
                           ],
                         ),
