@@ -375,6 +375,9 @@ class WatchViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<bool> openGitHubSponsors() =>
+      _widgetBridge.openExternalUrl('https://github.com/sponsors/kaz-okuhata');
+
   Future<void> setTideSpotId(String? spotId) async {
     _tideSpotId = TideInfo.spotById(spotId)?.id;
     await _prefs.setTideSpotId(_tideSpotId);

@@ -55,11 +55,11 @@ void main() {
       expect(AppStrings.of('ja').errBluetoothOff, 'Bluetooth をオンにしてください');
     });
 
-    test('TipJarService is available on iPhone and Android', () {
+    test('TipJarService is enabled on iPhone only (Android uses GitHub Sponsors)', () {
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       final tipJar = TipJarService();
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      expect(tipJar.isSupportedPlatform, isTrue);
+      expect(tipJar.isSupportedPlatform, isFalse);
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       expect(tipJar.isSupportedPlatform, isTrue);
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
@@ -871,8 +871,9 @@ void main() {
     );
     expect(footer, findsOneWidget);
     expect(find.text('Off-Grid+ (Mobile) · v1.1.0'), findsNothing);
-    expect(find.text('開発者を応援する（Tip Jar）'), findsNothing);
-    expect(find.text('Support Off-Grid+ (Tip Jar)'), findsNothing);
+    // On Android (GitHub Release APK), GitHub Sponsors link is shown instead of StoreKit price tiers.
+    expect(find.byKey(const Key('android-sponsors-btn')), findsOneWidget);
+    expect(find.text(r'$2.99'), findsNothing);
   });
 
   testWidgets('Settings shows Tip Jar after store prices load', (tester) async {

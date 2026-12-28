@@ -97,6 +97,18 @@ class WidgetBridgeService {
     return null;
   }
 
+  Future<bool> openExternalUrl(String url) async {
+    if (!_isAndroid || !url.startsWith('https://')) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>('openExternalUrl', {'url': url});
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Returns an in-memory coarse coordinate on iOS / Android when Location permission
   /// is granted (never stores coordinates; only prompts when [requestIfNeeded] is true).
   Future<({double lat, double lon})?> getCoarseLocationIfAuthorized({

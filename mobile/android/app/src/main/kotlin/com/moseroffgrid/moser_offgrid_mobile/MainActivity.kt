@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.net.Uri
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.Handler
@@ -23,13 +24,11 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     private val voiceChannelName = "moser/voice"
     private val widgetChannelName = "offgrid/widget"
-    private val tipJarChannelName = "offgrid/tipjar"
     private val notificationPermissionCode = 7413
     private val coarseLocationPermissionCode = 7414
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var pendingLocationResult: MethodChannel.Result? = null
     private var voiceInput: VoiceInput? = null
-    private var tipJarBilling: TipJarBilling? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -83,31 +82,26 @@ class MainActivity : FlutterActivity() {
                         val requestIfNeeded = call.argument<Boolean>("requestIfNeeded") ?: false
                         getCoarseLocation(requestIfNeeded, result)
                     }
-                    else -> result.notImplemented()
-                }
-            }
-        val tipJar = TipJarBilling(this)
-        tipJarBilling = tipJar
-        tipJar.start()
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, tipJarChannelName)
-            .setMethodCallHandler { call, result ->
-                when (call.method) {
-                    "fetchProducts" -> {
-                        val ids = (call.argument<List<Any?>>("ids") ?: emptyList())
-                            .mapNotNull { it?.toString()?.takeIf(String::isNotEmpty) }
-                        tipJar.fetchProducts(ids, result)
-                    }
-                    "purchase" -> {
-                        val productId = call.argument<String>("id").orEmpty()
-                        if (productId.isEmpty()) {
-                            result.error("INVALID_ARG", "Missing product id", null)
-                        } else {
-                            tipJar.purchase(productId, result)
-                        }
+                    "openExternalUrl" -> {
+                        val url = call.argument<String>("url").orEmpty()
+                        result.success(openExternalUrl(url))
                     }
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun openExternalUrl(url: String): Boolean {
+        if (!url.startsWith("https://")) return false
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun shareImage(bytes: ByteArray?, filename: String): Boolean {
@@ -292,8 +286,6 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         voiceInput?.destroy()
         voiceInput = null
-        tipJarBilling?.destroy()
-        tipJarBilling = null
         super.onDestroy()
     }
 }

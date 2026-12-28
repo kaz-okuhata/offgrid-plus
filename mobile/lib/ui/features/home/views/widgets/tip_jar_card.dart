@@ -17,6 +17,8 @@ class TipJarCard extends StatelessWidget {
     required this.strings,
     required this.palette,
     required this.onSelectTier,
+    this.showGitHubSponsors = false,
+    this.onOpenGitHubSponsors,
   });
 
   final bool supportedPlatform;
@@ -28,12 +30,93 @@ class TipJarCard extends StatelessWidget {
   final AppStrings strings;
   final MoserPalette palette;
   final ValueChanged<TipTier> onSelectTier;
+  final bool showGitHubSponsors;
+  final VoidCallback? onOpenGitHubSponsors;
 
   @override
   Widget build(BuildContext context) {
     final availableTiers = tiers.where((t) => t.storePrice != null).toList();
-    if (!supportedPlatform || !storeLoaded || availableTiers.isEmpty) {
+    final showStoreKit = supportedPlatform && storeLoaded && availableTiers.isNotEmpty;
+    if (!showStoreKit && !showGitHubSponsors) {
       return const SizedBox.shrink();
+    }
+
+    if (!showStoreKit && showGitHubSponsors) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    MoserIcon(MoserSvgs.heart, size: 15, color: palette.accent),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        strings.tipTitle,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: MoserPalette.muted,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  strings.tipDesc,
+                  style: const TextStyle(fontSize: 11.5, color: MoserPalette.muted, height: 1.45),
+                ),
+                const SizedBox(height: 12),
+                InkWell(
+                  key: const Key('android-sponsors-btn'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: onOpenGitHubSponsors,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          palette.accent.withValues(alpha: 0.16),
+                          MoserPalette.card2,
+                        ],
+                      ),
+                      border: Border.all(
+                        color: palette.accent.withValues(alpha: 0.48),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MoserIcon(MoserSvgs.heart, size: 14, color: palette.accent),
+                        const SizedBox(width: 8),
+                        Text(
+                          'GitHub Sponsors →',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: palette.accent,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
     }
 
     String labelFor(String id) {

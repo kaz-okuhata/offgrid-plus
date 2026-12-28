@@ -4076,6 +4076,8 @@ class _HomeScreenState extends State<HomeScreen>
           strings: s,
           palette: p,
           onSelectTier: (tier) => _handleTipTap(tier, s),
+          showGitHubSponsors: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+          onOpenGitHubSponsors: () => vm.openGitHubSponsors(),
         ),
         const SizedBox(height: 10),
         Row(
