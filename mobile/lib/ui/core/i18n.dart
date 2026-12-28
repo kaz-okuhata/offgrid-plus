@@ -106,6 +106,10 @@ class AppStrings {
     required this.tideFalling,
     required this.tideEstimate,
     required this.tideInland,
+    required this.tideSpotTitle,
+    required this.tideSpotSubtitle,
+    required this.tideSpotAuto,
+    required this.tideSpotResorts,
     required this.skyTonightLbl,
     required this.prefRtc,
     required this.prefRtcSub,
@@ -293,6 +297,10 @@ class AppStrings {
   final String tideFalling;
   final String tideEstimate;
   final String tideInland;
+  final String tideSpotTitle;
+  final String tideSpotSubtitle;
+  final String tideSpotAuto;
+  final String tideSpotResorts;
   final String skyTonightLbl;
   final String prefRtc;
   final String prefRtcSub;
@@ -701,6 +709,10 @@ class AppStrings {
       tideFalling: '下げ潮',
       tideEstimate: '天文潮汐目安',
       tideInland: '内陸都市 · 月齢潮汐力',
+      tideSpotTitle: '潮汐の観測地点',
+      tideSpotSubtitle: '完全オフライン · 時計のホーム都市設定には影響しません',
+      tideSpotAuto: '自動（時計のホーム都市に連動）',
+      tideSpotResorts: 'リゾート・海岸プリセット',
       skyTonightLbl: '今夜の星座',
       prefRtc: '内部時刻 (RTC) 同期',
       prefRtcSub: 'UTC時刻をこの端末に合わせる',
@@ -904,6 +916,10 @@ class AppStrings {
       tideFalling: 'FALLING TIDE',
       tideEstimate: 'ASTRONOMICAL TIDE',
       tideInland: 'INLAND · LUNAR TIDAL FORCE',
+      tideSpotTitle: 'Tide Location',
+      tideSpotSubtitle: '100% offline · Independent of watch Home city',
+      tideSpotAuto: 'Auto · Follow Watch City',
+      tideSpotResorts: 'RESORT & COASTAL SPOTS',
       skyTonightLbl: "TONIGHT'S SKY",
       prefRtc: 'Sync Internal Clock (RTC)',
       prefRtcSub: 'Match watch UTC time to this device',
@@ -1107,6 +1123,10 @@ class AppStrings {
       tideFalling: 'MARÉE DESCENDANTE',
       tideEstimate: 'MARÉE ASTRONOMIQUE',
       tideInland: 'INTÉRIEUR · FORCE LUNAIRE',
+      tideSpotTitle: 'Lieu de marée',
+      tideSpotSubtitle: '100 % hors ligne · Indépendant de la ville de la montre',
+      tideSpotAuto: 'Auto · Suivre la montre',
+      tideSpotResorts: 'STATIONS CÔTIÈRES',
       skyTonightLbl: 'CIEL DU SOIR',
       prefRtc: 'Synchroniser l\'heure (RTC)',
       prefRtcSub: 'Aligner l\'heure UTC sur cet appareil',
@@ -1310,6 +1330,10 @@ class AppStrings {
       tideFalling: 'EBBE',
       tideEstimate: 'ASTRONOMISCHE TIDE',
       tideInland: 'BINNENLAND · GEZEITENKRAFT',
+      tideSpotTitle: 'Gezeitenort',
+      tideSpotSubtitle: '100 % offline · Unabhängig von der Uhr-Heimatstadt',
+      tideSpotAuto: 'Auto · Uhr-Stadt folgen',
+      tideSpotResorts: 'KÜSTEN- & RESORT-ORTE',
       skyTonightLbl: 'NACHTHIMMEL',
       prefRtc: 'Uhrzeit synchronisieren (RTC)',
       prefRtcSub: 'UTC-Zeit mit diesem Gerät abgleichen',
@@ -1513,6 +1537,10 @@ class AppStrings {
       tideFalling: 'MAREA CALANTE',
       tideEstimate: 'MAREA ASTRONOMICA',
       tideInland: 'INTERNO · FORZA LUNARE',
+      tideSpotTitle: 'Località di marea',
+      tideSpotSubtitle: '100% offline · Indipendente dalla città dell’orologio',
+      tideSpotAuto: 'Auto · Segui città orologio',
+      tideSpotResorts: 'LOCALITÀ COSTIERE',
       skyTonightLbl: 'CIELO NOTTURNO',
       prefRtc: 'Sincronizza ora (RTC)',
       prefRtcSub: 'Allinea l\'ora UTC a questo dispositivo',
@@ -1716,6 +1744,10 @@ class AppStrings {
       tideFalling: 'MAREA BAJANDO',
       tideEstimate: 'MAREA ASTRONÓMICA',
       tideInland: 'INTERIOR · FUERZA LUNAR',
+      tideSpotTitle: 'Ubicación de marea',
+      tideSpotSubtitle: '100% sin conexión · Independiente de la ciudad del reloj',
+      tideSpotAuto: 'Auto · Seguir ciudad del reloj',
+      tideSpotResorts: 'DESTINOS COSTEROS',
       skyTonightLbl: 'CIELO NOCTURNO',
       prefRtc: 'Sincronizar reloj (RTC)',
       prefRtcSub: 'Igualar hora UTC con este dispositivo',

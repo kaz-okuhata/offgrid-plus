@@ -309,5 +309,7 @@ class _TideHorizonPainter extends CustomPainter {
   bool shouldRepaint(covariant _TideHorizonPainter oldDelegate) =>
       oldDelegate.tide.currentDayProgress != tide.currentDayProgress ||
       oldDelegate.tide.normalizedLevel != tide.normalizedLevel ||
+      oldDelegate.tide.locationName != tide.locationName ||
+      oldDelegate.tide.isCoastal != tide.isCoastal ||
       oldDelegate.accent != accent;
 }

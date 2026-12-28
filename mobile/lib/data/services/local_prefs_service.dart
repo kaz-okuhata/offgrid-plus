@@ -35,6 +35,7 @@ class LocalPrefsService {
   static const _kOnboardingDone = 'moser_onboarding_done';
   static const _kTravelJournal = 'moser_travel_journal_v1';
   static const _kUseMiles = 'moser_distance_miles';
+  static const _kTideSpotId = 'moser_tide_spot_v1';
   static const _kLastActiveCityIndex = 'moser_last_active_city_index';
   static const _kIs24h = 'moser_is_24h';
   static const _kIsDst = 'moser_is_dst';
@@ -318,5 +319,19 @@ class LocalPrefsService {
   Future<void> setUseMiles(bool useMiles) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kUseMiles, useMiles);
+  }
+
+  Future<String?> getTideSpotId() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_kTideSpotId);
+  }
+
+  Future<void> setTideSpotId(String? spotId) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (spotId == null || spotId.isEmpty) {
+      await prefs.remove(_kTideSpotId);
+    } else {
+      await prefs.setString(_kTideSpotId, spotId);
+    }
   }
 }

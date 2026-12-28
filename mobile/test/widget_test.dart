@@ -1225,4 +1225,74 @@ void main() {
     expect(find.byKey(const ValueKey('hero-tide-face')), findsOneWidget);
     expect(find.byKey(const ValueKey('hero-solar-face')), findsNothing);
   });
+
+  test('TideInfo longitude-corrected phase aligns with real tides (London, Tokyo, Singapore, Phuket vs Bangkok)', () {
+    // 2026-12-28 02:35 UTC (= 02:35 GMT London, 09:35 ICT Bangkok/Phuket, 10:35 SGT Singapore, 11:35 JST Tokyo)
+    final utcInstant = DateTime.utc(2026, 12, 28, 2, 35);
+
+    // London: Official High ~04:37, Low ~11:32 -> must be RISING at 02:35 UTC (NOT inverted!)
+    final londonDt = nowInTimezone('Europe/London', baseUtc: utcInstant);
+    final london = TideInfo.compute(cityName: 'LONDON', cityLocalTime: londonDt, moonPhase: 0.62);
+    expect(london.isRising, isTrue);
+    expect(london.seaLabel, 'Thames Estuary');
+
+    // Tokyo: Official Low ~13:57, High ~19:26 -> must be FALLING at 11:35 JST
+    final tokyoDt = nowInTimezone('Asia/Tokyo', baseUtc: utcInstant);
+    final tokyo = TideInfo.compute(cityName: 'TOKYO', cityLocalTime: tokyoDt, moonPhase: 0.62);
+    expect(tokyo.isRising, isFalse);
+    expect(tokyo.seaLabel, 'Tokyo Bay');
+
+    // Singapore: Official High ~13:55, Low ~20:54 -> must be RISING at 10:35 SGT
+    final sgDt = nowInTimezone('Asia/Singapore', baseUtc: utcInstant);
+    final sg = TideInfo.compute(cityName: 'SINGAPORE', cityLocalTime: sgDt, moonPhase: 0.62);
+    expect(sg.isRising, isTrue);
+    expect(sg.seaLabel, 'Singapore Strait');
+
+    // Bangkok (Gulf of Thailand) vs Phuket (Andaman Sea) at the exact same 09:35 UTC+7:
+    // Physically opposite basins (~6h apart): Bangkok is past High (falling), Phuket is rising to ~13:50 High.
+    final ictDt = nowInTimezone('Asia/Bangkok', baseUtc: utcInstant);
+    final bangkok = TideInfo.compute(cityName: 'BANGKOK', cityLocalTime: ictDt, moonPhase: 0.62);
+    final phuketSpot = TideInfo.spotById('phuket')!;
+    final phuket = TideInfo.compute(
+      cityName: 'BANGKOK',
+      cityLocalTime: ictDt,
+      moonPhase: 0.62,
+      spotOverride: phuketSpot,
+    );
+    expect(bangkok.isRising, isFalse);
+    expect(phuket.isRising, isTrue);
+    expect(phuket.locationName, 'PHUKET');
+    expect(phuket.seaLabel, 'Andaman Sea');
+    expect(phuket.isCustomSpot, isTrue);
+  });
+
+  testWidgets('Tide Spot picker overrides Tide location to Phuket without changing watch city', (tester) async {
+    SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+    await tester.pumpWidget(const MoserOffGridApp());
+    await tester.pumpAndSettle();
+
+    final demoEn = find.text('Try Demo Mode');
+    if (demoEn.evaluate().isNotEmpty) {
+      await tester.tap(demoEn);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byKey(const Key('hero-solar-tide-flip-btn')));
+    await tester.pumpAndSettle();
+
+    // Tap Tide Spot pill -> opens modal bottom sheet without flipping back to Solar
+    await tester.tap(find.byKey(const ValueKey('tide-spot-picker-btn')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hero-tide-face')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tide-spot-phuket')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('tide-spot-phuket')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('PHUKET'), findsWidgets);
+    expect(find.textContaining('Andaman Sea'), findsOneWidget);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('moser_tide_spot_v1'), 'phuket');
+  });
 }

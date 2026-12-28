@@ -487,8 +487,28 @@ class WorldTimeSweetSpot {
   }
 }
 
+/// Curated offline coastal/resort tide station override (independent of the watch's 37-city firmware list).
+class TideSpot {
+  const TideSpot({
+    required this.id,
+    required this.name,
+    required this.seaName,
+    required this.lon,
+    required this.lunitidalHours,
+    required this.tzName,
+  });
+
+  final String id;
+  final String name;
+  final String seaName;
+  final double lon;
+  final double lunitidalHours;
+  final String tzName;
+}
+
 /// Offline astronomical lunar tide model (M2 principal lunar + S2 principal solar harmonics)
-/// using each coastal city's reference lunitidal interval. Zero GPS, zero network.
+/// using each coastal location's exact longitude and reference lunitidal interval.
+/// Zero GPS, zero network.
 class TideInfo {
   const TideInfo({
     required this.isCoastal,
@@ -501,6 +521,9 @@ class TideInfo {
     required this.currentDayProgress,
     required this.moonPhase,
     required this.tidalForcePercent,
+    required this.locationName,
+    this.seaLabel,
+    this.isCustomSpot = false,
   });
 
   final bool isCoastal;
@@ -513,48 +536,191 @@ class TideInfo {
   final double currentDayProgress; // 0.0..1.0 within local day
   final double moonPhase;
   final int tidalForcePercent; // 45..100% relative lunar-solar gravitational pull
+  final String locationName; // Active watch city or selected resort spot name
+  final String? seaLabel; // e.g. 'Andaman Sea', 'Gulf of Thailand', 'Tokyo Bay' (null if inland)
+  final bool isCustomSpot;
 
-  // Reference lunitidal interval (hours after lunar transit) for coastal Moser cities.
+  /// Curated seaside & resort destinations not present in the 37-city Calibre D10 list.
+  /// Calibrated against published harmonic tide tables using exact coastal longitudes.
+  static const List<TideSpot> resortSpots = [
+    TideSpot(
+      id: 'phuket',
+      name: 'PHUKET',
+      seaName: 'Andaman Sea',
+      lon: 98.3923,
+      lunitidalHours: 11.20,
+      tzName: 'Asia/Bangkok',
+    ),
+    TideSpot(
+      id: 'bali',
+      name: 'BALI',
+      seaName: 'Indian Ocean',
+      lon: 115.2126,
+      lunitidalHours: 10.80,
+      tzName: 'Asia/Makassar',
+    ),
+    TideSpot(
+      id: 'okinawa',
+      name: 'OKINAWA',
+      seaName: 'East China Sea',
+      lon: 127.6792,
+      lunitidalHours: 8.05,
+      tzName: 'Asia/Tokyo',
+    ),
+    TideSpot(
+      id: 'shonan',
+      name: 'SHONAN',
+      seaName: 'Sagami Bay',
+      lon: 139.4800,
+      lunitidalHours: 5.15,
+      tzName: 'Asia/Tokyo',
+    ),
+    TideSpot(
+      id: 'waikiki',
+      name: 'WAIKIKI',
+      seaName: 'Pacific Ocean',
+      lon: -157.8300,
+      lunitidalHours: 4.20,
+      tzName: 'Pacific/Honolulu',
+    ),
+    TideSpot(
+      id: 'maldives',
+      name: 'MALDIVES',
+      seaName: 'Indian Ocean',
+      lon: 73.5093,
+      lunitidalHours: 1.35,
+      tzName: 'Indian/Maldives',
+    ),
+    TideSpot(
+      id: 'gold_coast',
+      name: 'GOLD COAST',
+      seaName: 'Coral Sea',
+      lon: 153.4296,
+      lunitidalHours: 2.15,
+      tzName: 'Australia/Brisbane',
+    ),
+    TideSpot(
+      id: 'nice',
+      name: 'NICE',
+      seaName: "Côte d'Azur",
+      lon: 7.2620,
+      lunitidalHours: 8.50,
+      tzName: 'Europe/Paris',
+    ),
+    TideSpot(
+      id: 'amalfi',
+      name: 'AMALFI',
+      seaName: 'Tyrrhenian Sea',
+      lon: 14.6027,
+      lunitidalHours: 8.85,
+      tzName: 'Europe/Rome',
+    ),
+    TideSpot(
+      id: 'biarritz',
+      name: 'BIARRITZ',
+      seaName: 'Bay of Biscay',
+      lon: -1.5586,
+      lunitidalHours: 3.90,
+      tzName: 'Europe/Paris',
+    ),
+    TideSpot(
+      id: 'miami',
+      name: 'MIAMI BEACH',
+      seaName: 'Atlantic Ocean',
+      lon: -80.1300,
+      lunitidalHours: 8.65,
+      tzName: 'America/New_York',
+    ),
+    TideSpot(
+      id: 'malibu',
+      name: 'MALIBU',
+      seaName: 'Pacific Ocean',
+      lon: -118.6919,
+      lunitidalHours: 9.45,
+      tzName: 'America/Los_Angeles',
+    ),
+  ];
+
+  static TideSpot? spotById(String? id) {
+    if (id == null || id.isEmpty) return null;
+    for (final s in resortSpots) {
+      if (s.id == id) return s;
+    }
+    return null;
+  }
+
+  // Reference lunitidal interval (hours after local lunar meridian transit) for coastal Moser cities.
   // Cities absent from this map are treated as inland (displaying lunar tidal force only).
   static const Map<String, double> _coastalLunitidalHours = {
-    'HAWAII': 3.7,
-    'ANCHORAGE': 5.8,
-    'LOS ANGELES': 9.4,
-    'NEW YORK': 8.2,
-    'SAO PAULO': 2.9, // Santos coast
-    'S. GEORGIA': 7.5,
-    'AZORES': 1.2,
-    'LONDON': 1.9, // Thames estuary
-    'CAIRO': 9.6, // Mediterranean coast
-    'ISTANBUL': 3.2,
-    'DUBAI': 11.4,
-    'KARACHI': 10.6,
-    'DHAKA': 4.8,
-    'BANGKOK': 5.1,
-    'SINGAPORE': 10.4,
-    'HONG KONG': 9.2,
-    'TAIPEI': 10.8,
-    'TOKYO': 5.3, // Tokyo Bay
-    'SEOUL': 4.6, // Incheon
-    'SYDNEY': 8.5,
-    'NOUMEA': 8.2,
-    'AUCKLAND': 7.1,
-    'APIA': 6.4,
+    'HAWAII': 4.20,
+    'ANCHORAGE': 5.80,
+    'LOS ANGELES': 9.45,
+    'NEW YORK': 9.10,
+    'SAO PAULO': 2.90, // Santos coast
+    'S. GEORGIA': 7.50,
+    'AZORES': 1.20,
+    'LONDON': 2.25, // Thames estuary (London Bridge)
+    'CAIRO': 9.60, // Mediterranean coast
+    'ISTANBUL': 3.20,
+    'DUBAI': 11.40,
+    'KARACHI': 10.60,
+    'DHAKA': 4.80,
+    'BANGKOK': 6.65, // Gulf of Thailand (Bangkok Bar)
+    'SINGAPORE': 10.65, // Singapore Strait (Tanjong Pagar)
+    'HONG KONG': 9.20,
+    'TAIPEI': 10.80,
+    'TOKYO': 5.25, // Tokyo Bay
+    'SEOUL': 4.60, // Incheon
+    'SYDNEY': 9.40, // Fort Denison
+    'NOUMEA': 8.20,
+    'AUCKLAND': 7.10,
+    'APIA': 6.40,
+  };
+
+  static const Map<String, String> _coastalSeaNames = {
+    'HAWAII': 'Oahu · Pacific',
+    'ANCHORAGE': 'Cook Inlet',
+    'LOS ANGELES': 'San Pedro Bay',
+    'NEW YORK': 'NY Harbor',
+    'SAO PAULO': 'Santos Coast',
+    'S. GEORGIA': 'South Atlantic',
+    'AZORES': 'North Atlantic',
+    'LONDON': 'Thames Estuary',
+    'CAIRO': 'Mediterranean',
+    'ISTANBUL': 'Bosphorus',
+    'DUBAI': 'Persian Gulf',
+    'KARACHI': 'Arabian Sea',
+    'DHAKA': 'Bay of Bengal',
+    'BANGKOK': 'Gulf of Thailand',
+    'SINGAPORE': 'Singapore Strait',
+    'HONG KONG': 'Victoria Harbour',
+    'TAIPEI': 'Keelung Coast',
+    'TOKYO': 'Tokyo Bay',
+    'SEOUL': 'Incheon Bay',
+    'SYDNEY': 'Sydney Harbour',
+    'NOUMEA': 'Coral Sea',
+    'AUCKLAND': 'Hauraki Gulf',
+    'APIA': 'South Pacific',
   };
 
   static const double _m2PeriodHours = 12.4206012;
   static const double _s2PeriodHours = 12.0;
   static const double _refEpochSec = 947182440.0; // 2000-01-06 18:14:00 UTC (New Moon)
+  static const double _refGreenwichSolarHourAngle = 6.233333; // 18:14 UTC is +6.2333h past 12:00 UTC solar noon
 
   static TideInfo compute({
     required String cityName,
     required DateTime cityLocalTime,
     required double moonPhase,
+    TideSpot? spotOverride,
   }) {
     final key = cityName.toUpperCase();
-    final lunitidal = _coastalLunitidalHours[key];
+    final lunitidal = spotOverride?.lunitidalHours ?? _coastalLunitidalHours[key];
     final isCoastal = lunitidal != null;
     final phaseShiftHr = lunitidal ?? 0.0;
+    final lon = spotOverride?.lon ?? AstronomyInfo._cityCoords[key]?.lon ?? 0.0;
+    final locName = spotOverride?.name ?? key;
+    final seaLabel = spotOverride?.seaName ?? _coastalSeaNames[key];
 
     // Spring / Moderate / Neap classification from lunar phase (0=New, 0.5=Full)
     final p = ((moonPhase % 1.0) + 1.0) % 1.0;
@@ -575,11 +741,15 @@ class TideInfo {
     final forceNorm = (math.cos(distSyzygy * 4.0 * math.pi) + 1.0) * 0.5;
     final forcePct = (48 + forceNorm * 52).round().clamp(45, 100);
 
-    // Dual harmonic tide height evaluator (M2 weight 0.72 + S2 weight 0.28)
+    // Dual harmonic tide height evaluator (M2 weight 0.72 + S2 weight 0.28).
+    // Shift both harmonics by the local meridian hour angle at the New Moon reference epoch
+    // so peaks occur at exact local lunar transit + lunitidal interval for every longitude,
+    // while M2 and S2 stay in constructive phase at every New/Full Moon (Spring Tide).
+    final baseCycles = (_refGreenwichSolarHourAngle + lon / 15.0) / 12.0;
     double evalRaw(double epochSec) {
-      final hrs = (epochSec - _refEpochSec) / 3600.0 - phaseShiftHr;
-      final m2 = math.cos(2.0 * math.pi * hrs / _m2PeriodHours);
-      final s2 = math.cos(2.0 * math.pi * hrs / _s2PeriodHours);
+      final dtHr = (epochSec - _refEpochSec) / 3600.0;
+      final m2 = math.cos(2.0 * math.pi * (baseCycles + (dtHr - phaseShiftHr) / _m2PeriodHours));
+      final s2 = math.cos(2.0 * math.pi * (baseCycles + (dtHr - phaseShiftHr) / _s2PeriodHours));
       return 0.72 * m2 + 0.28 * s2;
     }
 
@@ -634,6 +804,9 @@ class TideInfo {
       currentDayProgress: (curMin / 1440.0).clamp(0.0, 1.0),
       moonPhase: moonPhase,
       tidalForcePercent: forcePct,
+      locationName: locName,
+      seaLabel: seaLabel,
+      isCustomSpot: spotOverride != null,
     );
   }
 }

@@ -118,6 +118,7 @@ class WatchViewModel extends ChangeNotifier {
   List<WatchTelemetrySample> _telemetry = const [];
   List<TravelJournalEntry> _travelJournal = const [];
   bool _useMiles = false;
+  String? _tideSpotId;
   bool _isListening = false;
   String _liveTranscript = '';
   double _voiceLevel = 0.0;
@@ -346,6 +347,15 @@ class WatchViewModel extends ChangeNotifier {
   WatchTelemetrySummary get telemetrySummary => WatchTelemetrySummary.compute(_telemetry);
   List<TravelJournalEntry> get travelJournal => List.unmodifiable(_travelJournal);
   bool get useMiles => _useMiles;
+  String? get tideSpotId => _tideSpotId;
+  TideSpot? get activeTideSpot => TideInfo.spotById(_tideSpotId);
+  DateTime get tideLocalTime {
+    final spot = activeTideSpot;
+    if (spot != null) {
+      return nowInTimezone(spot.tzName, baseUtc: _now.toUtc());
+    }
+    return currentWatchTime;
+  }
 
   List<int> get travelJournalYears {
     final years = _travelJournal.map((e) => e.year).toSet().toList()..sort((a, b) => b.compareTo(a));
@@ -360,6 +370,12 @@ class WatchViewModel extends ChangeNotifier {
   Future<void> setUseMiles(bool value) async {
     _useMiles = value;
     await _prefs.setUseMiles(value);
+    notifyListeners();
+  }
+
+  Future<void> setTideSpotId(String? spotId) async {
+    _tideSpotId = TideInfo.spotById(spotId)?.id;
+    await _prefs.setTideSpotId(_tideSpotId);
     notifyListeners();
   }
 
@@ -542,6 +558,7 @@ class WatchViewModel extends ChangeNotifier {
         .whereType<TravelJournalEntry>()
         .toList();
     _useMiles = await _prefs.getUseMiles();
+    _tideSpotId = TideInfo.spotById(await _prefs.getTideSpotId())?.id;
     final savedLang = await _prefs.getLang();
     if (savedLang != null && AppStrings.supportedCodes.contains(savedLang)) {
       _langCode = savedLang;
