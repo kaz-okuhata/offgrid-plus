@@ -146,36 +146,89 @@ Here you will find a quick setup guide, answers to common questions, platform di
 
 ### Frequently Asked Questions (FAQ)
 
-#### 1. Setup & Bluetooth Connection
+### 1. Setup & Bluetooth Connection
 
-- **Q1. "No Watch Found"**: ① Force-quit the official watch app in the background, ② press the watch pusher once to wake it up, and ③ ensure Bluetooth is ON and the watch is close to your phone.
-- **Q2. "Turn on Bluetooth"**: Phone Bluetooth is turned off. Enable Bluetooth in your phone's Settings and try again.
-- **Q3. Account ID Mismatch (`0xE1`)**: The watch is still bound to an official app account ID. Either unpair the watch in the official app to use Guest Mode (`0`), or extract your `m1_user_id` (see [README.en.md](./README.en.md)) and enter it under **Settings → Watch Account ID (Local Only)**.
-- **Q4. Why does the app disconnect when I close it? Does it drain watch battery?**: **This is intentional to protect your watch's battery.** Off-Grid+ never holds a permanent background BLE link; it disconnects cleanly when idle and silently reconnects whenever you open the app via **Settings → Auto-Connect on Launch** (ON by default).
-- **Q5. Switching Watches**: Tap **Settings → Switch Watch** to forget the remembered watch and scan again (multi-watch pickers show `#XXXX` codes sorted by signal proximity).
+#### Q1. "No Watch Found" is displayed
+- ① Check that the official watch app is not running in the background, and force-quit it completely.
+- ② Press the physical pusher on your watch once to wake it from sleep.
+- ③ Ensure Bluetooth is turned ON on your phone and keep the watch close by.
 
-#### 2. Quick Timer, Alarms & Dynamic Island
+#### Q2. "Turn on Bluetooth" is displayed
+- Bluetooth is currently turned OFF on your iPhone or Android device. Turn Bluetooth ON in your phone's Settings, then tap Connect again.
 
-- **Q6. How does One-Shot ("Once") Quick Alarm 2 work?**: It writes `mask=0x00, enabled=1` so the watch rings once at the scheduled minute, and automatically switches Alarm 2 OFF on your next reconnect after expiration.
-- **Q7. Why doesn't "+3 min" start at exactly `3:00`? Is this a bug?**: **No—this aligns the countdown to the exact second your watch rings.** The Calibre D10 watch stores alarms at hour/minute resolution only and always chimes at `:00` seconds (no hardware second-level timer). Off-Grid+ rounds current seconds to the nearest minute (`00–29s` rounds down; `30–59s` rounds up `+1 min`), keeping the actual wait within **±30 seconds** (`2m 31s – 3m 30s` for `+3m`). Example: setting `+3m` at `12:00:10` schedules `12:03:00` (2m 50s wait); at `12:00:40` it schedules `12:04:00` (3m 20s wait). Dynamic Island and the in-app Live Countdown Card track that exact `:00`-second watch ring time.
-- **Q8. Why doesn't Dynamic Island appear for exact-time "Once" or repeating alarms from the Alarms tab?**: Dynamic Island and Lock Screen Live Activities are reserved for **timer workflows** (Quick `+N min Once`, voice `"in N min"`, and Golden Hour `🔔 -15m`). Clock-time alarms (e.g. tomorrow at 7:00 AM) can be many hours away and would hit iOS's 8-hour Live Activity cap or occupy Dynamic Island all night, so they stay cleanly on the watch and widgets.
+#### Q3. Account ID Mismatch (`0xE1`) appears
+- Your watch is still paired to an official watch app account ID (`m1_user_id`).
+- **Recommended (No ID lookup needed)**: Unpair the watch inside the official app so you can use `Off-Grid+` standalone with `m1_user_id = 0` (Guest Mode).
+- **To coexist with the official app**: Extract your `m1_user_id` once following [README.en.md](./README.en.md), then enter it under **Settings → Watch Account ID (Local Only)**.
 
-#### 3. Widgets, Voice & AI
+#### Q4. Why does the app show "Disconnected" right after I close it? Is this a bug or battery drain?
+- **No—this is intentional to protect your watch's battery.**
+- Off-Grid+ does not hold a permanent background BLE connection while closed, keeping idle battery drain at zero. The next time you open the app, **Settings → Auto-Connect on Launch** (ON by default) silently reconnects to your remembered watch without a full scan.
 
-- **Q9. My Home Screen widget didn't update its theme or city immediately (iOS)**: Due to iOS WidgetKit (`chronod`) rate-limiting on rapid back-to-back updates, changes may wait 15–60 seconds. Tap the small **`↻` refresh button** in the top-right corner of the widget to sync the latest theme, city, and connection status instantly.
-- **Q10. Do I need an AI API key to use Voice Commands?**: **No—Voice works 100% offline, free, and at 0ms latency out of the box** across 6 languages (timers, alarms, 37 GMT cities, RTC sync, 24H/DST). Optional BYOK AI (OpenAI / Gemini / Claude) is only needed if you want multi-step conversational prompts in a single sentence.
-- **Q11. Is my BYOK AI API key safe?**: Yes. It is stored encrypted in iOS Keychain / Android Keystore (write-only; never revealed again) and sent directly from your device to your chosen AI provider—never through any developer server, with automatic offline fallback.
+#### Q5. How do I switch to a different watch?
+- Tap **Settings → Switch Watch** to clear the remembered watch and scan again. When multiple watches are nearby, the picker shows each watch's 4-character code (`#XXXX`) sorted by signal proximity.
 
-#### 4. GMT, Watch Passport & Lunar Tide (Maréographe)
+---
 
-- **Q12. How do I open the Tide card, and why are there 27 beach resorts in addition to the watch's 37 GMT cities?**: Tap the dial card at the top of the **Quick** tab to flip it in 3D to the **Maréographe**. Because the 37 GMT cities built into a Calibre D10 watch cover major business & inland hubs (Tokyo, Bangkok, London, Schaffhausen) rather than beach destinations like Phuket, Khao Lak, Okinawa, Shonan, Bali, Maldives, or Bora Bora, Off-Grid+ provides **27 curated resorts across 4 regions** that you can select independently from the Tide pill without changing your watch's GMT city.
-- **Q13. How do I enable Auto Nearest-Coast GPS on the Tide card? (iOS)**: In default **Auto** mode, Off-Grid+ respects privacy by **never showing an unsolicited permission prompt**—it only performs a single in-memory coarse (~3 km) match against 50 coasts (within 250 km) when location is **already authorized**. To enable it, turn on **Settings → Timezone Change Alert** or grant location access under iOS **Settings → Off-Grid+ → Location**. Zero coordinates are ever stored or transmitted, and inland locations honestly display Lunar Tidal Force %.
-- **Q14. Why didn't a trip log to my 3D Watch Passport, or how do I remove an accidental entry?**: Trips auto-log only when switching your **Home city while connected to a real watch** (Demo Mode is excluded, and switching back within 10 minutes automatically undoes an accidental tap). You can also add trips manually (`+ Add Trip`), delete individual entries, and export 3× PNG keepsake cards on both iOS and Android.
-- **Q15. Why does "Timezone Change Alert" ask for location permission on iOS?**: It is **OFF by default**. When opted in on iOS, it uses low-power cellular-tower handovers (`SignificantLocationChanges`, zero continuous GPS) solely to wake after a flight and compare your phone's timezone with your watch Home city. Android listens only to the OS timezone-change broadcast with zero location permissions. Neither OS stores or transmits coordinates.
+### 2. Quick Timer, Alarms & Dynamic Island
 
-#### 5. Platform Differences & Tip Jar
+#### Q6. How does One-Shot ("Once") Quick Alarm 2 work?
+- It writes a single-shot alarm (`mask=0x00, enabled=1`) so the watch rings once at the scheduled minute, and automatically turns Alarm 2 OFF on your next reconnect after it rings—ideal for everyday timers like cooking or power naps.
 
-- **Q16. What differs between iOS and Android?**: Every core in-app feature (BLE, Silent Auto-Connect, Quick Timer, 6-language Offline Voice & BYOK AI, 24h World Time Scrubber & Sweet Spot, Golden/Blue Hour, 27-Resort Tides, 3D Watch Passport PNG share, Chronometer Log) is **identical on iOS and Android**. Only OS-specific surfaces differ:
+#### Q7. I set "+3 min", so why doesn't it start at exactly `3:00`? Is this a bug?
+- **No—this is intentional so your countdown matches the exact second your watch rings.**
+- Calibre D10 watch hardware stores alarms at **hour and minute resolution only** and always chimes at **`:00` seconds** (there is no hardware second-level countdown timer).
+- To keep your wait as close as possible to the chosen duration, Off-Grid+ rounds the current seconds to the nearest minute (`00–29s` rounds down; `30–59s` rounds up `+1 min`), keeping the actual wait within **±30 seconds**:
+  - Example: `+3 min` set at `12:00:10` → scheduled for **`12:03:00`** (actual wait: **2m 50s**)
+  - Example: `+3 min` set at `12:00:40` → rounded up to **`12:04:00`** (actual wait: **3m 20s**)
+- Dynamic Island and the in-app Live Countdown Card sync directly to that exact `:00`-second watch ring time (plus RTC drift compensation), which is why they start at `2:50` or `3:20`.
+
+#### Q8. Why doesn't Dynamic Island appear when I set a "Once" or repeating alarm in the Alarms tab?
+- Dynamic Island and Lock Screen Live Activities are reserved for **timer workflows only** (Quick tab `+N min Once`, voice `"in N minutes"`, and Golden Hour `🔔 -15m`).
+- Clock-time alarms (such as tomorrow at 7:00 AM) or recurring alarms can be many hours away and would hit iOS's 8-hour Live Activity limit or occupy Dynamic Island all night, so they remain cleanly on your watch and widgets.
+
+---
+
+### 3. Widgets, Voice Commands & AI
+
+#### Q9. My Home Screen widget didn't update its theme color or city immediately (iOS)
+- Because iOS WidgetKit (`chronod`) rate-limits rapid back-to-back updates from an app, consecutive changes may take 15–60 seconds to reflect automatically.
+- To update immediately, tap the small **`↻` refresh button** in the top-right corner of the widget. It reloads your latest theme, city, and connection state right away.
+
+#### Q10. Do I need an AI API key to use Voice Commands?
+- **No—Voice works 100% free, 100% offline, and at 0ms latency out of the box.**
+- Right after install, the built-in 6-language on-device parser handles almost every daily command (`"In 15 minutes"`, `"7:00 weekdays"`, `"London as Home"`, `"Sync time"`, `"24h format"`).
+- Optional **BYOK AI** (OpenAI / Gemini / Claude) is only needed if you want to combine multiple actions in one conversational sentence (e.g., *"Make London Home, set Alarm 1 for 6:30 AM, and sync the clock"*).
+
+#### Q11. Is my BYOK AI API key safe?
+- Yes. Your API key is stored encrypted inside **iOS Keychain / Android Keystore** in write-only mode (never displayed again after saving) and sent directly from your device to your chosen AI provider—never through any developer server, with automatic offline fallback whenever you have no connection.
+
+---
+
+### 4. GMT, Watch Passport & Lunar Tide (Maréographe)
+
+#### Q12. How do I open the Tide card, and why are there 27 beach resorts in addition to the watch's 37 GMT cities?
+- **How to open**: Tap (or swipe) the **dial card at the top of the Quick tab** to flip it in 3D to the **Maréographe (Lunar Tide)**.
+- **Why 27 resorts were added**: The 37 GMT cities stored inside a Calibre D10 / Off-Grid watch focus on **major business & inland hubs** (Tokyo, Bangkok, London, Schaffhausen) and do not cover seaside escapes such as Phuket, Khao Lak, Okinawa, Shonan, Bali, Maldives, or Bora Bora.
+- **Independent selection**: Tap the spot pill on the Tide card to browse **27 curated resorts across 4 regions** + 23 coastal watch cities 100% offline without changing your watch's GMT city (for example, keep your watch on `BANGKOK` while checking live tides for `Phuket` or `Khao Lak`).
+
+#### Q13. How do I enable Auto Nearest-Coast GPS on the Tide card? (iOS)
+- In the default **`Auto`** mode, Off-Grid+ respects privacy and **never triggers an unsolicited permission prompt**—it only performs a single in-memory coarse (~3 km) lookup to match the nearest of 50 coastal spots (within 250 km) when location is **already authorized**.
+- **How to enable**: Turn ON **Settings → Timezone Change Alert**, or grant location access under iPhone **Settings → Off-Grid+ → Location**. Next time you open the Tide card, it snaps automatically to your nearest coast with a `· GPS` indicator. Zero coordinates are stored or transmitted, and inland locations (more than 250 km from the sea) honestly display **Lunar Tidal Force (%)**.
+
+#### Q14. Why wasn't a trip logged to Watch Passport (3D Globe), or how do I delete an accidental entry?
+- **Auto-logging rule**: Journeys and great-circle distances log automatically whenever you switch your **Home city while connected to a real watch** (Virtual Demo Mode is excluded).
+- **Accidental-tap undo & manual editing**: Switching back to your previous Home city within 10 minutes automatically undoes the accidental entry. Inside Watch Passport, you can also tap **`+ Add Trip`** to log a journey manually, delete any individual entry, and export 3× high-resolution PNG cards on both iOS and Android.
+
+#### Q15. Why does "Timezone Change Alert" request location permission on iOS?
+- This feature is **OFF by default**. Only when you turn it ON does iOS register low-power cellular-tower handovers (`SignificantLocationChanges`, zero continuous GPS) so the app can wake after a flight even when closed and compare your iPhone's timezone against your watch's Home city. Android listens only to the OS timezone-change broadcast and requires zero location permissions. Neither OS stores or transmits coordinates.
+
+---
+
+### 5. iOS vs. Android Differences & Tip Jar
+
+#### Q16. What are the differences between iOS and Android?
+- All core in-app features (BLE handshake, Silent Auto-Connect, Quick Timer, 6-language Offline Voice & BYOK AI, 24h World Time Scrubber & Sweet Spot, Golden/Blue Hour, 27-Resort Tides, 3D Watch Passport PNG share, and Chronometer Log) are **identical on iOS and Android**. Only OS-native integrations differ:
 
 | Feature | iOS | Android |
 | :--- | :---: | :---: |
@@ -184,7 +237,11 @@ Here you will find a quick setup guide, answers to common questions, platform di
 | Home & Lock Screen Widgets (with `↻` sync) | ✅ | — |
 | Opt-in Nearest-Coast GPS Auto-Tide | ✅ (when authorized) | — (city-linked or manual 27-resort picker) |
 | Optional In-App Tip Jar | ✅ (StoreKit 2) | — (100% non-monetized, zero Billing SDK) |
-- **Q17. Tip Jar & Refunds**: Every feature of Off-Grid+ is **100% free** with no ads or subscriptions. The optional in-app Tip Jar is available on **iOS (App Store / StoreKit 2) only** (Android and Web editions contain no in-app billing; optional community support is available via GitHub Sponsors). Because Apple processes all iOS payments, refund requests go directly through [reportaproblem.apple.com](https://reportaproblem.apple.com/).
+
+#### Q17. Do I need to use the Tip Jar to unlock features? How do refunds work?
+- No—every feature of Off-Grid+ is **100% free with zero ads and zero subscriptions**.
+- The optional in-app Tip Jar is available on **iPhone (App Store / StoreKit 2) only** (Android and Web editions contain no in-app billing; voluntary support is welcome via GitHub Sponsors).
+- Because Apple processes all iOS payments, any refund requests (such as accidental purchases) should be submitted directly through Apple at [reportaproblem.apple.com](https://reportaproblem.apple.com/).
 
 ### Contact & Links
 - **Report an Issue / Ask a Question**: https://github.com/kaz-okuhata/offgrid-plus/issues
