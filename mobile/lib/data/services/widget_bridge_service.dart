@@ -97,12 +97,17 @@ class WidgetBridgeService {
     return null;
   }
 
-  /// Returns an in-memory coarse coordinate on iOS ONLY if Location permission
-  /// is already granted (never prompts, never stores coordinates).
-  Future<({double lat, double lon})?> getCoarseLocationIfAuthorized() async {
-    if (!_isSupported) return null;
+  /// Returns an in-memory coarse coordinate on iOS / Android when Location permission
+  /// is granted (never stores coordinates; only prompts when [requestIfNeeded] is true).
+  Future<({double lat, double lon})?> getCoarseLocationIfAuthorized({
+    bool requestIfNeeded = false,
+  }) async {
+    if (!_canNotify) return null;
     try {
-      final res = await _channel.invokeMapMethod<String, dynamic>('getCoarseLocation');
+      final res = await _channel.invokeMapMethod<String, dynamic>(
+        'getCoarseLocation',
+        {'requestIfNeeded': requestIfNeeded},
+      );
       if (res == null) return null;
       final lat = (res['lat'] as num?)?.toDouble();
       final lon = (res['lon'] as num?)?.toDouble();

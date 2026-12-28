@@ -380,15 +380,17 @@ class WatchViewModel extends ChangeNotifier {
     await _prefs.setTideSpotId(_tideSpotId);
     notifyListeners();
     if (_tideSpotId == null) {
-      await refreshAutoTideSpot();
+      await refreshAutoTideSpot(requestPermission: true);
     }
   }
 
-  /// Resolves the nearest offline coastal tide station in memory when Location is already
-  /// authorized on iOS and the user has Tide Spot set to Auto (`_tideSpotId == null`).
-  Future<void> refreshAutoTideSpot() async {
+  /// Resolves the nearest offline coastal tide station in memory when Location is
+  /// authorized (or requested via explicit Auto tap) and Tide Spot is Auto (`_tideSpotId == null`).
+  Future<void> refreshAutoTideSpot({bool requestPermission = false}) async {
     if (_tideSpotId != null) return;
-    final loc = await _widgetBridge.getCoarseLocationIfAuthorized();
+    final loc = await _widgetBridge.getCoarseLocationIfAuthorized(
+      requestIfNeeded: requestPermission,
+    );
     final matched = loc != null
         ? TideInfo.nearestCoastalSpot(lat: loc.lat, lon: loc.lon)
         : null;
