@@ -35,7 +35,7 @@
   <rect x="14" y="14" width="1172" height="492" rx="20" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"/>
 
   <!-- Header -->
-  <text x="48" y="54" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="13" font-weight="800" letter-spacing="2.4">OFF-GRID+ v1.2.1  ·  MARÉOGRAPHE UPGRADE</text>
+  <text x="48" y="54" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="13" font-weight="800" letter-spacing="2.4">OFF-GRID+  ·  MARÉOGRAPHE (TIDES &amp; 27 COASTAL RESORTS)</text>
   <text x="48" y="88" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="27" font-weight="800">M2+S2+K1 Diurnal-Inequality Tides · 27 Coastal Resorts · Opt-In Nearest-Coast GPS</text>
   <line x1="48" y1="108" x2="1152" y2="108" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
 

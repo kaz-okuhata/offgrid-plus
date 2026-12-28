@@ -50,7 +50,7 @@
   <rect x="1" y="1" width="1118" height="638" rx="21" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="36" y="44" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="800" letter-spacing="1.1">OFF-GRID+ v1.1.0 · LIVE ACTIVITY, WIDGETKIT &amp; SOLAR HORIZON</text>
+  <text x="36" y="44" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="800" letter-spacing="1.1">OFF-GRID+ · DYNAMIC ISLAND, WIDGETKIT &amp; SOLAR HORIZON</text>
   <text x="36" y="66" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">Linear Power Reserve Live Activity · Medium/Small/Lock Widgets + ↻ AppIntent Sync · Offline NOAA Ephemeris · 12H/24H &amp; DST Sync</text>
 
   <!-- ========================================================= -->
