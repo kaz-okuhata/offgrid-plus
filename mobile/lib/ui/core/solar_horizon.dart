@@ -14,11 +14,13 @@ class SolarHorizonWidget extends StatelessWidget {
     required this.astro,
     required this.palette,
     required this.isActive,
+    this.showGoldenHour = false,
   });
 
   final AstronomyInfo astro;
   final MoserPalette palette;
   final bool isActive;
+  final bool showGoldenHour;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,7 @@ class SolarHorizonWidget extends StatelessWidget {
             painter: _SolarHorizonPainter(
               astro: astro,
               accent: accent,
+              showGoldenHour: showGoldenHour,
             ),
           ),
         ),
@@ -40,11 +43,12 @@ class SolarHorizonWidget extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Left: Sunrise emblem + label + time
+            // Left: Sunrise emblem + label + time (+ optional morning golden hour)
             _SolarEndpointColumn(
               isSunrise: true,
               label: 'SUNRISE',
               timeText: astro.sunriseText,
+              goldenRangeText: showGoldenHour ? astro.goldenMorningRangeText : null,
               accent: accent,
               alignment: CrossAxisAlignment.start,
             ),
@@ -93,11 +97,12 @@ class SolarHorizonWidget extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            // Right: Sunset emblem + label + time
+            // Right: Sunset emblem + label + time (+ optional evening golden hour)
             _SolarEndpointColumn(
               isSunrise: false,
               label: 'SUNSET',
               timeText: astro.sunsetText,
+              goldenRangeText: showGoldenHour ? astro.goldenEveningRangeText : null,
               accent: accent,
               alignment: CrossAxisAlignment.end,
             ),
@@ -113,6 +118,7 @@ class _SolarEndpointColumn extends StatelessWidget {
     required this.isSunrise,
     required this.label,
     required this.timeText,
+    this.goldenRangeText,
     required this.accent,
     required this.alignment,
   });
@@ -120,6 +126,7 @@ class _SolarEndpointColumn extends StatelessWidget {
   final bool isSunrise;
   final String label;
   final String timeText;
+  final String? goldenRangeText;
   final Color accent;
   final CrossAxisAlignment alignment;
 
@@ -165,6 +172,19 @@ class _SolarEndpointColumn extends StatelessWidget {
             fontFeatures: [FontFeature.tabularFigures()],
           ),
         ),
+        if (goldenRangeText != null) ...[
+          const SizedBox(height: 2),
+          Text(
+            isSunrise ? '✦ $goldenRangeText' : '$goldenRangeText ✦',
+            style: TextStyle(
+              fontSize: 9.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
+              color: const Color(0xFFFCD34D).withValues(alpha: 0.84),
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -255,10 +275,12 @@ class _SolarHorizonPainter extends CustomPainter {
   const _SolarHorizonPainter({
     required this.astro,
     required this.accent,
+    this.showGoldenHour = false,
   });
 
   final AstronomyInfo astro;
   final Color accent;
+  final bool showGoldenHour;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -314,14 +336,80 @@ class _SolarHorizonPainter extends CustomPainter {
         trackPath.lineTo(pt.dx, pt.dy);
       }
     }
-    canvas.drawPath(
-      trackPath,
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.13)
-        ..strokeWidth = 2.0
-        ..strokeCap = StrokeCap.round
-        ..style = PaintingStyle.stroke,
-    );
+
+    // Seamless camera-inspired color-temperature gradient across the full solar arc:
+    // Deep Sunset Orange -> Warm Gold -> Champagne -> Clear Sky/Accent -> Champagne -> Warm Gold -> Deep Sunset Orange
+    final arcRect = Rect.fromLTRB(padX, peakY, w - padX, horizonY);
+    final gEnd = astro.goldenMorningProgressEnd.clamp(0.06, 0.22);
+    final gStart = astro.goldenEveningProgressStart.clamp(0.78, 0.94);
+    final daySkyColor = Color.lerp(const Color(0xFF7DD3FC), accent, 0.45)!;
+
+    Shader buildTempArcShader(double opacity) => LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          stops: [0.0, gEnd * 0.65, gEnd + 0.06, 0.5, gStart - 0.06, 1.0 - (1.0 - gStart) * 0.65, 1.0],
+          colors: [
+            const Color(0xFFEA580C).withValues(alpha: opacity),
+            const Color(0xFFF59E0B).withValues(alpha: opacity),
+            const Color(0xFFFDE68A).withValues(alpha: opacity),
+            daySkyColor.withValues(alpha: opacity),
+            const Color(0xFFFDE68A).withValues(alpha: opacity),
+            const Color(0xFFF59E0B).withValues(alpha: opacity),
+            const Color(0xFFEA580C).withValues(alpha: opacity),
+          ],
+        ).createShader(arcRect);
+
+    if (showGoldenHour && astro.isDaytime) {
+      // Subtle Blue Hour royal twilight whispers extending just outside sunrise/sunset horizon edges
+      const blueHourCol = Color(0xFF3B82F6);
+      canvas.drawLine(
+        Offset(math.max(2.0, padX - 11), horizonY + 2.5),
+        Offset(padX, horizonY),
+        Paint()
+          ..color = blueHourCol.withValues(alpha: 0.55)
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawLine(
+        Offset(w - padX, horizonY),
+        Offset(math.min(w - 2.0, w - padX + 11), horizonY + 2.5),
+        Paint()
+          ..color = blueHourCol.withValues(alpha: 0.55)
+          ..strokeWidth = 2.4
+          ..strokeCap = StrokeCap.round,
+      );
+
+      // Soft ambient glow under full color-temperature arc
+      canvas.drawPath(
+        trackPath,
+        Paint()
+          ..shader = buildTempArcShader(0.22)
+          ..strokeWidth = 6.5
+          ..strokeCap = StrokeCap.round
+          ..style = PaintingStyle.stroke,
+      );
+      // Full color-temperature arc (gentle opacity for upcoming portion)
+      canvas.drawPath(
+        trackPath,
+        Paint()
+          ..shader = buildTempArcShader(0.55)
+          ..strokeWidth = 2.6
+          ..strokeCap = StrokeCap.round
+          ..style = PaintingStyle.stroke,
+      );
+    } else {
+      final isBlueHour = astro.solarPhase == SolarPhaseKind.blueMorning ||
+          astro.solarPhase == SolarPhaseKind.blueEvening;
+      canvas.drawPath(
+        trackPath,
+        Paint()
+          ..color = (isBlueHour ? const Color(0xFF60A5FA) : Colors.white)
+              .withValues(alpha: isBlueHour ? 0.34 : 0.13)
+          ..strokeWidth = isBlueHour ? 2.4 : 2.0
+          ..strokeCap = StrokeCap.round
+          ..style = PaintingStyle.stroke,
+      );
+    }
 
     // Sunrise & Sunset horizon anchor nodes
     final anchorRing = Paint()
@@ -355,7 +443,12 @@ class _SolarHorizonPainter extends CustomPainter {
         ..lineTo(sunPt.dx, horizonY)
         ..close();
 
-      // Soft luminous Fumé atmosphere fill under traveled solar path
+      final inGolden = showGoldenHour &&
+          (astro.solarPhase == SolarPhaseKind.goldenMorning ||
+              astro.solarPhase == SolarPhaseKind.goldenEvening);
+      final orbTint = inGolden ? const Color(0xFFF59E0B) : accent;
+
+      // Soft luminous atmosphere fill under traveled solar path
       canvas.drawPath(
         fillPath,
         Paint()
@@ -363,29 +456,31 @@ class _SolarHorizonPainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              accent.withValues(alpha: 0.18),
-              accent.withValues(alpha: 0.0),
+              orbTint.withValues(alpha: 0.16),
+              orbTint.withValues(alpha: 0.0),
             ],
           ).createShader(Rect.fromLTRB(padX, peakY, w - padX, horizonY)),
       );
 
+      // Vivid traveled portion of the seamless color-temperature arc
       canvas.drawPath(
         traveledPath,
         Paint()
+          ..shader = showGoldenHour ? buildTempArcShader(1.0) : null
           ..color = accent
-          ..strokeWidth = 2.6
+          ..strokeWidth = 3.0
           ..strokeCap = StrokeCap.round
           ..style = PaintingStyle.stroke,
       );
 
-      // Luminous Sun orb with 12 alternating watchmaker sunburst rays
+      // Luminous Sun orb with 12 alternating watchmaker sunburst rays (preserves signature Off-Grid+ sun!)
       const haloR = 19.0;
       canvas.drawCircle(
         sunPt,
         haloR,
         Paint()
           ..shader = RadialGradient(
-            colors: [accent.withValues(alpha: 0.52), accent.withValues(alpha: 0.0)],
+            colors: [orbTint.withValues(alpha: 0.56), orbTint.withValues(alpha: 0.0)],
           ).createShader(Rect.fromCircle(center: sunPt, radius: haloR)),
       );
 
@@ -398,7 +493,7 @@ class _SolarHorizonPainter extends CustomPainter {
           Offset(sunPt.dx + math.cos(angle) * inner, sunPt.dy + math.sin(angle) * inner),
           Offset(sunPt.dx + math.cos(angle) * outer, sunPt.dy + math.sin(angle) * outer),
           Paint()
-            ..color = accent.withValues(alpha: isMajor ? 0.95 : 0.65)
+            ..color = orbTint.withValues(alpha: isMajor ? 0.95 : 0.65)
             ..strokeWidth = isMajor ? 1.4 : 1.0
             ..strokeCap = StrokeCap.round,
         );
@@ -409,7 +504,7 @@ class _SolarHorizonPainter extends CustomPainter {
         sunPt,
         6.2,
         Paint()
-          ..color = accent.withValues(alpha: 0.45)
+          ..color = orbTint.withValues(alpha: 0.55)
           ..strokeWidth = 1.2
           ..style = PaintingStyle.stroke,
       );

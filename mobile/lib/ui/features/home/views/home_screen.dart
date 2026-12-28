@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -17,7 +18,9 @@ import '../../../core/i18n.dart';
 import '../../../core/moser_icons.dart';
 import '../../../core/solar_horizon.dart';
 import '../../../core/theme.dart';
+import '../../../core/tide_horizon.dart';
 import '../../../core/voice_wave.dart';
+import '../../../core/world_time_scrubber.dart';
 import '../view_models/watch_view_model.dart';
 import 'widgets/chronometer_telemetry_card.dart';
 import 'widgets/device_info_card.dart';
@@ -37,6 +40,9 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   int _tabIndex = 0;
   bool _gmtEditMode = false;
+  int _worldScrubOffsetMin = 0;
+  int? _expandedSkySlot;
+  bool _heroShowTide = false;
   bool _editingUid = false;
   bool _editingApiKey = false;
   AiProvider _draftAiProvider = AiProvider.none;
@@ -1263,6 +1269,16 @@ class _HomeScreenState extends State<HomeScreen>
     final a1 = vm.alarms[0];
     final a2 = vm.alarms[1];
     final astro = AstronomyInfo.compute(cityName: vm.activeCity.name, cityLocalTime: dt);
+    final tide = TideInfo.compute(
+      cityName: vm.activeCity.name,
+      cityLocalTime: dt,
+      moonPhase: astro.moonPhase,
+    );
+    final tideCycleText = switch (tide.cycleKind) {
+      TideCycleKind.spring => s.tideSpring,
+      TideCycleKind.moderate => s.tideModerate,
+      TideCycleKind.neap => s.tideNeap,
+    };
     final reconnecting = vm.isAutoConnecting && !vm.isConnected;
     final cityLabel = vm.isDemoMode
         ? '● DEMO · ${vm.activeCity.name}'
@@ -1383,13 +1399,123 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          Container(height: 0.5, color: Colors.white.withValues(alpha: 0.08)),
           const SizedBox(height: 12),
-          SolarHorizonWidget(
-            astro: astro,
-            palette: p,
-            isActive: vm.isConnected,
+          Row(
+            children: [
+              Expanded(child: Container(height: 0.5, color: Colors.white.withValues(alpha: 0.08))),
+              const SizedBox(width: 8),
+              InkWell(
+                key: const Key('hero-solar-tide-flip-btn'),
+                borderRadius: BorderRadius.circular(999),
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  setState(() => _heroShowTide = !_heroShowTide);
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: MoserPalette.bg.withValues(alpha: 0.72),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: (_heroShowTide ? const Color(0xFF38BDF8) : p.accent).withValues(alpha: 0.34),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _heroShowTide ? Icons.waves_rounded : Icons.wb_sunny_outlined,
+                        size: 11,
+                        color: _heroShowTide ? const Color(0xFF38BDF8) : p.accent,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        _heroShowTide ? 'TIDE  ⇄  SOLAR' : 'SOLAR  ⇄  TIDE',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.9,
+                          color: _heroShowTide ? const Color(0xFF7DD3FC) : MoserPalette.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: Container(height: 0.5, color: Colors.white.withValues(alpha: 0.08))),
+            ],
+          ),
+          const SizedBox(height: 10),
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              setState(() => _heroShowTide = !_heroShowTide);
+            },
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 360),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, anim) {
+                final rotate = Tween<double>(begin: math.pi * 0.45, end: 0.0).animate(anim);
+                return AnimatedBuilder(
+                  animation: rotate,
+                  child: child,
+                  builder: (_, c) {
+                    final m = Matrix4.identity()
+                      ..setEntry(3, 2, 0.0012)
+                      ..rotateY(rotate.value);
+                    return Transform(
+                      alignment: Alignment.center,
+                      transform: m,
+                      child: Opacity(opacity: anim.value, child: c),
+                    );
+                  },
+                );
+              },
+              child: !_heroShowTide
+                  ? Column(
+                      key: const ValueKey('hero-solar-face'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SolarHorizonWidget(
+                          astro: astro,
+                          palette: p,
+                          isActive: vm.isConnected,
+                          showGoldenHour: true,
+                        ),
+                        const SizedBox(height: 10),
+                        _buildSkyHighlightBanner(
+                          astro,
+                          s,
+                          p,
+                          showPhotoMetrics: true,
+                          onSetGoldenAlarm: (vm.isConnected && astro.nextGoldenHourLeadMinutes != null)
+                              ? () {
+                                  HapticFeedback.lightImpact();
+                                  vm.setGoldenHourAlarm(picker: _pickWatchDialog);
+                                }
+                              : null,
+                        ),
+                      ],
+                    )
+                  : Column(
+                      key: const ValueKey('hero-tide-face'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TideHorizonWidget(
+                          tide: tide,
+                          palette: p,
+                          highLabel: tide.isCoastal ? 'HIGH TIDE' : 'FORCE',
+                          lowLabel: tide.isCoastal ? 'LOW TIDE' : 'TREND',
+                          cycleLabel: tideCycleText,
+                        ),
+                        const SizedBox(height: 10),
+                        _buildTideHighlightBanner(tide, tideCycleText, s, p),
+                      ],
+                    ),
+            ),
           ),
         ],
       ),
@@ -2558,7 +2684,283 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
+  Widget _buildTideHighlightBanner(
+    TideInfo tide,
+    String cycleLabel,
+    AppStrings s,
+    MoserPalette p,
+  ) {
+    final marine = Color.lerp(const Color(0xFF38BDF8), p.accent, 0.55)!;
+    final label = tide.isCoastal
+        ? '${tide.isRising ? s.tideRising : s.tideFalling} · $cycleLabel · ${s.tideEstimate}'
+        : '${s.tideInland} · ${tide.tidalForcePercent}% · $cycleLabel';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          decoration: BoxDecoration(
+            color: MoserPalette.bg.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: marine.withValues(alpha: 0.36)),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                tide.isCoastal
+                    ? (tide.isRising ? Icons.north_east_rounded : Icons.south_east_rounded)
+                    : Icons.nights_stay_rounded,
+                size: 14,
+                color: marine,
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                    color: tide.isCoastal ? const Color(0xFFBAE6FD) : MoserPalette.text,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'TIDAL FORCE ${tide.tidalForcePercent}%',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
+                  color: MoserPalette.muted.withValues(alpha: 0.9),
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              Text(
+                tide.isCoastal
+                    ? 'HIGH ${tide.nextHighText} · LOW ${tide.nextLowText}'
+                    : s.tideEstimate,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
+                  color: marine.withValues(alpha: 0.9),
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSkyHighlightBanner(
+    AstronomyInfo astro,
+    AppStrings s,
+    MoserPalette p, {
+    VoidCallback? onSetGoldenAlarm,
+    bool showPhotoMetrics = false,
+  }) {
+    final phase = astro.solarPhase;
+    String fmtWait(int mins) {
+      final h = mins ~/ 60;
+      final m = mins % 60;
+      if (h == 0) return '${m}m';
+      if (m == 0) return '${h}h';
+      return '${h}h ${m.toString().padLeft(2, '0')}m';
+    }
+
+    late final Color borderColor;
+    late final Color iconColor;
+    late final Color textColor;
+    late final IconData icon;
+    late final String label;
+
+    switch (phase) {
+      case SolarPhaseKind.goldenMorning:
+        borderColor = const Color(0xFFF59E0B).withValues(alpha: 0.58);
+        iconColor = const Color(0xFFF59E0B);
+        textColor = const Color(0xFFFDE68A);
+        icon = Icons.wb_twilight_rounded;
+        label = '${s.goldenHourNowLbl} · ${astro.goldenMorningRangeText ?? "--"}';
+      case SolarPhaseKind.goldenEvening:
+        borderColor = const Color(0xFFEA580C).withValues(alpha: 0.62);
+        iconColor = const Color(0xFFF59E0B);
+        textColor = const Color(0xFFFDE68A);
+        icon = Icons.wb_twilight_rounded;
+        label = '${s.goldenHourNowLbl} · ${astro.goldenEveningRangeText ?? "--"}';
+      case SolarPhaseKind.blueMorning:
+        borderColor = const Color(0xFF3B82F6).withValues(alpha: 0.56);
+        iconColor = const Color(0xFF60A5FA);
+        textColor = const Color(0xFFBFDBFE);
+        icon = Icons.nights_stay_rounded;
+        label = '${s.blueHourNowLbl} · ${astro.blueMorningRangeText ?? "--"}';
+      case SolarPhaseKind.blueEvening:
+        borderColor = const Color(0xFF3B82F6).withValues(alpha: 0.56);
+        iconColor = const Color(0xFF60A5FA);
+        textColor = const Color(0xFFBFDBFE);
+        icon = Icons.nights_stay_rounded;
+        label = '${s.blueHourNowLbl} · ${astro.blueEveningRangeText ?? "--"}';
+      case SolarPhaseKind.day:
+        borderColor = const Color(0xFFF59E0B).withValues(alpha: 0.34);
+        iconColor = const Color(0xFFF59E0B);
+        textColor = const Color(0xFFFCD34D);
+        icon = Icons.wb_twilight_rounded;
+        final wait = astro.minutesUntilNextGoldenHour;
+        final nextRange = astro.goldenEveningRangeText ?? '--';
+        label = (wait != null && wait > 0)
+            ? '${s.goldenHourInLbl} ${fmtWait(wait)} · $nextRange'
+            : '${s.goldenHourLbl} · ${astro.goldenMorningRangeText ?? "--"} / $nextRange';
+      case SolarPhaseKind.night:
+        borderColor = p.accent.withValues(alpha: 0.28);
+        iconColor = p.accent;
+        textColor = MoserPalette.text;
+        icon = Icons.auto_awesome_rounded;
+        label = '${s.skyTonightLbl} · ${astro.constellation.label} · ${astro.moonLabel}';
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          decoration: BoxDecoration(
+            color: MoserPalette.bg.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: borderColor),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 14, color: iconColor),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                    color: textColor,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+              if (onSetGoldenAlarm != null) ...[
+                const SizedBox(width: 8),
+                InkWell(
+                  key: const Key('golden-hour-alarm-btn'),
+                  borderRadius: BorderRadius.circular(999),
+                  onTap: onSetGoldenAlarm,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF59E0B).withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.48)),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.notifications_active_outlined, size: 11, color: Color(0xFFFCD34D)),
+                        SizedBox(width: 3),
+                        Text(
+                          '-15m',
+                          style: TextStyle(
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFFFCD34D),
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (showPhotoMetrics) ...[
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: Text(
+                    '${s.solarLightLbl} ${astro.solarPositionText}',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.3,
+                      color: MoserPalette.muted.withValues(alpha: 0.9),
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    '${s.blueHourLbl} ${astro.blueEveningRangeText ?? "--"}',
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.3,
+                      color: const Color(0xFF93C5FD).withValues(alpha: 0.9),
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _buildCitiesTab(WatchViewModel vm, AppStrings s, MoserPalette p) {
+    final nowUtc = DateTime.now().toUtc();
+    final cities = vm.cityIndices
+        .map((idx) => kCityByIndex[idx] ?? kGmtCities[31])
+        .toList();
+    final cityTimesNow = cities
+        .map((c) => c.nowInCity(baseUtc: nowUtc, dstEnabled: vm.isDst))
+        .toList();
+    final sweetSpot = WorldTimeSweetSpot.compute(cityTimesNow);
+    String? sweetSpotLabel;
+    if (sweetSpot.hasOverlap && cities.isNotEmpty) {
+      final home = cities.first;
+      final startDt = home.nowInCity(
+        baseUtc: nowUtc,
+        addMinutes: sweetSpot.bestStartOffsetMin!,
+        dstEnabled: vm.isDst,
+      );
+      final endDt = home.nowInCity(
+        baseUtc: nowUtc,
+        addMinutes: sweetSpot.bestEndOffsetMin!,
+        dstEnabled: vm.isDst,
+      );
+      final range = '${vm.formatTime(startDt.hour, startDt.minute)}–${vm.formatTime(endDt.hour, endDt.minute)}';
+      sweetSpotLabel = '✦ ${s.worldSweetSpotBest} $range (${sweetSpot.maxMatches}/${sweetSpot.totalCities})';
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -2579,11 +2981,35 @@ class _HomeScreenState extends State<HomeScreen>
                       child: Text('${s.activeLbl}: ${vm.activeCity.name}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.accent)),
                     ),
                     const SizedBox(width: 6),
-                    _chipBtn(_gmtEditMode ? s.doneBtn : s.editBtn, () => setState(() => _gmtEditMode = !_gmtEditMode)),
+                    _chipBtn(_gmtEditMode ? s.doneBtn : s.editBtn, () {
+                      setState(() {
+                        _gmtEditMode = !_gmtEditMode;
+                        if (_gmtEditMode) {
+                          _worldScrubOffsetMin = 0;
+                          _expandedSkySlot = null;
+                        }
+                      });
+                    }),
                   ],
                 ),
               ],
             ),
+            if (!_gmtEditMode) ...[
+              const SizedBox(height: 12),
+              WorldTimeScrubber(
+                offsetMinutes: _worldScrubOffsetMin,
+                sweetSpot: sweetSpot,
+                palette: p,
+                title: s.worldScrubberTitle,
+                nowLabel: s.worldScrubberNow,
+                businessLabel: s.gmtBusinessHours,
+                bestLabel: s.worldSweetSpotBest,
+                overlapLegendLabel: s.worldLegendOverlap,
+                sweetSpotLabel: sweetSpotLabel,
+                onChanged: (mins) => setState(() => _worldScrubOffsetMin = mins),
+                onResetNow: () => setState(() => _worldScrubOffsetMin = 0),
+              ),
+            ],
             if (_gmtEditMode) ...[
               const SizedBox(height: 12),
               OutlinedButton.icon(
@@ -2604,7 +3030,7 @@ class _HomeScreenState extends State<HomeScreen>
             ],
             const SizedBox(height: 12),
             for (var slotIdx = 0; slotIdx < vm.cityIndices.length; slotIdx++)
-              _buildCityRow(vm, slotIdx, s, p),
+              _buildCityRow(vm, slotIdx, s, p, baseUtc: nowUtc),
             if (_gmtEditMode) ...[
               const SizedBox(height: 8),
               Row(
@@ -2697,85 +3123,187 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  Widget _buildCityRow(WatchViewModel vm, int slotIdx, AppStrings s, MoserPalette p) {
+  Widget _buildCityRow(
+    WatchViewModel vm,
+    int slotIdx,
+    AppStrings s,
+    MoserPalette p, {
+    required DateTime baseUtc,
+  }) {
     final cityIdx = vm.cityIndices[slotIdx];
     final info = kCityByIndex[cityIdx] ?? kGmtCities[31];
-    final dt = info.nowInCity(dstEnabled: vm.isDst);
+    final nowDt = info.nowInCity(baseUtc: baseUtc, dstEnabled: vm.isDst);
+    final dt = _gmtEditMode
+        ? nowDt
+        : info.nowInCity(baseUtc: baseUtc, addMinutes: _worldScrubOffsetMin, dstEnabled: vm.isDst);
+    final dayDelta = DateTime(dt.year, dt.month, dt.day)
+        .difference(DateTime(nowDt.year, nowDt.month, nowDt.day))
+        .inDays;
     final hhmm = vm.formatTime(dt.hour, dt.minute);
     final astro = AstronomyInfo.compute(cityName: info.name, cityLocalTime: dt);
     final isDay = astro.isDaytime;
+    final isGolden = astro.solarPhase == SolarPhaseKind.goldenMorning ||
+        astro.solarPhase == SolarPhaseKind.goldenEvening;
     final isBusinessHours = dt.hour >= 9 && dt.hour < 18;
+    final isSkyExpanded = !_gmtEditMode && _expandedSkySlot == slotIdx;
 
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: MoserPalette.card2,
+        color: isSkyExpanded ? p.dial2.withValues(alpha: 0.52) : MoserPalette.card2,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: slotIdx == 0 ? p.accent.withValues(alpha: 0.65) : MoserPalette.border),
+        border: Border.all(
+          color: isSkyExpanded
+              ? p.accent.withValues(alpha: 0.72)
+              : (slotIdx == 0 ? p.accent.withValues(alpha: 0.65) : MoserPalette.border),
+        ),
       ),
       child: !_gmtEditMode
-          ? Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          ? InkWell(
+              key: Key('gmt-city-row-$slotIdx'),
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  _expandedSkySlot = isSkyExpanded ? null : slotIdx;
+                });
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: slotIdx == 0 ? p.accentSoft : Colors.white10,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            slotIdx == 0 ? 'Home' : 'GMT $slotIdx',
-                            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: slotIdx == 0 ? p.accent : MoserPalette.muted),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: slotIdx == 0 ? p.accentSoft : Colors.white10,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      slotIdx == 0 ? 'Home' : 'GMT $slotIdx',
+                                      style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: slotIdx == 0 ? p.accent : MoserPalette.muted),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: Text(
+                                      info.name,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  MoserIcon(
+                                    isDay ? MoserSvgs.sun : MoserSvgs.moon,
+                                    size: 14,
+                                    color: isGolden
+                                        ? const Color(0xFFF59E0B)
+                                        : (isDay ? MoserPalette.warn : const Color(0xFF93C5FD)),
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Text(info.utcOffsetLabel(dstEnabled: vm.isDst), style: const TextStyle(fontSize: 12, color: MoserPalette.muted)),
+                                  if (dayDelta != 0) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      dayDelta > 0 ? '+${dayDelta}d' : '${dayDelta}d',
+                                      style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: p.accent),
+                                    ),
+                                  ],
+                                  if (isBusinessHours) ...[
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      width: 6,
+                                      height: 6,
+                                      decoration: const BoxDecoration(
+                                        color: MoserPalette.emerald,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      s.gmtBusinessHours,
+                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: MoserPalette.emerald),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Text(info.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              hhmm,
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.w800,
+                                color: p.accent,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Icon(
+                              isSkyExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                              size: 18,
+                              color: isSkyExpanded ? p.accent : MoserPalette.muted.withValues(alpha: 0.7),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        MoserIcon(isDay ? MoserSvgs.sun : MoserSvgs.moon, size: 14, color: isDay ? MoserPalette.warn : const Color(0xFF93C5FD)),
-                        const SizedBox(width: 5),
-                        Text(info.utcOffsetLabel(dstEnabled: vm.isDst), style: const TextStyle(fontSize: 12, color: MoserPalette.muted)),
-                        if (isBusinessHours) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(
-                              color: MoserPalette.emerald,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            s.gmtBusinessHours,
-                            style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: MoserPalette.emerald),
-                          ),
-                        ],
-                      ],
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 240),
+                      curve: Curves.easeOutCubic,
+                      child: isSkyExpanded
+                          ? Padding(
+                              key: Key('gmt-city-sky-$slotIdx'),
+                              padding: const EdgeInsets.only(top: 14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Divider(color: Colors.white.withValues(alpha: 0.08), height: 1),
+                                  const SizedBox(height: 12),
+                                  SolarHorizonWidget(
+                                    astro: astro,
+                                    palette: p,
+                                    isActive: true,
+                                    showGoldenHour: true,
+                                  ),
+                                  const SizedBox(height: 10),
+                                  _buildSkyHighlightBanner(
+                                    astro,
+                                    s,
+                                    p,
+                                    showPhotoMetrics: true,
+                                  ),
+                                ],
+                              ),
+                            )
+                          : const SizedBox.shrink(),
                     ),
                   ],
                 ),
-                Text(
-                  hhmm,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: p.accent,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
+              ),
             )
-          : Column(
+          : Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2836,6 +3364,7 @@ class _HomeScreenState extends State<HomeScreen>
                   ],
                 ),
               ],
+            ),
             ),
     );
   }
@@ -3223,7 +3752,7 @@ class _HomeScreenState extends State<HomeScreen>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Off-Grid+ (Mobile) · v1.1.1',
+              'Off-Grid+ (Mobile) · v1.2.0',
               style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
             ),
             const Text(' · ', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),

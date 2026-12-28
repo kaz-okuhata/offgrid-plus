@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Off-Grid+ v1.1.1 — Your Timepiece, Extended Across All of iPhone</title>
-  <meta name="description" content="Off-Grid+ v1.1.1 is an unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. 3D Watch Passport Globe, Silent Auto-Connect, Flight Arrival Timezone Alerts, Chronometer Telemetry, Dynamic Island &amp; Linear Power Reserve, Home &amp; Lock Widgets, Offline Astronomy &amp; Antique Moon Face, and 6-language Voice Control." />
-  <meta property="og:title" content="Off-Grid+ v1.1.1 — Fine Horology Across All of iPhone" />
-  <meta property="og:description" content="3D Watch Passport Globe, Silent Auto-Connect, Dynamic Island, Home &amp; Lock Widgets, Offline Astronomy &amp; Antique Moon Face, and 6-language offline Voice Control—100% free &amp; zero tracking." />
+  <title>Off-Grid+ v1.2.0 — Your Timepiece, Extended Across All of iPhone</title>
+  <meta name="description" content="Off-Grid+ v1.2.0 is an unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. World Time Observatory 24h Scrubber, Golden &amp; Blue Hour Photographer's Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets, and 6-language Voice Control." />
+  <meta property="og:title" content="Off-Grid+ v1.2.0 — Fine Horology Across All of iPhone" />
+  <meta property="og:description" content="World Time Observatory, Golden &amp; Blue Hour, 3D Lunar Tide Flip, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets &amp; 6-language offline Voice—100% free &amp; zero tracking." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kaz-okuhata.github.io/offgrid-plus/" />
-  <meta property="og:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=4" />
+  <meta property="og:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Off-Grid+ v1.1.1 — Calibre D10 Companion" />
-  <meta name="twitter:description" content="3D Watch Passport Globe, Silent Auto-Connect, Dynamic Island, Home &amp; Lock Widgets, Offline Astronomy &amp; Antique Moon Face, and 6-language offline voice—100% free &amp; zero tracking." />
-  <meta name="twitter:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=4" />
+  <meta name="twitter:title" content="Off-Grid+ v1.2.0 — Calibre D10 Companion" />
+  <meta name="twitter:description" content="World Time Observatory, Golden &amp; Blue Hour, 3D Lunar Tide Flip, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Widgets &amp; offline voice—100% free &amp; zero tracking." />
+  <meta name="twitter:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=5" />
   <link rel="canonical" href="https://kaz-okuhata.github.io/offgrid-plus/" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
@@ -26,7 +26,7 @@
     "alternateName": "Calibre D10 Companion",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "iOS, Android, Web",
-    "softwareVersion": "1.1.1",
+    "softwareVersion": "1.2.0",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
@@ -36,7 +36,7 @@
     "description": "Unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. Features a 3D Horological Watch Passport Globe, Silent Auto-Connect on launch, opt-in Flight Arrival Timezone Alerts, Chronometer Drift & Power Reserve Telemetry, a 36-tick horological one-shot timer, Dynamic Island & Linear Power Reserve Live Activity, Home & Lock Screen widgets, offline astronomy, seasonal constellations & 4-expression Antique Moon Face, 6-language offline Voice Control, optional AI Concierge, and 37 GMT cities.",
     "url": "https://kaz-okuhata.github.io/offgrid-plus/",
     "downloadUrl": "https://apps.apple.com/app/id6850928474",
-    "image": "https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=4",
+    "image": "https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=5",
     "license": "https://github.com/kaz-okuhata/offgrid-plus/blob/main/LICENSE",
     "codeRepository": "https://github.com/kaz-okuhata/offgrid-plus"
   }
@@ -102,7 +102,10 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 2.2px; }
     .brand-sub { font-size: 10.5px; color: var(--muted); display: block; line-height: 1.1; letter-spacing: 0.08em; }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; }
+    .nav-links { display: flex; align-items: center; gap: 15px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+    .nav-links a { white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-right .pill-btn { white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .nav-right { display: flex; align-items: center; gap: 8px; }
     .pill-btn {
@@ -271,35 +274,192 @@
     .screen-num { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
     .screen-label { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Chapter 2: Watch Passport & Smart Companion (v1.1.1) */
-    .passport-stage {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 36px;
+    /* Chapter 2: World Time Observatory & Maréographe (v1.2.0) */
+    .obs-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .passport-card {
-      background: linear-gradient(160deg, rgba(13, 19, 32, 0.86), rgba(4, 6, 12, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 24px; padding: 14px;
-      cursor: zoom-in; text-align: left; color: var(--text); font: inherit;
-      display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .obs-pill-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .obs-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted); cursor: pointer; font-family: inherit;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .passport-card:hover {
-      transform: translateY(-4px); border-color: var(--accent);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-soft);
+    .obs-pill:hover { border-color: rgba(255, 255, 255, 0.28); color: var(--text); }
+    .obs-pill.active {
+      background: var(--accent-soft); border-color: var(--accent); color: #e0f2fe;
     }
-    .passport-card img {
-      width: 100%; height: auto; display: block; border-radius: 15px; background: #05070c;
+    .obs-flip-btn {
+      padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.9px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(245, 176, 65, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.42); color: #f8fafc; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .passport-meta { padding: 4px 8px 6px; display: flex; flex-direction: column; gap: 4px; }
-    .passport-meta .cel-kicker { margin-bottom: 0; }
-    .passport-meta strong { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--text); line-height: 1.25; }
-    .passport-meta span.p-sub { font-size: 13px; color: var(--muted); line-height: 1.65; }
-    .editorial-4 {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    .obs-flip-btn:hover { transform: translateY(-1px); border-color: #fbbf24; box-shadow: 0 0 18px rgba(56, 189, 248, 0.24); }
+    .obs-flip-scene { perspective: 1200px; width: 100%; }
+    .obs-flip-card {
+      position: relative; width: 100%; min-height: 292px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
     }
-    .editorial-4 .editorial-col { padding: 28px 22px; }
-    .editorial-4 .editorial-col:first-child { padding-left: 0; }
-    .editorial-4 .editorial-col:last-child { border-right: none; padding-right: 0; }
+    .obs-flip-card.is-tide { transform: rotateY(180deg); }
+    .obs-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px; padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .obs-face-solar { border-color: rgba(245, 176, 65, 0.28); }
+    .obs-face-tide {
+      transform: rotateY(180deg);
+      border-color: rgba(56, 189, 248, 0.34);
+      background: linear-gradient(180deg, rgba(8, 28, 44, 0.92), rgba(5, 11, 20, 0.96));
+    }
+    .obs-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .obs-city-tag { font-size: 10px; font-weight: 800; letter-spacing: 1.6px; color: var(--accent); text-transform: uppercase; }
+    .obs-metric-main { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .obs-metric-sub { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .obs-badge-gold {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 10px;
+      background: rgba(245, 176, 65, 0.14); border: 1px solid rgba(245, 176, 65, 0.42);
+      color: #fde68a; font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+    }
+    .obs-badge-tide {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    }
+    .obs-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 13px; border-radius: 13px; font-size: 11.5px;
+    }
+    .obs-banner.gold { background: rgba(245, 176, 65, 0.10); border: 1px solid rgba(245, 176, 65, 0.32); color: #fef3c7; }
+    .obs-banner.marine { background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.34); color: #e0f2fe; }
+    @keyframes obsSunPulse {
+      0%, 100% { opacity: 0.24; transform: scale(1); }
+      50% { opacity: 0.44; transform: scale(1.12); }
+    }
+    @keyframes obsWaveDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-8px); }
+    }
+    .obs-sun-halo { transform-box: fill-box; transform-origin: center; animation: obsSunPulse 3.2s ease-in-out infinite; }
+    .obs-wave-anim { animation: obsWaveDrift 5.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .obs-sun-halo, .obs-wave-anim { animation: none; }
+      .obs-flip-card { transition: none; }
+    }
+
+    /* Interactive 24h World Time Scrubber Stage */
+    .obs-scrub-stage {
+      background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 13px;
+    }
+    .obs-scrub-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .obs-biz-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+    .obs-scrub-track-wrap { position: relative; padding: 6px 0 4px; }
+    .obs-scrub-bar {
+      position: relative; height: 28px; border-radius: 9px; overflow: hidden;
+      background: linear-gradient(90deg, #070d18 0%, #0a1829 26%, rgba(56, 189, 248, 0.16) 40%, rgba(56, 189, 248, 0.16) 76%, #070d18 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .obs-scrub-sweet {
+      position: absolute; left: 62.5%; width: 16.6%; top: 0; bottom: 0;
+      background: rgba(52, 211, 153, 0.34);
+      border-top: 2px solid #34d399; border-bottom: 2px solid #34d399;
+    }
+    .obs-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: ew-resize; z-index: 3;
+    }
+    .obs-thumb {
+      position: absolute; top: 4px; bottom: 2px; width: 2px;
+      background: #ffffff; box-shadow: 0 0 10px #38bdf8; pointer-events: none; z-index: 2;
+    }
+    .obs-thumb::after {
+      content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 50%; background: #ffffff;
+      border: 2.5px solid #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+    }
+    .obs-ticks {
+      display: flex; justify-content: space-between; font-size: 9.5px; color: #64748b;
+      font-variant-numeric: tabular-nums; margin-top: 4px;
+    }
+    .obs-legend {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 10.5px; color: var(--muted);
+    }
+    .obs-legend-items { display: flex; gap: 14px; align-items: center; }
+    .obs-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+    .obs-cities { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .obs-city-row {
+      background: rgba(15, 23, 36, 0.72); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px; padding: 9px 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .obs-city-row.biz { border-color: rgba(52, 211, 153, 0.36); background: rgba(10, 32, 28, 0.45); }
+    .obs-city-name { font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; }
+    .obs-city-sub { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+    .obs-city-sub.biz-on { color: #6ee7b7; font-weight: 700; }
+    .obs-city-time { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .obs-story-note {
+      margin: 0 0 34px; padding: 20px 26px; border-left: 2px solid var(--accent);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), rgba(13, 19, 32, 0.35));
+      border-radius: 0 16px 16px 0;
+    }
+    .obs-story-note p { font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--text); }
+    .obs-story-note span { color: var(--accent); }
+
+    /* Chapter 3: Watch Passport & Quiet Companion (Celestial Poetics Taste) */
+    .pp-globe-stage {
+      background: radial-gradient(circle at 50% 42%, rgba(14, 58, 92, 0.42), rgba(4, 7, 14, 0.96) 72%);
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 20px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .pp-globe-stage.is-noir {
+      background: radial-gradient(circle at 50% 42%, rgba(214, 198, 165, 0.14), rgba(5, 5, 7, 0.98) 72%);
+      border-color: rgba(214, 198, 165, 0.34);
+    }
+    .pp-globe-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pp-globe-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1.8px; color: var(--accent); text-transform: uppercase; }
+    .pp-globe-stage.is-noir .pp-globe-kicker { color: #d6c6a5; }
+    .pp-globe-year { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: 0.4px; margin-top: 2px; }
+    .pp-globe-stats {
+      display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr; gap: 10px;
+      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pp-stat-label { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: var(--muted); text-transform: uppercase; }
+    .pp-stat-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--text); }
+    .pp-globe-stage.is-noir .pp-stat-val.accent { color: #e7dbc0; }
+    .pp-stat-val.accent { color: #7dd3fc; }
+    .pp-comp-stage {
+      background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px; padding: 20px; min-height: 256px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .pp-comp-kicker { font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: var(--accent); text-transform: uppercase; }
+    .pp-comp-title { font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.3; margin-top: 4px; }
+    .pp-comp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .pp-comp-visual {
+      background: rgba(13, 21, 34, 0.78); border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    @keyframes ppAuraPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+    .pp-aura-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #38bdf8;
+      display: inline-block; animation: ppAuraPulse 2.4s ease-in-out infinite;
+    }
 
     /* Chapter 3: Celestial Poetics (Antique Moon Face & 6 Seasonal Constellations) */
     .celestial-showcase {
@@ -569,6 +729,7 @@
       </a>
       <nav class="nav-links">
         <a href="#showcase" data-i18n="nav_showcase">Film &amp; Screens</a>
+        <a href="#observatory" data-i18n="nav_obs">Observatory</a>
         <a href="#passport" data-i18n="nav_passport">Passport</a>
         <a href="#celestial" data-i18n="nav_celestial">Moon &amp; Stars</a>
         <a href="#complications" data-i18n="nav_comp">Complications</a>
@@ -588,7 +749,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="hero_eyebrow"> Now Live on the App Store · v1.1.1</div>
+          <div class="eyebrow" data-i18n="hero_eyebrow"> Now Live on the App Store · v1.2.0</div>
           <h1 data-i18n-html="hero_h1">Your Timepiece, Extended Across <span>All of iPhone</span>.</h1>
           <p class="lead" data-i18n="hero_lead">
             A quiet, free companion crafted for Swiss Calibre D10 watches. Reconnect silently on launch, chronicle your journeys on a 3D Watch Passport Globe, set one-second timers into Dynamic Island, and gaze at offline astronomy &amp; an engraved Antique Moon Face—without accounts, ads, or cloud servers.
@@ -741,7 +902,7 @@
             <button type="button" class="theme-pill" data-t="green" onclick="setTheme('green')"><span class="swatch green"></span>Cosmic Green</button>
             <button type="button" class="theme-pill" data-t="red" onclick="setTheme('red')"><span class="swatch red"></span>Fiery Red</button>
           </div>
-          <p class="dial-caption" data-i18n="dial_caption">Interactive v1.1.1 preview — switch Day/Night sky or Fumé themes</p>
+          <p class="dial-caption" data-i18n="dial_caption">Interactive v1.2.0 preview — switch Day/Night sky or Fumé themes</p>
         </div>
       </div>
     </section>
@@ -750,7 +911,7 @@
     <section id="showcase">
       <div class="container">
         <span class="chapter-label" data-i18n="c1_label">01 · IN MOTION</span>
-        <h2 class="chapter-title" data-i18n="c1_title">Experience Off-Grid+ v1.1.1 in Twenty-Six Seconds.</h2>
+        <h2 class="chapter-title" data-i18n="c1_title">Experience Off-Grid+ v1.2.0 in Twenty-Six Seconds.</h2>
 
         <div class="video-stage">
           <div class="video-bezel">
@@ -768,103 +929,371 @@
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
               <a class="pill-btn" href="https://apps.apple.com/app/id6850928474" target="_blank" rel="noopener" data-i18n="p_ios_btn"> Download on App Store →</a>
-              <a class="pill-btn ghost" href="./demo.mp4?v=4" download="offgrid-plus-v1.1.1-demo.mp4" data-i18n="vid_dl">Save 26s Film →</a>
+              <a class="pill-btn ghost" href="./demo.mp4?v=4" download="offgrid-plus-v1.2.0-demo.mp4" data-i18n="vid_dl">Save 26s Film →</a>
             </div>
           </div>
         </div>
 
         <div class="gallery-header">
-          <span class="chapter-label" style="margin-bottom: 0;" data-i18n="gal_eyebrow">IOS GALLERY (v1.1.1 · 8 SCREENS)</span>
+          <span class="chapter-label" style="margin-bottom: 0;" data-i18n="gal_eyebrow">IOS GALLERY (v1.2.0 · 8 SCREENS)</span>
           <span class="gallery-hint" data-i18n="gal_hint">Tap any screen to view full size</span>
         </div>
         <div class="gallery-grid" id="screenGallery">
           <button type="button" class="screen-card" onclick="openLightbox('screens', 0)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/01-dynamic-island.png" alt="Dynamic Island &amp; 1-Second Timer" loading="lazy" /></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/01-dynamic-island.png" alt="Dynamic Island &amp; 1-Second Timer" loading="lazy" /></div>
             <div class="screen-meta"><span class="screen-num">01</span><span class="screen-label" data-i18n="sc_1">Dynamic Island</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 1)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/02-watch-passport.png" alt="3D Horological Watch Passport Globe" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">02</span><span class="screen-label" data-i18n="sc_2">3D Watch Passport</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/02-golden-hour-astronomy.png" alt="Golden &amp; Blue Hour Photographer's Sky &amp; Antique Moon Face" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">02</span><span class="screen-label" data-i18n="sc_2">Golden &amp; Blue Hour</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 2)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/03-astronomy-moon.png" alt="Offline Astronomy &amp; Antique Moon Face" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">03</span><span class="screen-label" data-i18n="sc_3">Astronomy &amp; Moon</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/03-lunar-tide-flip.png" alt="3D Lunar Tide Maréographe Flip" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">03</span><span class="screen-label" data-i18n="sc_3">3D Lunar Tide</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 3)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/04-widgets.png" alt="Home &amp; Lock Screen Widgets" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">04</span><span class="screen-label" data-i18n="sc_4">Widgets</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/04-world-observatory.png" alt="World Time Observatory 24h Scrubber &amp; Sweet Spot" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">04</span><span class="screen-label" data-i18n="sc_4">24h Observatory</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 4)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/05-voice-first.png" alt="Pure Voice-First Control" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">05</span><span class="screen-label" data-i18n="sc_5">Voice Stage</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/05-watch-passport.png" alt="3D Horological Watch Passport Globe" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">05</span><span class="screen-label" data-i18n="sc_5">3D Watch Passport</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 5)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/06-smart-companion.png" alt="Smart Auto-Connect, Arrival Alerts &amp; Chronometer Log" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">06</span><span class="screen-label" data-i18n="sc_6">Smart Companion</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/06-widgets.png" alt="1:1 Fumé Dial Home &amp; Lock Screen Widgets" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">06</span><span class="screen-label" data-i18n="sc_6">1:1 Fumé Widgets</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 6)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/07-gmt-rtc.png" alt="37 GMT Cities &amp; Precision Sync" loading="lazy" /></div>
-            <div class="screen-meta"><span class="screen-num">07</span><span class="screen-label" data-i18n="sc_7">37 GMT Cities</span></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/07-voice-first.png" alt="Pure Voice-First Control &amp; Optional AI Concierge" loading="lazy" /></div>
+            <div class="screen-meta"><span class="screen-num">07</span><span class="screen-label" data-i18n="sc_7">Voice &amp; AI</span></div>
           </button>
           <button type="button" class="screen-card" onclick="openLightbox('screens', 7)">
-            <div class="screen-thumb"><img src="./appstore-screenshots-v1.1.1/08-themes-privacy.png" alt="3 Fumé Themes &amp; Demo Mode" loading="lazy" /></div>
+            <div class="screen-thumb"><img src="./appstore-screenshots-v1.2.0/08-themes-companion.png" alt="3 Fumé Themes, Auto-Connect &amp; Zero Tracking" loading="lazy" /></div>
             <div class="screen-meta"><span class="screen-num">08</span><span class="screen-label" data-i18n="sc_8">Fumé &amp; Privacy</span></div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 2: NEW IN v1.1.1 — WATCH PASSPORT & SMART COMPANION -->
-    <section id="passport">
+    <!-- CHAPTER 2: NEW IN v1.2.0 — WORLD TIME OBSERVATORY & MARÉOGRAPHE -->
+    <section id="observatory">
       <div class="container">
-        <span class="chapter-label" data-i18n="pp_label">02 · NEW IN v1.1.1 — WATCH PASSPORT &amp; SMART COMPANION</span>
-        <h2 class="chapter-title" data-i18n="pp_title">A Living 3D Chronicle of Every Mile—And a Watch That Greets You Silently.</h2>
-        <p class="chapter-lead" data-i18n="pp_lead">Built for collectors who cross time zones. Watch Passport turns your GMT switches into a 10-year 3D horological globe, while silent auto-connect, arrival alerts, and observatory-grade telemetry keep your watch poised without ever draining battery or storing GPS.</p>
+        <span class="chapter-label" data-i18n="obs_label">02 · NEW IN v1.2.0 — WORLD TIME OBSERVATORY &amp; MARÉOGRAPHE</span>
+        <h2 class="chapter-title" data-i18n="obs_title">Read the Light, the Tide, and Every Time Zone—100% Offline.</h2>
+        <p class="chapter-lead" data-i18n="obs_lead">Crafted for horological travelers and photographers. Flip between a color-temperature Golden &amp; Blue Hour sky and an offline M2/S2 Lunar Tide Maréographe, or glide across 24 hours to pinpoint overlapping global business hours.</p>
 
-        <div class="passport-stage">
-          <button type="button" class="passport-card" onclick="openLightbox('blueprints', 0)">
-            <img src="./v1.1.1-watch-passport.svg" alt="3D Horological Watch Passport Globe &amp; Shareable Annual Journey Cards" loading="lazy" />
-            <div class="passport-meta">
-              <span class="cel-kicker" data-i18n="pp_card1_k">3D WATCH PASSPORT GLOBE · FUMÉ &amp; NOIR</span>
-              <strong data-i18n="pp_card1_t">Interactive 3D Globe &amp; 3× Shareable Journey Cards</strong>
-              <span class="p-sub" data-i18n="pp_card1_d">Pinch-to-zoom orthographic Earth with live solar twilight penumbra, great-circle flight arcs, 10-year 2,000-journey archive, and instant Fumé / Noir PNG export.</span>
+        <div class="celestial-showcase" style="margin-bottom: 34px;">
+          <!-- LEFT: INTERACTIVE 3D SOLAR ⇄ TIDE FLIP STAGE -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="obs_l_kicker">PHOTOGRAPHER’S SKY &amp; MARÉOGRAPHE · 3D FLIP</span>
+              <h3 data-i18n="obs_l_title">Golden Hour Sky ⇄ Offline Lunar Tide</h3>
+              <p data-i18n="obs_l_desc">Tap the card below to flip in 3D. Track solar elevation, azimuth, Golden &amp; Blue Hour with a one-tap -15m watch alarm—then turn the dial over to reveal live M2/S2 coastal tides.</p>
             </div>
-          </button>
 
-          <button type="button" class="passport-card" onclick="openLightbox('blueprints', 1)">
-            <img src="./v1.1.1-smart-companion.svg" alt="Smart Auto-Connect, Arrival Timezone Alerts &amp; Chronometer Telemetry" loading="lazy" />
-            <div class="passport-meta">
-              <span class="cel-kicker" data-i18n="pp_card2_k">SMART COMPANION · ZERO BATTERY DRAIN</span>
-              <strong data-i18n="pp_card2_t">Silent Auto-Connect, Flight Arrival &amp; Observatory Log</strong>
-              <span class="p-sub" data-i18n="pp_card2_d">Reconnects quietly to your remembered timepiece on open, detects new time zones on landing, and charts 30-day chronometer drift and remaining power reserve.</span>
+            <div class="obs-controls">
+              <div class="obs-pill-group" role="tablist" aria-label="Coastal or Inland City">
+                <button type="button" class="obs-pill active" id="obsBtnCoastal" onclick="setObsPlace('coastal')" data-i18n="obs_city_coastal">Honolulu (Coastal)</button>
+                <button type="button" class="obs-pill" id="obsBtnInland" onclick="setObsPlace('inland')" data-i18n="obs_city_inland">Schaffhausen (Inland)</button>
+              </div>
+              <button type="button" class="obs-flip-btn" id="obsFlipBtn" onclick="toggleObsFlip()" data-i18n="obs_flip_btn">SOLAR ⇄ TIDE · 3D FLIP</button>
             </div>
-          </button>
+
+            <div class="obs-flip-scene">
+              <div class="obs-flip-card" id="obsFlipCard" onclick="toggleObsFlip()" role="button" tabindex="0" aria-label="Flip between Solar Golden Hour and Lunar Tide Maréographe" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleObsFlip();}">
+                <!-- FRONT FACE: SOLAR PHOTOGRAPHER'S SKY -->
+                <div class="obs-face obs-face-solar">
+                  <div class="obs-top-row">
+                    <div>
+                      <div class="obs-city-tag" id="obsSolarCity">HONOLULU · PHOTOGRAPHER’S SKY</div>
+                      <div class="obs-metric-main" id="obsSolarTime">17:45</div>
+                      <div class="obs-metric-sub" id="obsSolarAngles">SUN 18° · 246° WSW · BLUE 19:06–19:30</div>
+                    </div>
+                    <div class="obs-badge-gold">🔔 -15m</div>
+                  </div>
+
+                  <svg viewBox="0 0 420 96" style="width:100%;height:auto;margin:6px 0 2px;" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lpSkyTemp" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4f7cff"/>
+                        <stop offset="10%" stop-color="#f97316"/>
+                        <stop offset="24%" stop-color="#fbbf24"/>
+                        <stop offset="38%" stop-color="#fde68a"/>
+                        <stop offset="50%" stop-color="#38bdf8"/>
+                        <stop offset="62%" stop-color="#fde68a"/>
+                        <stop offset="76%" stop-color="#fbbf24"/>
+                        <stop offset="90%" stop-color="#f97316"/>
+                        <stop offset="100%" stop-color="#4f7cff"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="10" y1="78" x2="410" y2="78" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 5"/>
+                    <path d="M 14 88 Q 24 83 34 78" fill="none" stroke="#4f7cff" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M 386 78 Q 396 83 406 88" fill="none" stroke="#4f7cff" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M 34 78 Q 210 -12 386 78" fill="none" stroke="url(#lpSkyTemp)" stroke-width="4.4" stroke-linecap="round"/>
+                    <circle class="obs-sun-halo" cx="328" cy="51" r="15" fill="rgba(251,191,36,0.34)"/>
+                    <circle cx="328" cy="51" r="8.5" fill="#07111d" stroke="#fbbf24" stroke-width="2.2"/>
+                    <circle cx="328" cy="51" r="4" fill="#fde047"/>
+                  </svg>
+
+                  <div class="obs-banner gold">
+                    <div>
+                      <strong style="letter-spacing:0.8px;font-size:10.5px;color:#fbbf24;display:block;" id="obsGoldTitle">✦ GOLDEN HOUR IN 36M</strong>
+                      <span style="font-size:11px;color:#e2e8f0;" id="obsGoldWindow">18:21–19:06 · Tap -15m to arm Alarm 2</span>
+                    </div>
+                    <span style="font-size:10px;font-weight:700;color:#fbbf24;" data-i18n="obs_tap_flip">Tap to flip ↻</span>
+                  </div>
+                </div>
+
+                <!-- BACK FACE: MARÉOGRAPHE LUNAR TIDE -->
+                <div class="obs-face obs-face-tide">
+                  <div class="obs-top-row">
+                    <div>
+                      <div class="obs-city-tag" id="obsTideCity">HONOLULU · MARÉOGRAPHE</div>
+                      <div class="obs-metric-main" id="obsTideMain">HIGH 22:08</div>
+                      <div class="obs-metric-sub" id="obsTideSub">LOW 15:54 · M2/S2 Dual-Harmonic Offline</div>
+                    </div>
+                    <div class="obs-badge-tide" id="obsTideBadge">SPRING TIDE</div>
+                  </div>
+
+                  <svg viewBox="0 0 420 96" style="width:100%;height:auto;margin:6px 0 2px;overflow:hidden;" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="lpTideFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="rgba(56,189,248,0.38)"/>
+                        <stop offset="100%" stop-color="rgba(14,165,233,0.02)"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="8" y1="52" x2="412" y2="52" stroke="rgba(148,163,184,0.22)" stroke-dasharray="4 5"/>
+                    <g class="obs-wave-anim">
+                      <path d="M 0 60 C 38 86, 68 86, 104 50 C 138 14, 172 14, 208 52 C 244 88, 278 88, 314 50 C 350 14, 384 14, 428 54 L 428 96 L 0 96 Z" fill="url(#lpTideFill)"/>
+                      <path d="M 0 60 C 38 86, 68 86, 104 50 C 138 14, 172 14, 208 52 C 244 88, 278 88, 314 50 C 350 14, 384 14, 428 54" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"/>
+                      <circle cx="326" cy="40" r="11" fill="rgba(56,189,248,0.28)"/>
+                      <circle cx="326" cy="40" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+                    </g>
+                  </svg>
+
+                  <div class="obs-banner marine">
+                    <div>
+                      <strong style="letter-spacing:0.8px;font-size:10.5px;color:#7dd3fc;display:block;" id="obsTideBannerTitle">↗ RISING TIDE · 78% LEVEL</strong>
+                      <span style="font-size:11px;color:#e0f2fe;" id="obsTideBannerDesc">Moon 15.1 · Zero GPS or network required</span>
+                    </div>
+                    <span style="font-size:10px;font-weight:700;color:#7dd3fc;" data-i18n="obs_tap_solar">Solar ↻</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cel-footnote" data-i18n="obs_l_note">Inland cities like Schaffhausen honestly display Lunar Tidal Force % instead of synthetic sea tides—always 100% offline.</div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE 24H WORLD TIME SCRUBBER & SWEET SPOT -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="obs_r_kicker">WORLD TIME OBSERVATORY · 24H TIME SCRUBBER</span>
+              <h3 data-i18n="obs_r_title">Glide Across 24 Hours to Find the Global Sweet Spot</h3>
+              <p data-i18n="obs_r_desc">Drag the horological scrubber below to preview up to six registered cities simultaneously. Overlapping business hours glow in emerald so cross-border calls take a single glance.</p>
+            </div>
+
+            <div class="obs-scrub-stage">
+              <div class="obs-scrub-head">
+                <div>
+                  <div class="obs-city-tag" data-i18n="obs_scrub_sub">DRAG TO SCRUB 24 HOURS</div>
+                  <div style="font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;" id="obsScrubOffset">16:30 SGT · Sweet Spot</div>
+                </div>
+                <div class="obs-biz-pill" id="obsBizCount">● 4/4 Business</div>
+              </div>
+
+              <div class="obs-scrub-track-wrap">
+                <div class="obs-scrub-bar">
+                  <div class="obs-scrub-sweet" title="Business Hours Overlap"></div>
+                </div>
+                <div class="obs-thumb" id="obsScrubThumb" style="left:68.75%;"></div>
+                <input type="range" class="obs-range" id="obsScrubRange" min="0" max="1425" step="15" value="990" aria-label="24-hour World Time Scrubber" oninput="updateObsScrubber(Number(this.value))" />
+                <div class="obs-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+              </div>
+
+              <div class="obs-legend">
+                <div class="obs-legend-items">
+                  <span><i class="obs-dot" style="background:#34d399;"></i><span data-i18n="obs_leg_sweet">Sweet Spot</span></span>
+                  <span><i class="obs-dot" style="background:rgba(56,189,248,0.45);"></i><span data-i18n="obs_leg_day">Daylight</span></span>
+                </div>
+                <button type="button" class="obs-pill active" onclick="jumpToSweetSpot()" data-i18n="obs_jump_sweet">✦ Jump to Sweet Spot</button>
+              </div>
+
+              <div class="obs-cities" id="obsCityGrid"></div>
+            </div>
+
+            <div class="cel-footnote" data-i18n="obs_r_note">Tap any city inside the GMT tab to expand its live Destination Sky, Golden Hour window, and solar elevation—plus refreshed 1:1 Fumé Dial iOS widgets.</div>
+          </div>
         </div>
 
-        <div class="editorial-4">
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
+
+        <div class="editorial-3">
           <div class="editorial-col">
-            <span class="ed-num">01</span>
-            <span class="ed-sub" data-i18n="pp1_sub">3D PASSPORT GLOBE</span>
-            <h3 data-i18n="pp1_t">Every City, Archived for 10 Years</h3>
-            <p data-i18n="pp1_d">Each Home city switch appends an offline great-circle leg—summing total distance in Earth-circumference multiples with optional Fumé or Noir 3× PNG export.</p>
+            <span class="editorial-sub" data-i18n="obs1_sub">GOLDEN &amp; BLUE HOUR</span>
+            <h3 data-i18n="obs1_t">One-Tap -15m Watch Alarm</h3>
+            <p data-i18n="obs1_d">Color-temperature solar arcs reveal warm golden light and twilight edges—tap 🔔 -15m to schedule Alarm 2 and launch Dynamic Island right before the shot.</p>
           </div>
           <div class="editorial-col">
-            <span class="ed-num">02</span>
-            <span class="ed-sub" data-i18n="pp2_sub">SILENT AUTO-CONNECT</span>
-            <h3 data-i18n="pp2_t">Ready the Instant You Open</h3>
-            <p data-i18n="pp2_d">Directly reconnects to your last watch ID with a breathing Fumé aura—eliminating manual scan friction while keeping idle Bluetooth draw at zero.</p>
+            <span class="editorial-sub" data-i18n="obs2_sub">MARÉOGRAPHE 3D FLIP</span>
+            <h3 data-i18n="obs2_t">Tides Without a Signal</h3>
+            <p data-i18n="obs2_d">An offline M2/S2 lunar tide model computes coastal High/Low tides and Spring/Neap cycles—or honest lunar tidal force % when you are inland.</p>
           </div>
           <div class="editorial-col">
-            <span class="ed-num">03</span>
-            <span class="ed-sub" data-i18n="pp3_sub">ARRIVAL TIMEZONE</span>
-            <h3 data-i18n="pp3_t">One-Tap Home Switch on Landing</h3>
-            <p data-i18n="pp3_d">Opt-in cellular-tower region change alerts suggest the matching city when you land—zero continuous GPS, zero stored coordinates.</p>
+            <span class="editorial-sub" data-i18n="obs3_sub">1:1 WIDGET CRAFT</span>
+            <h3 data-i18n="obs3_t">Syringe Hands &amp; Golden Arc</h3>
+            <p data-i18n="obs3_d">iOS Home Widgets now mirror the app’s stepped syringe hands, 3-layer center pinion hub, and Golden/Blue Hour sky arc in balanced proportion.</p>
           </div>
-          <div class="editorial-col">
-            <span class="ed-num">04</span>
-            <span class="ed-sub" data-i18n="pp4_sub">OBSERVATORY LOG</span>
-            <h3 data-i18n="pp4_t">Chronometer Drift &amp; Autonomy</h3>
-            <p data-i18n="pp4_d">Subtle sparklines record your Calibre D10's 30-day RTC precision (s/day) and estimated days of power reserve—stored 100% locally.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: WATCH PASSPORT & QUIET COMPANION -->
+    <section id="passport">
+      <div class="container">
+        <span class="chapter-label" data-i18n="pp_label">03 · WATCH PASSPORT &amp; QUIET COMPANION</span>
+        <h2 class="chapter-title" data-i18n="pp_title">A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.</h2>
+        <p class="chapter-lead" data-i18n="pp_lead">Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.</p>
+
+        <div class="celestial-showcase">
+          <!-- LEFT: INTERACTIVE 3D WATCH PASSPORT (FUMÉ ⇄ NOIR / KM ⇄ MI) -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="pp_card1_k">3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM</span>
+              <h3 data-i18n="pp_card1_t">Every City &amp; Every Moon, Engraved in Fumé or Noir</h3>
+              <p data-i18n="pp_card1_d">Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.</p>
+            </div>
+
+            <div class="obs-controls">
+              <div class="obs-pill-group" role="tablist" aria-label="Watch Passport Edition">
+                <button type="button" class="obs-pill active" id="ppFinishFume" onclick="setPassportFinish('fume')">Fumé Blue</button>
+                <button type="button" class="obs-pill" id="ppFinishNoir" onclick="setPassportFinish('noir')">Noir Obsidian</button>
+              </div>
+              <div class="obs-pill-group" role="tablist" aria-label="Distance Unit">
+                <button type="button" class="obs-pill active" id="ppUnitKm" onclick="setPassportUnit('km')">km</button>
+                <button type="button" class="obs-pill" id="ppUnitMi" onclick="setPassportUnit('mi')">mi</button>
+              </div>
+            </div>
+
+            <div class="pp-globe-stage" id="ppGlobeStage">
+              <div class="pp-globe-head">
+                <div>
+                  <div class="pp-globe-kicker" id="ppEditionLabel">FUMÉ EDITION · TIMEPIECE PASSPORT</div>
+                  <div class="pp-globe-year">CHRONICLE 2026</div>
+                </div>
+                <div style="text-align:right;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;">
+                  <div style="letter-spacing:1.2px;font-weight:700;">LUNAR</div>
+                  <div style="color:var(--text);font-weight:700;font-size:11.5px;">MOON 15.8</div>
+                </div>
+              </div>
+
+              <svg viewBox="62 184 300 224" style="width:100%;height:auto;" aria-label="Interactive Watch Passport 3D Globe Preview">
+                <defs>
+                  <radialGradient id="ppSphereFume" cx="42%" cy="38%" r="62%">
+                    <stop offset="0%" stop-color="#12476b"/>
+                    <stop offset="62%" stop-color="#071b2e"/>
+                    <stop offset="100%" stop-color="#030811"/>
+                  </radialGradient>
+                  <radialGradient id="ppSphereNoir" cx="42%" cy="38%" r="62%">
+                    <stop offset="0%" stop-color="#27241e"/>
+                    <stop offset="62%" stop-color="#11100e"/>
+                    <stop offset="100%" stop-color="#050506"/>
+                  </radialGradient>
+                  <radialGradient id="ppNightPenumbra" cx="78%" cy="46%" r="65%">
+                    <stop offset="0%" stop-color="#02040a" stop-opacity="0.56"/>
+                    <stop offset="62%" stop-color="#02040a" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#02040a" stop-opacity="0"/>
+                  </radialGradient>
+                  <clipPath id="ppGlobeClip"><circle cx="212" cy="296" r="102"/></clipPath>
+                </defs>
+                <!-- Subtle orbital ring -->
+                <circle cx="212" cy="296" r="109" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 5"/>
+                <!-- Mathematically projected 3D Orthographic Earth (Eurasia, Africa, Japan, SE Asia, Australia) -->
+                <g clip-path="url(#ppGlobeClip)">
+                  <circle id="ppSphereCircle" cx="212" cy="296" r="102" fill="url(#ppSphereFume)"/>
+                  <g fill="none" stroke="#ffffff" stroke-width="0.6">
+                    <path d="M 128.0 353.5 L 134.0 358.8 L 142.4 363.7 L 152.9 367.9 L 165.2 371.3 L 178.9 374.0 L 193.6 375.7 L 208.9 376.4 L 224.3 376.1 L 239.3 374.8 L 253.5 372.5 L 266.4 369.4 L 277.6 365.4 L 286.9 360.8 L 293.9 355.7" stroke-opacity="0.09"/>
+                    <path d="M 111.0 301.3 L 115.0 307.8 L 121.9 313.9 L 131.6 319.5 L 143.7 324.4 L 157.9 328.4 L 173.8 331.4 L 190.8 333.4 L 208.4 334.2 L 226.2 333.8 L 243.5 332.3 L 259.9 329.7 L 274.8 326.1 L 287.8 321.6 L 298.5 316.2 L 306.6 310.3 L 311.8 303.9 L 313.9 297.3" stroke-opacity="0.18"/>
+                    <path d="M 125.6 241.8 L 123.7 247.6 L 124.5 253.3 L 128.0 258.9 L 134.0 264.2 L 142.4 269.1 L 152.9 273.3 L 165.2 276.8 L 178.9 279.4 L 193.6 281.1 L 208.9 281.8 L 224.3 281.5 L 239.3 280.2 L 253.5 277.9 L 266.4 274.8 L 277.6 270.9 L 286.9 266.2 L 293.9 261.1 L 298.4 255.6 L 300.3 249.9 L 299.5 244.1" stroke-opacity="0.09"/>
+                    <path d="M 174.1 201.3 L 168.7 204.0 L 164.7 206.9 L 162.1 210.1 L 161.0 213.4 L 161.5 216.8 L 163.5 220.0 L 167.0 223.1 L 171.8 225.9 L 177.9 228.3 L 185.0 230.3 L 192.9 231.8 L 201.4 232.8 L 210.2 233.2 L 219.1 233.0 L 227.8 232.3 L 235.9 231.0 L 243.4 229.2 L 249.9 226.9 L 255.3 224.2 L 259.3 221.3 L 261.9 218.1 L 263.0 214.8 L 262.5 211.4" stroke-opacity="0.09"/>
+                  </g>
+                  <g fill="#2c3442" fill-opacity="0.88" stroke="#e2e8f0" stroke-opacity="0.42" stroke-width="0.85" stroke-linejoin="round">
+                    <path d="M 129.5 239.9 L 133.3 235.3 L 137.4 231.0 L 138.1 232.1 L 139.0 233.2 L 141.4 230.1 L 143.8 227.1 L 146.2 226.9 L 148.8 226.7 L 151.5 226.2 L 154.4 225.7 L 156.8 224.4 L 159.2 223.1 L 158.2 224.7 L 157.4 226.4 L 159.6 222.2 L 162.3 218.4 L 166.7 217.0 L 171.2 215.5 L 176.2 214.5 L 181.2 213.3 L 182.7 214.2 L 184.5 215.2 L 181.1 216.7 L 177.6 218.3 L 172.7 220.9 L 167.8 223.7 L 168.6 225.1 L 169.5 226.5 L 165.1 227.9 L 160.8 229.2 L 158.5 228.6 L 156.4 227.9 L 159.3 234.3 L 164.8 240.6 L 163.7 243.8 L 162.8 247.1 L 158.5 246.3 L 154.4 245.4 L 152.4 248.3 L 150.5 251.3 L 147.1 252.5 L 143.8 253.7 L 142.6 254.0 L 141.5 254.3 L 142.2 251.6 L 143.0 249.0 L 143.8 244.0 L 145.1 239.2 L 143.6 242.6 L 142.2 246.1 L 140.1 247.8 L 138.0 249.5 L 139.0 246.9 L 140.1 244.3 L 140.9 241.3 L 141.8 238.3 L 140.4 237.8 L 139.0 237.3 L 136.2 239.0 L 133.5 240.6 L 131.5 241.3 L 129.6 242.0 L 129.5 241.0 Z"/>
+                    <path d="M 158.0 216.9 L 157.4 217.8 L 156.8 218.9 L 153.9 221.2 L 151.2 223.7 L 149.9 225.0 L 148.6 226.3 L 147.5 225.6 L 146.5 224.8 L 148.6 223.4 L 150.8 222.1 L 152.2 220.9 L 153.6 219.7 L 155.8 218.2 Z"/>
+                    <path d="M 153.5 218.5 L 152.8 219.4 L 152.1 220.3 L 150.6 221.1 L 149.2 221.9 L 149.2 221.3 L 149.2 220.7 L 150.7 219.7 L 152.1 218.7 L 152.8 218.6 Z"/>
+                    <path d="M 128.5 242.8 L 130.7 245.8 L 134.5 248.5 L 133.0 251.9 L 131.6 255.5 L 133.0 259.1 L 134.8 262.7 L 139.5 265.6 L 145.0 268.3 L 144.2 274.8 L 143.9 281.3 L 146.5 293.6 L 150.6 305.8 L 155.4 308.0 L 160.4 310.1 L 155.3 316.8 L 150.7 323.2 L 146.5 327.7 L 142.7 332.1 L 144.1 340.2 L 146.1 347.9 L 143.9 354.2 L 142.8 360.0 L 141.5 363.2 L 141.1 366.1 L 138.4 364.5 L 136.0 362.8 L 131.6 357.0 L 127.6 350.9 L 123.4 343.0 L 119.9 334.6 L 117.8 326.1 L 116.5 317.3 L 115.3 308.9 L 114.7 300.5 L 113.1 297.5 L 111.9 294.4 L 110.8 291.1 L 110.4 287.8 L 111.2 280.2 L 112.7 272.7 L 113.6 269.2 L 114.6 265.7 L 116.3 260.6 L 118.3 255.6 L 120.7 251.5 L 123.7 247.6 L 126.0 245.2 Z"/>
+                    <path d="M 157.7 347.0 L 158.3 351.4 L 159.2 355.7 L 158.9 360.1 L 159.0 364.3 L 157.0 363.8 L 155.1 363.3 L 153.2 357.3 L 151.6 351.0 L 154.5 349.1 Z"/>
+                    <path d="M 186.5 216.0 L 195.1 217.3 L 204.4 217.5 L 214.1 216.7 L 222.5 214.9 L 231.2 214.1 L 238.7 212.3 L 247.1 211.5 L 253.5 209.6 L 258.2 212.6 L 262.7 216.1 L 268.0 221.7 L 272.4 228.0 L 265.9 224.6 L 259.3 221.3 L 261.1 226.5 L 261.7 232.0 L 266.0 240.4 L 269.1 249.5 L 269.2 253.3 L 269.0 257.1 L 271.1 260.1 L 273.1 263.1 L 271.6 263.7 L 270.0 264.3 L 268.1 261.2 L 266.1 258.2 L 263.6 258.1 L 261.2 258.0 L 262.8 260.2 L 264.4 262.5 L 266.4 267.4 L 268.2 272.4 L 267.7 279.0 L 266.8 285.8 L 264.5 288.2 L 262.1 290.6 L 256.7 293.6 L 251.0 296.5 L 254.2 303.1 L 257.3 309.6 L 254.4 312.8 L 251.4 315.9 L 247.9 313.0 L 244.4 309.9 L 244.7 315.2 L 245.0 320.3 L 247.6 325.1 L 250.2 329.8 L 246.8 326.9 L 243.4 324.0 L 240.5 314.8 L 237.4 305.4 L 232.1 300.5 L 226.8 295.6 L 223.6 296.6 L 220.3 297.6 L 215.4 302.2 L 210.3 306.7 L 206.8 313.7 L 203.2 320.5 L 199.8 313.4 L 196.7 306.2 L 192.8 299.7 L 189.3 293.2 L 184.8 290.9 L 180.4 288.6 L 176.0 287.0 L 171.8 285.4 L 167.0 280.8 L 162.6 276.1 L 163.8 281.9 L 165.4 287.8 L 170.1 290.5 L 175.0 293.2 L 163.4 299.1 L 152.2 304.5 L 149.5 295.5 L 147.5 286.5 L 146.6 278.6 L 146.4 270.9 L 149.4 266.3 L 152.6 261.9 L 148.7 259.3 L 145.3 256.6 L 147.9 253.9 L 150.5 251.3 L 156.1 252.9 L 162.3 254.1 L 167.3 252.1 L 172.4 250.0 L 172.7 244.9 L 173.3 240.0 L 172.4 233.0 L 172.9 226.4 L 179.7 221.0 Z"/>
+                    <path d="M 208.5 318.9 L 210.2 320.7 L 212.0 322.4 L 210.2 323.3 L 208.5 324.1 L 207.6 322.4 L 206.7 320.6 L 207.6 319.8 Z"/>
+                    <path d="M 270.8 282.8 L 271.2 284.0 L 271.5 285.3 L 271.4 286.8 L 271.3 288.2 L 270.6 286.5 L 269.9 284.9 L 270.3 283.8 Z"/>
+                    <path d="M 274.5 242.6 L 276.5 243.4 L 278.5 244.2 L 277.8 245.8 L 277.0 247.3 L 276.1 246.8 L 275.3 246.3 L 274.9 244.5 Z"/>
+                    <path d="M 278.0 248.8 L 279.5 251.0 L 280.9 253.3 L 281.9 255.8 L 282.9 258.3 L 281.7 260.0 L 280.4 261.7 L 278.6 263.6 L 276.6 265.5 L 276.8 267.4 L 277.0 269.2 L 276.4 266.5 L 275.8 263.9 L 277.4 261.2 L 278.8 258.6 L 279.1 256.4 L 279.4 254.2 L 278.7 251.5 Z"/>
+                    <path d="M 273.0 295.0 L 275.0 298.1 L 276.9 301.1 L 279.6 305.6 L 282.2 310.1 L 280.3 311.6 L 278.4 313.1 L 276.7 309.3 L 274.8 305.4 L 273.6 302.1 L 272.4 298.9 L 272.7 296.9 Z"/>
+                    <path d="M 234.9 324.8 L 241.8 327.5 L 248.5 330.0 L 251.0 335.4 L 253.3 340.6 L 259.5 341.0 L 265.5 341.3 L 259.4 342.6 L 253.1 343.7 L 248.4 339.8 L 243.5 335.6 L 239.2 330.3 Z"/>
+                    <path d="M 270.2 317.2 L 271.8 321.1 L 273.4 324.9 L 271.2 328.8 L 269.0 332.6 L 264.5 333.7 L 259.8 334.6 L 259.9 330.6 L 259.9 326.4 L 263.7 323.1 L 267.3 319.7 L 268.8 318.5 Z"/>
+                    <path d="M 287.3 340.2 L 289.6 341.2 L 291.7 342.2 L 295.4 337.6 L 298.7 332.8 L 299.4 337.5 L 299.4 342.1 L 298.7 346.8 L 297.2 351.4 L 292.6 358.1 L 287.5 364.3 L 284.4 367.1 L 280.9 369.7 L 280.4 368.9 L 279.5 367.9 L 277.0 368.3 L 274.2 368.6 L 266.7 372.6 L 258.7 376.2 L 259.6 372.2 L 260.2 367.8 L 262.1 363.9 L 263.9 359.8 L 270.2 354.9 L 276.3 349.8 L 282.0 345.1 Z"/>
+                  </g>
+                  <circle cx="212" cy="296" r="102" fill="url(#ppNightPenumbra)"/>
+                </g>
+                <circle id="ppGlobeRim" cx="212" cy="296" r="102" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+                <!-- Exact great-circle flight arcs -->
+                <path id="ppArc1" d="M 249.9 329.2 L 252.6 326.8 L 255.3 324.3 L 257.9 321.6 L 260.6 318.8 L 263.2 315.9 L 265.7 312.8 L 268.1 309.6 L 270.4 306.4 L 272.5 303.0 L 274.5 299.6 L 276.3 296.2 L 278.0 292.7 L 279.4 289.3 L 280.7 285.9 L 281.7 282.6 L 282.5 279.3 L 283.1 276.1 L 283.4 273.0 L 283.6 270.1 L 283.6 267.3 L 283.4 264.6 L 283.1 262.1 L 282.6 259.7 L 282.0 257.5" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+                <path id="ppArc2" d="M 249.9 329.2 L 246.3 325.7 L 242.2 321.8 L 237.9 317.6 L 233.2 313.1 L 228.1 308.4 L 222.8 303.3 L 217.3 298.1 L 211.6 292.8 L 205.8 287.3 L 199.9 281.8 L 194.1 276.4 L 188.4 271.1 L 182.8 266.0 L 177.5 261.1 L 172.4 256.5 L 167.7 252.2 L 163.4 248.3 L 159.6 244.9 L 156.2 241.8 L 153.2 239.3 L 150.8 237.2 L 148.8 235.5 L 147.3 234.2 L 146.2 233.4" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Exact city pins -->
+                <circle cx="249.9" cy="329.2" r="3.4" fill="#ffffff"/>
+                <circle cx="282.0" cy="257.5" r="3.2" fill="#ffffff"/>
+                <circle cx="146.2" cy="233.4" r="3.0" fill="#ffffff"/>
+                <text x="249.9" y="343.5" text-anchor="middle" fill="#f8fafc" font-size="8.2" font-weight="800" letter-spacing="0.8">SINGAPORE</text>
+                <text x="284.0" y="248.0" text-anchor="middle" fill="#e2e8f0" font-size="8.2" font-weight="800" letter-spacing="0.8">TOKYO</text>
+                <text x="150.0" y="224.0" text-anchor="start" fill="#e2e8f0" font-size="7.8" font-weight="800" letter-spacing="0.8">SCHAFFHAUSEN</text>
+              </svg>
+
+              <div class="pp-globe-stats">
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_dist">DISTANCE</div>
+                  <div class="pp-stat-val accent" id="ppDistVal">48,200 km</div>
+                </div>
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_cities">CITIES</div>
+                  <div class="pp-stat-val">7</div>
+                </div>
+                <div>
+                  <div class="pp-stat-label" data-i18n="pp_stat_orbit">EARTH ORBITS</div>
+                  <div class="pp-stat-val">1.2×</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cel-footnote" data-i18n="pp_l_note">Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.</div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE QUIET COMPANION STAGE (ARRIVAL / AUTO-CONNECT / OBSERVATORY) -->
+          <div class="celestial-card">
+            <div class="cel-head">
+              <span class="cel-kicker" data-i18n="pp_card2_k">QUIET COMPANION · EFFORTLESS DAILY RITUAL</span>
+              <h3 data-i18n="pp_card2_t">Silent Reconnect, Arrival Prompt &amp; Observatory Log</h3>
+              <p data-i18n="pp_card2_d">Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.</p>
+            </div>
+
+            <div class="constellation-pills" role="tablist" aria-label="Quiet Companion Modes" style="margin-top: 0;">
+              <button type="button" class="con-pill active" data-comp="arrival" onclick="selectCompanionTab('arrival')" data-i18n="pp_tab_arrival">Arrival Prompt</button>
+              <button type="button" class="con-pill" data-comp="connect" onclick="selectCompanionTab('connect')" data-i18n="pp_tab_connect">Silent Auto-Connect</button>
+              <button type="button" class="con-pill" data-comp="chronometer" onclick="selectCompanionTab('chronometer')" data-i18n="pp_tab_chrono">Observatory Log</button>
+            </div>
+
+            <div class="pp-comp-stage" id="ppCompStage" aria-live="polite">
+              <div>
+                <div class="pp-comp-kicker" id="ppCompKicker">FLIGHT ARRIVAL · ZERO GPS TRACKING</div>
+                <div class="pp-comp-title" id="ppCompTitle">One-Tap Home Switch the Moment You Land</div>
+              </div>
+              <div class="pp-comp-visual" id="ppCompVisual"></div>
+              <p class="pp-comp-desc" id="ppCompDesc">Opt-in arrival awareness notices when your phone enters a new time zone and offers a single tap to align your watch—never tracking continuous GPS or saving coordinates.</p>
+            </div>
+
+            <div class="cel-footnote" data-i18n="pp_r_note">All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.</div>
           </div>
         </div>
       </div>
@@ -873,7 +1302,7 @@
     <!-- CHAPTER 3: CELESTIAL POETICS (ANTIQUE MOON FACE & 6 SEASONAL CONSTELLATIONS) -->
     <section id="celestial">
       <div class="container">
-        <span class="chapter-label" data-i18n="cel_label">03 · CELESTIAL POETICS</span>
+        <span class="chapter-label" data-i18n="cel_label">04 · CELESTIAL POETICS</span>
         <h2 class="chapter-title" data-i18n="cel_title">An Engraved Moon Face &amp; Six Seasonal Constellations.</h2>
         <p class="chapter-lead" data-i18n="cel_lead">Inspired by classic Geneva moonphase pocket watches, Off-Grid+ calculates the sky above all 37 cities completely offline—revealing a living Antique Moon Face and the true constellations of each season and hemisphere.</p>
 
@@ -1018,9 +1447,14 @@
     <!-- CHAPTER 4: THREE COMPLICATIONS -->
     <section id="complications">
       <div class="container">
-        <span class="chapter-label" data-i18n="c2_label">04 · THREE COMPLICATIONS</span>
+        <span class="chapter-label" data-i18n="c2_label">05 · THREE COMPLICATIONS</span>
         <h2 class="chapter-title" data-i18n="c2_title">Fine Watchmaking, Native to Every Glance.</h2>
         <p class="chapter-lead" data-i18n="c2_lead">Designed with the restraint of a Swiss dial—extending your timepiece onto Dynamic Island, your Lock Screen, and 37 world cities.</p>
+
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
 
         <div class="editorial-3">
           <div class="editorial-col">
@@ -1120,6 +1554,11 @@
           “What I actually reach for every day isn’t a repeating alarm—it’s a <span>7-minute pasta timer</span>, a <span>20-minute power nap</span>, or switching GMT cities the moment my flight lands.”
         </blockquote>
 
+        <div class="obs-story-note">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;" data-i18n="obs_story_kicker">MAKER’S NOTE · BUILT FOR MY OWN WRIST</div>
+          <p data-i18n-html="obs_story">“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”</p>
+        </div>
+
         <div class="editorial-3">
           <div class="editorial-col">
             <span class="ed-sub" data-i18n="pm1_tag">ZERO RISK TO YOUR WATCH</span>
@@ -1173,23 +1612,23 @@
     <!-- CHAPTER 7: DOWNLOAD & SUPPORT -->
     <section id="download">
       <div class="container">
-        <span class="chapter-label" data-i18n="c5_label">07 · DOWNLOAD v1.1.1</span>
+        <span class="chapter-label" data-i18n="c5_label">08 · DOWNLOAD v1.2.0</span>
         <h2 class="chapter-title" data-i18n="c5_title">Available Now for iOS &amp; Android.</h2>
 
         <div class="download-grid">
           <div class="dl-card">
             <div>
-              <h3 data-i18n="p_ios_title">iPhone — App Store (v1.1.1)</h3>
-              <p data-i18n="p_ios">Full native experience including 3D Watch Passport Globe, Silent Auto-Connect &amp; Flight Arrival Alerts, Chronometer Telemetry, Dynamic Island, Linear Power Reserve Live Activity, Home &amp; Lock Screen widgets, offline astronomy &amp; Antique Moon Face, and six-language Voice Control.</p>
+              <h3 data-i18n="p_ios_title">iPhone — App Store (v1.2.0)</h3>
+              <p data-i18n="p_ios">Full native experience including World Time Observatory 24h Scrubber, Golden &amp; Blue Hour Photographer's Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.</p>
             </div>
             <a class="pill-btn" style="align-self: flex-start;" href="https://apps.apple.com/app/id6850928474" target="_blank" rel="noopener" data-i18n="p_ios_btn"> Download on App Store →</a>
           </div>
           <div class="dl-card">
             <div>
-              <h3 data-i18n="p_and_title">Android — Release APK (v1.1.1 · Hardware Verified)</h3>
-              <p data-i18n="p_and">Native Bluetooth companion verified on real Android hardware—featuring 3D Watch Passport Globe, Silent Auto-Connect, Chronometer Telemetry, the 36-tick Horological Gauge, 37 GMT cities, offline Solar Horizon &amp; Antique Moon Face, and encrypted optional AI settings.</p>
+              <h3 data-i18n="p_and_title">Android — Release APK (v1.2.0 · Hardware Verified)</h3>
+              <p data-i18n="p_and">Native Bluetooth companion verified on real Android hardware—featuring World Time Observatory 24h Scrubber, Golden &amp; Blue Hour Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.</p>
             </div>
-            <a class="pill-btn ghost" style="align-self: flex-start;" href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest" target="_blank" rel="noopener" data-i18n="p_and_btn">Download v1.1.1 APK →</a>
+            <a class="pill-btn ghost" style="align-self: flex-start;" href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest" target="_blank" rel="noopener" data-i18n="p_and_btn">Download v1.2.0 APK →</a>
           </div>
         </div>
 
@@ -1217,26 +1656,30 @@
             </div>
             <div class="bp-grid">
               <div class="shot-frame" onclick="openLightbox('blueprints', 0)">
+                <img src="./v1.2-world-observatory.svg" alt="World Time Observatory, Golden &amp; Blue Hour, 3D Lunar Tide &amp; 1:1 Widget Spec" loading="lazy" />
+                <div class="shot-cap" data-i18n="bp_0">v1.2.0 · World Time Observatory, Golden Hour &amp; 3D Tide</div>
+              </div>
+              <div class="shot-frame" onclick="openLightbox('blueprints', 1)">
                 <img src="./v1.1.1-watch-passport.svg" alt="3D Horological Watch Passport Globe &amp; Annual Chronicle Spec" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_0a">v1.1.1 · 3D Horological Watch Passport Globe</div>
               </div>
-              <div class="shot-frame" onclick="openLightbox('blueprints', 1)">
+              <div class="shot-frame" onclick="openLightbox('blueprints', 2)">
                 <img src="./v1.1.1-smart-companion.svg" alt="Smart Auto-Connect, Arrival Alerts &amp; Chronometer Telemetry Spec" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_0b">v1.1.1 · Smart Auto-Connect &amp; Observatory Telemetry</div>
               </div>
-              <div class="shot-frame" onclick="openLightbox('blueprints', 2)">
+              <div class="shot-frame" onclick="openLightbox('blueprints', 3)">
                 <img src="./v1.1-widget-live-activity.svg" alt="Dynamic Island, Linear Power Reserve &amp; WidgetKit Architecture" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_1">Dynamic Island, Power Reserve &amp; WidgetKit</div>
               </div>
-              <div class="shot-frame" onclick="openLightbox('blueprints', 3)">
+              <div class="shot-frame" onclick="openLightbox('blueprints', 4)">
                 <img src="./v1.1-antique-moon-face.svg" alt="Antique Moon Face 4 Lunar Expressions Spec" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_2">Antique Moon Face · 4 Lunar-Phase Expressions</div>
               </div>
-              <div class="shot-frame" onclick="openLightbox('blueprints', 4)">
+              <div class="shot-frame" onclick="openLightbox('blueprints', 5)">
                 <img src="./ui-overview.svg" alt="Off-Grid+ UI/UX Design System" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_3">UI / UX Design System</div>
               </div>
-              <div class="shot-frame" onclick="openLightbox('blueprints', 5)">
+              <div class="shot-frame" onclick="openLightbox('blueprints', 6)">
                 <img src="./architecture.svg" alt="Off-Grid+ System Architecture" loading="lazy" />
                 <div class="shot-cap" data-i18n="bp_4">BLE &amp; System Architecture</div>
               </div>
@@ -1250,7 +1693,7 @@
   <footer>
     <div class="container">
       <div class="foot-row">
-        <strong style="color: var(--text); letter-spacing: 0.8px;">OFF-GRID+ · v1.1.1</strong>
+        <strong style="color: var(--text); letter-spacing: 0.8px;">OFF-GRID+ · v1.2.0</strong>
         <div class="foot-links">
           <a href="https://github.com/kaz-okuhata/offgrid-plus">GitHub</a>
           <a href="https://github.com/kaz-okuhata/offgrid-plus/blob/main/SUPPORT.md" data-i18n="foot_support">Support / FAQ</a>
@@ -1312,40 +1755,58 @@
 
     const COPY = {
       en: {
-        nav_showcase: "Film & Screens", nav_passport: "Passport", nav_celestial: "Moon & Stars", nav_comp: "Complications", nav_voice: "Voice & AI", nav_trust: "Peace of Mind", nav_download: "Download", nav_appstore: " App Store",
-        hero_eyebrow: " Now Live on the App Store · v1.1.1",
+        nav_showcase: "Film & Screens", nav_obs: "Observatory", nav_passport: "Passport", nav_celestial: "Moon & Stars", nav_comp: "Complications", nav_voice: "Voice & AI", nav_trust: "Peace of Mind", nav_download: "Download", nav_appstore: " App Store",
+        hero_eyebrow: " Now Live on the App Store · v1.2.0",
         sky_title: "OFFLINE EPHEMERIS · SINGAPORE",
         hero_h1: "Your Timepiece, Extended Across <span>All of iPhone</span>.",
-        hero_lead: "A quiet, free companion crafted for Swiss Calibre D10 watches. Reconnect silently on launch, chronicle your journeys on a 3D Watch Passport Globe, set one-second timers into Dynamic Island, and gaze at offline astronomy & an engraved Antique Moon Face—without accounts, ads, or cloud servers.",
+        hero_lead: "A quiet, free companion crafted for Swiss Calibre D10 watches. Explore an offline 24h World Time Observatory, Golden & Blue Hour Photographer's Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, and 1:1 Fumé Dial widgets—without accounts, ads, or cloud servers.",
         cta_ios: " Download on the App Store", cta_demo: "▶ Watch 26s Film", cta_apk: "Android APK",
         trust_1: "100% Free · Zero Ads", trust_2: "Works Offline & in Airplane Mode", trust_3: "Virtual Demo Mode Built In",
         island_label: "LIVE ACTIVITY · ONCE",
-        dial_caption: "Interactive v1.1.1 preview — switch Day/Night sky or Fumé themes",
-        c1_label: "01 · IN MOTION", c1_title: "Experience Off-Grid+ v1.1.1 in Twenty-Six Seconds.",
+        dial_caption: "Interactive v1.2.0 preview — switch Day/Night sky or Fumé themes",
+        c1_label: "01 · IN MOTION", c1_title: "Experience Off-Grid+ v1.2.0 in Twenty-Six Seconds.",
         vid_title: "From a rotating 3D Watch Passport Globe to Dynamic Island & Smart Auto-Connect.",
         vid_desc: "Trace your timepiece's global chronicle on an interactive 3D globe, launch a one-second timer into Dynamic Island, reconnect silently on open with flight arrival alerts & observatory drift sparklines, and speak commands offline.",
         vc_1: "0:00 Astronomy & Moon", vc_2: "0:04 3D Watch Passport", vc_3: "0:09 Dynamic Island", vc_4: "0:13 Smart Auto-Connect", vc_5: "0:17 Voice & Widgets",
         vid_dl: "Save 26s Film →",
-        gal_eyebrow: "IOS GALLERY (v1.1.1 · 8 SCREENS)", gal_hint: "Tap any screen to view full size",
-        sc_1: "Dynamic Island", sc_2: "3D Watch Passport", sc_3: "Astronomy & Moon", sc_4: "Widgets", sc_5: "Voice Stage", sc_6: "Smart Companion", sc_7: "37 GMT Cities", sc_8: "Fumé & Privacy",
-        pp_label: "02 · NEW IN v1.1.1 — WATCH PASSPORT & SMART COMPANION",
-        pp_title: "A Living 3D Chronicle of Every Mile—And a Watch That Greets You Silently.",
-        pp_lead: "Built for collectors who cross time zones. Watch Passport turns your GMT switches into a 10-year 3D horological globe, while silent auto-connect, arrival alerts, and observatory-grade telemetry keep your watch poised without ever draining battery or storing GPS.",
-        pp_card1_k: "3D WATCH PASSPORT GLOBE · FUMÉ & NOIR",
-        pp_card1_t: "Interactive 3D Globe & 3× Shareable Journey Cards",
-        pp_card1_d: "Pinch-to-zoom orthographic Earth with live solar twilight penumbra, great-circle flight arcs, 10-year 2,000-journey archive, and instant Fumé / Noir PNG export.",
-        pp_card2_k: "SMART COMPANION · ZERO BATTERY DRAIN",
-        pp_card2_t: "Silent Auto-Connect, Flight Arrival & Observatory Log",
-        pp_card2_d: "Reconnects quietly to your remembered timepiece on open, detects new time zones on landing, and charts 30-day chronometer drift and remaining power reserve.",
-        pp1_sub: "3D PASSPORT GLOBE", pp1_t: "Every City, Archived for 10 Years",
-        pp1_d: "Each Home city switch appends an offline great-circle leg—summing total distance in Earth-circumference multiples with optional Fumé or Noir 3× PNG export.",
-        pp2_sub: "SILENT AUTO-CONNECT", pp2_t: "Ready the Instant You Open",
-        pp2_d: "Directly reconnects to your last watch ID with a breathing Fumé aura—eliminating manual scan friction while keeping idle Bluetooth draw at zero.",
-        pp3_sub: "ARRIVAL TIMEZONE", pp3_t: "One-Tap Home Switch on Landing",
-        pp3_d: "Opt-in cellular-tower region change alerts suggest the matching city when you land—zero continuous GPS, zero stored coordinates.",
-        pp4_sub: "OBSERVATORY LOG", pp4_t: "Chronometer Drift & Autonomy",
-        pp4_d: "Subtle sparklines record your Calibre D10's 30-day RTC precision (s/day) and estimated days of power reserve—stored 100% locally.",
-        cel_label: "03 · CELESTIAL POETICS", cel_title: "An Engraved Moon Face & Six Seasonal Constellations.",
+        gal_eyebrow: "IOS GALLERY (v1.2.0 · 8 SCREENS)", gal_hint: "Tap any screen to view full size",
+        sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D Lunar Tide", sc_4: "24h Observatory", sc_5: "3D Watch Passport", sc_6: "1:1 Fumé Widgets", sc_7: "Voice & AI", sc_8: "Fumé & Privacy",
+        obs_label: "02 · NEW IN v1.2.0 — WORLD TIME OBSERVATORY & MARÉOGRAPHE",
+        obs_title: "Read the Light, the Tide, and Every Time Zone—100% Offline.",
+        obs_lead: "Crafted for horological travelers and photographers. Flip between a color-temperature Golden & Blue Hour sky and an offline M2/S2 Lunar Tide Maréographe, or glide across 24 hours to pinpoint overlapping global business hours.",
+        obs_l_kicker: "PHOTOGRAPHER’S SKY & MARÉOGRAPHE · 3D FLIP",
+        obs_l_title: "Golden Hour Sky ⇄ Offline Lunar Tide",
+        obs_l_desc: "Tap the card below to flip in 3D. Track solar elevation, azimuth, Golden & Blue Hour with a one-tap -15m watch alarm—then turn the dial over to reveal live M2/S2 coastal tides.",
+        obs_city_coastal: "Honolulu (Coastal)", obs_city_inland: "Schaffhausen (Inland)",
+        obs_flip_btn: "SOLAR ⇄ TIDE · 3D FLIP", obs_tap_flip: "Tap to flip ↻", obs_tap_solar: "Solar ↻",
+        obs_l_note: "Inland cities like Schaffhausen honestly display Lunar Tidal Force % instead of synthetic sea tides—always 100% offline.",
+        obs_r_kicker: "WORLD TIME OBSERVATORY · 24H TIME SCRUBBER",
+        obs_r_title: "Glide Across 24 Hours to Find the Global Sweet Spot",
+        obs_r_desc: "Drag the horological scrubber below to preview up to six registered cities simultaneously. Overlapping business hours glow in emerald so cross-border calls take a single glance.",
+        obs_scrub_sub: "DRAG TO SCRUB 24 HOURS", obs_leg_sweet: "Sweet Spot", obs_leg_day: "Daylight", obs_jump_sweet: "✦ Jump to Sweet Spot",
+        obs_r_note: "Tap any city inside the GMT tab to expand its live Destination Sky, Golden Hour window, and solar elevation—plus refreshed 1:1 Fumé Dial iOS widgets.",
+        obs_story_kicker: "MAKER’S NOTE · BUILT FOR MY OWN WRIST",
+        obs_story: "“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>tide beside my watch at a seaside resort</span>, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”",
+        obs1_sub: "GOLDEN & BLUE HOUR", obs1_t: "One-Tap -15m Watch Alarm",
+        obs1_d: "Color-temperature solar arcs reveal warm golden light and twilight edges—tap 🔔 -15m to schedule Alarm 2 and launch Dynamic Island right before the shot.",
+        obs2_sub: "MARÉOGRAPHE 3D FLIP", obs2_t: "Tides Without a Signal",
+        obs2_d: "An offline M2/S2 lunar tide model computes coastal High/Low tides and Spring/Neap cycles—or honest lunar tidal force % when you are inland.",
+        obs3_sub: "1:1 WIDGET CRAFT", obs3_t: "Syringe Hands & Golden Arc",
+        obs3_d: "iOS Home Widgets now mirror the app’s stepped syringe hands, 3-layer center pinion hub, and Golden/Blue Hour sky arc in balanced proportion.",
+        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
+        pp_title: "A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.",
+        pp_lead: "Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.",
+        pp_card1_k: "3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM",
+        pp_card1_t: "Every City & Every Moon, Engraved in Fumé or Noir",
+        pp_card1_d: "Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.",
+        pp_stat_dist: "DISTANCE", pp_stat_cities: "CITIES", pp_stat_orbit: "EARTH ORBITS",
+        pp_l_note: "Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.",
+        pp_card2_k: "QUIET COMPANION · EFFORTLESS DAILY RITUAL",
+        pp_card2_t: "Silent Reconnect, Arrival Prompt & Observatory Log",
+        pp_card2_d: "Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.",
+        pp_tab_arrival: "Arrival Prompt", pp_tab_connect: "Silent Auto-Connect", pp_tab_chrono: "Observatory Log",
+        pp_r_note: "All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.",
+        cel_label: "04 · CELESTIAL POETICS", cel_title: "An Engraved Moon Face & Six Seasonal Constellations.",
         cel_lead: "Inspired by classic Geneva moonphase pocket watches, Off-Grid+ calculates the sky above all 37 cities completely offline—revealing a living Antique Moon Face and the true constellations of each season and hemisphere.",
         moon_kicker: "ANTIQUE MOON FACE · 29.53-DAY LUNAR CYCLE", moon_title: "Four Subtle Expressions Carved Into Moonlight",
         moon_desc: "Just like a Breguet or Blancpain moonphase disc, every engraving line is clipped exclusively to the illuminated hemisphere—so the face awakens, radiates at Full Moon, and returns softly to slumber.",
@@ -1354,7 +1815,7 @@
         star_kicker: "HEMISPHERE-AWARE NIGHT SKY · 100% OFFLINE", star_title: "Six Constellations That Follow Your Season & City",
         star_desc: "When sunset passes the horizon, the solar arc fades into a quiet obsidian sky—drawing the exact seasonal constellation visible above your chosen city, north or south of the equator.",
         star_note: "Computed purely on-device via NOAA solar equations & synodic lunar math—zero GPS permission, zero network calls, and synchronized 1:1 with your iOS widgets.",
-        c2_label: "04 · THREE COMPLICATIONS", c2_title: "Fine Watchmaking, Native to Every Glance.",
+        c2_label: "05 · THREE COMPLICATIONS", c2_title: "Fine Watchmaking, Native to Every Glance.",
         c2_lead: "Designed with the restraint of a Swiss dial—extending your timepiece onto Dynamic Island, your Lock Screen, and 37 world cities.",
         comp1_sub: "LIVE ACTIVITY", comp1_t: "Dynamic Island & Linear Power Reserve",
         comp1_d: "Slide the 36-tick horological gauge to set a single-shot timer. A rotating bezel ring appears in Dynamic Island alongside a 21-tick Linear Power Reserve bar on your Lock Screen—aligned to the watch's exact chime.",
@@ -1362,7 +1823,7 @@
         comp2_d: "Small, Medium, and Lock Screen widgets mirror your chosen Fumé dial color, world city, 12H/24H format, and Daylight Saving Time—with one-tap Voice launch and instant refresh.",
         comp3_sub: "37 GMT CITIES & ±0s SYNC", comp3_t: "Effortless World Time & Exact Seconds",
         comp3_d: "Switch Home or GMT across all 37 world cities with Automatic Daylight Saving Time and instant 12H/24H parity—then align your watch to ±0 seconds in a single tap.",
-        c3_label: "05 · VOICE & AI CONCIERGE", c3_title: "Effortless by Voice. Offline by Default, Even Smarter with AI.",
+        c3_label: "06 · VOICE & AI CONCIERGE", c3_title: "Effortless by Voice. Offline by Default, Even Smarter with AI.",
         c3_lead: "Start speaking the moment you install—zero setup and zero internet needed. Or connect your own AI key to unlock natural, multi-step watch commands.",
         vo_kicker: "OFFLINE VOICE · ZERO SETUP · FREE", vo_title: "Instant in 6 Languages, Even in Airplane Mode",
         vo_desc: "Handles almost every daily watch operation on-device at zero latency—no API key, no subscription, no network.",
@@ -1381,8 +1842,8 @@
         va_q3: "“Wake me at 9 AM on weekends and switch to 12-hour display.”",
         va_r3: "Interprets compound intent and updates both alarm schedule and watch format.",
         va_note: "Your key stays encrypted exclusively inside your phone's secure vault and speaks directly to your chosen AI provider—zero proxy servers, with automatic fallback to Offline Voice whenever you are offline.",
-        c4_label: "06 · PEACE OF MIND",
-        story_quote: "“What I actually reach for every day isn’t a repeating alarm—it’s a <span>7-minute pasta timer</span>, a <span>20-minute power nap</span>, or switching GMT cities the moment my flight lands.”",
+        c4_label: "07 · PEACE OF MIND",
+        story_quote: "“Every feature in Off-Grid+ was built because I wanted it myself—a <span>7-minute voice pasta timer</span>, the <span>golden hour for a travel photo</span>, the <span>tide at a seaside resort</span>, and switching GMT cities the moment my flight lands.”",
         pm1_tag: "ZERO RISK TO YOUR WATCH", pm1_t: "Never Alters Watch Firmware",
         pm1_d: "Off-Grid+ only adjusts everyday settings—alarms, world cities, time sync, and display format. It never flashes firmware or touches internal calibration.",
         pm2_tag: "COMPLETELY REVERSIBLE", pm2_t: "Return to the Official App Anytime",
@@ -1393,13 +1854,13 @@
         st2_t: "Tap Connect—or Try Demo Mode", st2_d: "Unbound watches connect instantly with Guest Mode, or explore every feature right now without a watch.",
         st3_t: "Add Your Fumé Widgets", st3_d: "Place the Solar Horizon & Moon Face widget on your Home Screen and set your first one-shot timer.",
         st_faq: "Setup FAQ & Support →",
-        c5_label: "07 · DOWNLOAD v1.1.1", c5_title: "Available Now for iOS & Android.",
-        p_ios_title: "iPhone — App Store (v1.1.1)",
-        p_ios: "Full native experience including 3D Watch Passport Globe, Silent Auto-Connect & Flight Arrival Alerts, Chronometer Telemetry, Dynamic Island, Linear Power Reserve Live Activity, Home & Lock Screen widgets, offline astronomy & Antique Moon Face, and six-language Voice Control.",
+        c5_label: "08 · DOWNLOAD v1.2.0", c5_title: "Available Now for iOS & Android.",
+        p_ios_title: "iPhone — App Store (v1.2.0)",
+        p_ios: "Full native experience including World Time Observatory 24h Scrubber, Golden & Blue Hour Photographer's Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.",
         p_ios_btn: " Download on App Store →",
-        p_and_title: "Android — Release APK (v1.1.1 · Hardware Verified)",
-        p_and: "Native Bluetooth companion verified on real Android hardware—featuring 3D Watch Passport Globe, Silent Auto-Connect, Chronometer Telemetry, the 36-tick Horological Gauge, 37 GMT cities, offline Solar Horizon & Antique Moon Face, and encrypted optional AI settings.",
-        p_and_btn: "Download v1.1.1 APK →",
+        p_and_title: "Android — Release APK (v1.2.0 · Hardware Verified)",
+        p_and: "Native Bluetooth companion verified on real Android hardware—featuring World Time Observatory 24h Scrubber, Golden & Blue Hour Sky, 3D Lunar Tide Maréographe, 3D Watch Passport Globe, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.",
+        p_and_btn: "Download v1.2.0 APK →",
         don_line: "<strong>100% Free Donationware.</strong> No subscriptions, no ads. Optional support is always welcome via the in-app Tip Jar on iPhone and Android, or GitHub Sponsors.",
         don_sponsor: "♥ Sponsor on GitHub", don_star: "★ GitHub Repository",
         dev_summary: "For Developers & Technical Reviewers — Architecture Diagrams, Self-Hosted Web PWA & Source",
@@ -1407,6 +1868,7 @@
         p_web_title: "Web Bluetooth PWA (Self-Hosted · v1.1.0)",
         p_web: "Deploy on your own Railway or Node.js host with Fail-Closed Basic Auth (Chrome, Edge, iOS Bluefy). No public hosted URL is provided.",
         p_web_btn: "Self-Host Guide →",
+        bp_0: "v1.2.0 · World Time Observatory, Golden Hour & 3D Tide",
         bp_0a: "v1.1.1 · 3D Horological Watch Passport Globe", bp_0b: "v1.1.1 · Smart Auto-Connect & Observatory Telemetry",
         bp_1: "Dynamic Island, Power Reserve & WidgetKit", bp_2: "Antique Moon Face · 4 Lunar-Phase Expressions",
         bp_3: "UI / UX Design System", bp_4: "BLE & System Architecture",
@@ -1414,40 +1876,58 @@
         foot_disclaimer: "Disclaimer: Off-Grid+ is an independent, unofficial personal project and is not affiliated with, endorsed by, or sponsored by any watch manufacturer. Provided \"AS IS\" without warranty under the AGPL-3.0 License. Use at your own risk."
       },
       ja: {
-        nav_showcase: "動画・画面", nav_passport: "パスポート", nav_celestial: "月と星", nav_comp: "3大コンプリケーション", nav_voice: "音声 & AI", nav_trust: "安心と接続", nav_download: "ダウンロード", nav_appstore: " App Store",
-        hero_eyebrow: " App Store 正式公開 · v1.1.1",
+        nav_showcase: "動画・画面", nav_obs: "天文台 & 潮汐", nav_passport: "パスポート", nav_celestial: "月と星", nav_comp: "3大コンプリケーション", nav_voice: "音声 & AI", nav_trust: "安心と接続", nav_download: "ダウンロード", nav_appstore: " App Store",
+        hero_eyebrow: " App Store 正式公開 · v1.2.0",
         sky_title: "オフライン天文計算 · SINGAPORE",
         hero_h1: "腕元の高級時計を、<span>iPhone 全体</span>へ拡張する。",
-        hero_lead: "スイスの Calibre D10 互換時計のために仕立てた、完全無料・広告ゼロの非公式コンパニオン。開くだけで静かに繋がり、3D ウォッチパスポート地球儀に旅の軌跡を刻み、1秒タイマーが Dynamic Island へ連動、オフライン天文とアンティーク・ムーンフェイスがウィジェットに佇みます。",
+        hero_lead: "スイスの Calibre D10 互換時計のために仕立てた、完全無料・広告ゼロの非公式コンパニオン。24時間ワールドタイム天文台・Golden & Blue Hour・3D フリップ潮汐計（Maréographe）・3D ウォッチパスポート地球儀・実機1:1文字盤ウィジェットを、アカウントも通信もなしで手元に。",
         cta_ios: " App Store からダウンロード", cta_demo: "▶ 26秒ムービーを見る", cta_apk: "Android 版 APK",
         trust_1: "完全無料・広告ゼロ", trust_2: "機内モード・完全オフライン対応", trust_3: "実機なしデモモード内蔵",
         island_label: "ライブアクティビティ · 1回だけ",
-        dial_caption: "インタラクティブ v1.1.1 プレビュー — 昼/夜空とフュメテーマを切替",
-        c1_label: "01 · IN MOTION", c1_title: "Off-Grid+ v1.1.1 の世界観を、26 秒で。",
+        dial_caption: "インタラクティブ v1.2.0 プレビュー — 昼/夜空とフュメテーマを切替",
+        c1_label: "01 · IN MOTION", c1_title: "Off-Grid+ v1.2.0 の世界観を、26 秒で。",
         vid_title: "回転する 3D 地球儀の旅ログから、Dynamic Island・自動接続・天文台精度ログまで。",
         vid_desc: "時計とともに巡った都市を 3D ウォッチパスポートに刻み、36目盛りの単発タイマーを Dynamic Island へ連動。開くだけの静かな自動接続、着陸時の時差通知、クロノメーター精度ログとオフライン音声操作を 26 秒に凝縮しました。",
         vc_1: "0:00 天文 & 月齢", vc_2: "0:04 3D パスポート", vc_3: "0:09 Dynamic Island", vc_4: "0:13 自動接続 & 精度", vc_5: "0:17 音声 & ウィジェット",
         vid_dl: "26秒ムービーを保存 →",
-        gal_eyebrow: "実機スクリーンショット（iOS v1.1.1 · 全8枚）", gal_hint: "各画面をタップすると拡大表示されます",
-        sc_1: "Dynamic Island", sc_2: "3D パスポート", sc_3: "天文 & ムーンフェイス", sc_4: "ウィジェット", sc_5: "音声ステージ", sc_6: "自動接続 & ログ", sc_7: "37都市 GMT", sc_8: "フュメ & 安心設計",
-        pp_label: "02 · NEW IN v1.1.1 — WATCH PASSPORT & SMART COMPANION",
+        gal_eyebrow: "実機スクリーンショット（iOS v1.2.0 · 全8枚）", gal_hint: "各画面をタップすると拡大表示されます",
+        sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D フリップ潮汐計", sc_4: "24h タイムスクラバー", sc_5: "3D パスポート", sc_6: "1:1 文字盤ウィジェット", sc_7: "音声 & AI", sc_8: "フュメ & 安心設計",
+        obs_label: "02 · NEW IN v1.2.0 — WORLD TIME OBSERVATORY & MARÉOGRAPHE",
+        obs_title: "光と潮汐、そして世界の時間を — 完全オフラインで読み解く。",
+        obs_lead: "旅する時計愛好家と写真家のために。色温度で移ろう Golden & Blue Hour の太陽弧と、3D フリップで現れる月齢潮汐計（Maréographe）、24時間を自在に滑らせるワールドタイム・スクラバーをひとつの静謐な計器に仕立てました。",
+        obs_l_kicker: "PHOTOGRAPHER’S SKY & MARÉOGRAPHE · 3D フリップ",
+        obs_l_title: "Golden Hour の空 ⇄ オフライン月齢潮汐計",
+        obs_l_desc: "下のカードをタップすると 3D で裏返ります。太陽高度・方位角・Golden / Blue Hour と -15分ワンタップ時計アラームを表に、M2/S2 二重調和モデルの潮汐波を裏に収めました。",
+        obs_city_coastal: "ホノルル（沿岸）", obs_city_inland: "シャフハウゼン（内陸）",
+        obs_flip_btn: "SOLAR ⇄ TIDE · 3D フリップ", obs_tap_flip: "タップで 3D フリップ ↻", obs_tap_solar: "太陽弧へ戻す ↻",
+        obs_l_note: "シャフハウゼンのような内陸都市では架空の海潮を作らず、誠実に「月の潮汐力（%）」を表示します（100% オフライン計算）。",
+        obs_r_kicker: "WORLD TIME OBSERVATORY · 24時間タイムスクラバー",
+        obs_r_title: "指ひとつで 24 時間を巡り、世界の Sweet Spot を見つける",
+        obs_r_desc: "下のスクラバーを左右にドラッグすると、登録した最大 6 都市の時刻と昼夜がリアルタイムに連動。ビジネス時間帯が重なる Sweet Spot がエメラルドに浮かび上がります。",
+        obs_scrub_sub: "左右にドラッグして 24 時間をプレビュー", obs_leg_sweet: "Sweet Spot（重複）", obs_leg_day: "昼間", obs_jump_sweet: "✦ Sweet Spot へ移動",
+        obs_r_note: "アプリ内の GMT タブで都市をタップすると、その都市の太陽軌道と Golden Hour（Destination Sky）が展開。iOS ウィジェットも 1:1 の段差シリンジ針へ刷新しました。",
+        obs_story_kicker: "MAKER’S NOTE · 自分が欲しい機能だけを、自分の時計のために",
+        obs_story: "「旅の思い出をいちばん美しく残せる<span>ゴールデンアワーの撮影時間</span>を知りたい。海辺のリゾートで時計の傍らに<span>潮汐（Tide）</span>も添えたい。声だけでタイマーを掛けたい——Off-Grid+ のすべての機能は、オーナーである自分自身が本当に欲しいから作りました。」",
+        obs1_sub: "GOLDEN & BLUE HOUR", obs1_t: "撮影15分前のワンタップ時計アラーム",
+        obs1_d: "サンセットオレンジからトワイライトまで色温度で移ろう太陽弧。🔔 -15m を押すだけで、美しい光の15分前に時計の Alarm 2 と Dynamic Island を予約できます。",
+        obs2_sub: "MARÉOGRAPHE 3D フリップ", obs2_t: "圏外の海辺でも読める、月齢潮汐計",
+        obs2_d: "完全オフラインの M2/S2 潮汐モデルが満潮・干潮と大潮/中潮/小潮を算出。内陸都市では月の潮汐力（%）へ切り替わる誠実な計器設計です。",
+        obs3_sub: "1:1 ウィジェット造形", obs3_t: "段差シリンジ針 & Golden Hour アーク",
+        obs3_d: "iOS ホーム画面ウィジェットをアプリ本体と 1:1 の針・3層ハブ造形へ刷新。色温度グラデーション太陽弧とスリムな Voice ピルで黄金比に整えました。",
+        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
         pp_title: "時計と巡った旅を 3D 地球儀に刻み、開くだけで静かに寄り添う。",
-        pp_lead: "時差を越える愛好家のために。都市切替を 10 年分の 3D ウォッチパスポートへ自動アーカイブし、開くだけのサイレント自動接続・着陸時差提案・クロノメーター精度ログを、電池消費ゼロ・GPS 座標保存ゼロで実現しました。",
-        pp_card1_k: "3D ウォッチパスポート地球儀 · FUMÉ & NOIR",
-        pp_card1_t: "回転する 3D 地球儀 & 3× 高解像度シェアカード",
-        pp_card1_d: "ピンチズーム＆昼夜薄明ペンアンブラ付き正射影 3D 地球儀。最大 10 年・2,000 旅をオフライン保存し、Fumé / Noir 切替で高解像度 PNG シェア可能。",
-        pp_card2_k: "スマートコンパニオン · 待機消費ゼロ",
-        pp_card2_t: "サイレント自動接続・着陸時差提案・天文台ログ",
-        pp_card2_d: "起動直後に記憶済み時計へ静かに再接続し、着陸時のタイムゾーン変化をワンタップ提案。30 日間の日差トレンドと電池残存日数を見守ります。",
-        pp1_sub: "3D パスポート地球儀", pp1_t: "巡った全都市を 10 年アーカイブ",
-        pp1_d: "ホーム都市を切り替えるだけで大圏航路と総移動距離（地球周回倍率）をオフライン記録。Fumé / Noir の 3× 高解像度カードで共有できます。",
-        pp2_sub: "サイレント自動接続", pp2_t: "アプリを開いた瞬間、静かに繋がる",
-        pp2_d: "前回の時計 ID へ直接再接続し、呼吸するようなフュメのオーラで接続状態を表現。待機中の無駄なバッテリー消費は一切ありません。",
-        pp3_sub: "着陸時タイムゾーン提案", pp3_t: "旅先に降りたら、1タップでホーム切替",
-        pp3_d: "任意 ON の基地局ベース大幅移動検知で新しい時差をお知らせ。常時 GPS 追跡も位置座標の保存も一切行いません。",
-        pp4_sub: "天文台テレメトリ", pp4_t: "クロノメーター日差 & 残存日数ログ",
-        pp4_d: "Calibre D10 の 30 日平均日差（秒/日）と推定パワーリザーブ残存日数を、端正なスパークラインで端末内に静かに記録します。",
-        cel_label: "03 · CELESTIAL POETICS", cel_title: "月齢で表情を変える月と、季節の 6 星座。",
+        pp_lead: "新しい街に降り立ってホーム都市を切り替えるたび、航路と距離、そしてその夜に浮かんでいた月まで 10 年ぶんオフラインで静かに記録。日常の接続や精度の見守りも、気配を感じさせない自然さに整えました。",
+        pp_card1_k: "3D ウォッチパスポート · 10 年残る旅のアーカイブ",
+        pp_card1_t: "巡った都市と月を、Fumé と Noir の 2 つの装いで",
+        pp_card1_d: "下のボタンで仕上げを切り替えられます。最大 2,000 旅を完全オフラインの 3D 地球儀に刻み、Fumé / Noir の 3× 高解像度カードとして大切な記憶を手元に残せます。",
+        pp_stat_dist: "総移動距離", pp_stat_cities: "訪問都市", pp_stat_orbit: "地球周回",
+        pp_l_note: "実際の時計での都市切替だけを自動記録（10分以内の誤操作アンドゥ付き）。地図サーバーへの通信も位置追跡も一切ありません。",
+        pp_card2_k: "静かなコンパニオン · 気配を消した日常の心地よさ",
+        pp_card2_t: "着陸時の時差提案、開くだけの自動接続、私設天文台ログ",
+        pp_card2_d: "必要な瞬間だけ静かに手を差し伸べる設計。新しい街への着陸、アプリを開いた瞬間の再接続、30 日間の精度とバッテリー残存日数を穏やかに見守ります。",
+        pp_tab_arrival: "着陸時の時差提案", pp_tab_connect: "開くだけの自動接続", pp_tab_chrono: "天文台ログ",
+        pp_r_note: "精度ログも着陸通知もすべて端末内完結。待機中のバッテリー消費はゼロです。",
+        cel_label: "04 · CELESTIAL POETICS", cel_title: "月齢で表情を変える月と、季節の 6 星座。",
         cel_lead: "ジュネーブの古典的なムーンフェイズ懐中時計に倣い、GPS も通信も使わずに全 37 都市の空を算出。静かに表情を変えるアンティーク・ムーンフェイスと、その都市・その季節に実際に昇る星座を漆黒の夜空に刻みます。",
         moon_kicker: "アンティーク・ムーンフェイス · 29.53日の朔望周期", moon_title: "月光に彫り出される、4 つの繊細な表情",
         moon_desc: "ブレゲやブランパンの月齢盤のように、眉・瞳・鼻筋・微笑みの彫金は「光が当たる半球」だけに浮かび上がります。新月の眠りから満月の微笑みへ、日々わずかに移ろう月の表情をアプリとウィジェットで楽しめます。",
@@ -1456,7 +1936,7 @@
         star_kicker: "南北両半球・季節連動の夜空 · 完全オフライン", star_title: "旅先の都市と季節に寄り添う、6 つの星座",
         star_desc: "太陽が地平線の向こうへ沈むと、昼の太陽軌道は漆黒の星空へと溶け込みます。選んだ都市の緯度と季節に合わせ、北半球の四季を彩る 4 星座と南半球の 2 星座が静かに姿を現します。",
         star_note: "NOAA 太陽軌道アルゴリズムと朔望月齢計算を端末内で完結。位置情報の許可も通信も一切不要で、iPhone のウィジェットと 1:1 で美しく同期します。",
-        c2_label: "04 · THREE COMPLICATIONS", c2_title: "高級時計の美意識を、手元のあらゆる画面へ。",
+        c2_label: "05 · THREE COMPLICATIONS", c2_title: "高級時計の美意識を、手元のあらゆる画面へ。",
         c2_lead: "余計な装飾を削ぎ落とし、腕元のフュメ文字盤と地続きの静けさで iPhone 全体を包み込みます。",
         comp1_sub: "LIVE ACTIVITY", comp1_t: "Dynamic Island & Linear Power Reserve",
         comp1_d: "36目盛りのゲージで単発タイマーをセットした瞬間、Dynamic Island の回転ベゼルとロック画面の 21 目盛りパワーリザーブ計が起動。時計本体の実鳴動に 1 秒単位で寄り添います。",
@@ -1464,7 +1944,7 @@
         comp2_d: "Small・Medium・ロック画面の 3 種に対応。選んだフュメカラー・都市・12/24時間表示・サマータイムが連動し、ワンタップの音声起動と即時再同期ボタンを備えます。",
         comp3_sub: "37 GMT CITIES & ±0s SYNC", comp3_t: "全 37 都市のワールドタイム & 正秒同期",
         comp3_d: "サマータイム自動判定と 12/24 時間表示の完全連動を備えた全 37 都市のホーム／GMT 切替。ワンタップで腕元の時計を ±0 秒ジャストへ調律します。",
-        c3_label: "05 · VOICE & AI CONCIERGE", c3_title: "声だけで、ここまで。通信ゼロの即応と、AI コンシェルジュ。",
+        c3_label: "06 · VOICE & AI CONCIERGE", c3_title: "声だけで、ここまで。通信ゼロの即応と、AI コンシェルジュ。",
         c3_lead: "インストール直後から設定ゼロ・完全オフラインで日常のほぼすべてを声で操作。さらに AI を繋げば、専属コンシェルジュのように自然な会話で複数操作をまとめて任せられます。",
         vo_kicker: "標準オフライン音声 · 設定ゼロ・完全無料・0ms", vo_title: "機内モードでも即座に応える、6言語オンデバイス音声",
         vo_desc: "API キーも通信も一切不要。話しかけた瞬間に時計が反応する軽快さです。",
@@ -1483,8 +1963,8 @@
         va_q3: "「週末は朝9時に起きたいからセットして、12時間表示に変えておいて」",
         va_r3: "複合的な依頼を整理し、アラーム設定と表示形式を同時に整えます。",
         va_note: "API キーは端末内の暗号化金庫のみに厳重保管され、仲介サーバーを介さず各 AI へ直接通信します。圏外や機内モード時は自動で標準オフライン音声へ切り替わります。",
-        c4_label: "06 · PEACE OF MIND",
-        story_quote: "「毎日本当に使いたかったのは毎朝の目覚ましではなく、<span>パスタを茹でる 7 分タイマー</span>や<span>20 分のパワーナップ</span>、そして着陸した瞬間の GMT 切替でした。」",
+        c4_label: "07 · PEACE OF MIND",
+        story_quote: "「Off-Grid+ の機能はすべて、自分自身が欲しいから作りました——声で掛ける<span>パスタの 7 分タイマー</span>、旅の思い出を残す<span>ゴールデンアワー</span>、リゾートでの<span>潮汐（Tide）</span>、そして着陸した瞬間の GMT 切替まで。」",
         pm1_tag: "時計を傷つけない設計", pm1_t: "時計内部のプログラムは一切書き換えません",
         pm1_d: "行うのはアラーム・都市・時刻合わせ・表示形式といった通常のユーザー設定のみ。時計のファームウェアや内部較正には一切触れません。",
         pm2_tag: "いつでも元に戻せる", pm2_t: "公式アプリへいつでもそのまま復帰可能",
@@ -1495,13 +1975,13 @@
         st2_t: "接続をタップ（デモモードも可）", st2_d: "未紐付け時計はそのまま即接続。実機が手元になくても、仮想デモモードで全機能をお試しいただけます。",
         st3_t: "フュメ・ウィジェットを追加", st3_d: "ホーム／ロック画面へ太陽軌道＆ムーンフェイスを添えて、最初の単発タイマーを体感してください。",
         st_faq: "接続 FAQ・サポートを見る →",
-        c5_label: "07 · DOWNLOAD v1.1.1", c5_title: "iOS・Android ともに、今すぐ無料で。",
-        p_ios_title: "iPhone — App Store (v1.1.1)",
-        p_ios: "3D ウォッチパスポート地球儀・サイレント自動接続＆着陸時差提案・クロノメーター精度ログ・Dynamic Island・Linear Power Reserve・ウィジェット・オフライン天文＆アンティーク月齢・6言語音声操作を備えたネイティブ版。",
+        c5_label: "08 · DOWNLOAD v1.2.0", c5_title: "iOS・Android ともに、今すぐ無料で。",
+        p_ios_title: "iPhone — App Store (v1.2.0)",
+        p_ios: "24時間ワールドタイム天文台・Golden & Blue Hour・3D フリップ潮汐計（Maréographe）・3D ウォッチパスポート地球儀・Dynamic Island・実機 1:1 文字盤ウィジェット・6言語音声操作を備えたネイティブ版。",
         p_ios_btn: " App Store で入手 →",
-        p_and_title: "Android — Release APK (v1.1.1 · 実機検証済)",
-        p_and: "Android 実機で動作検証済みのネイティブ版。3D ウォッチパスポート地球儀・サイレント自動接続・クロノメーター精度ログ・36目盛りホロジカルゲージ・全37都市 GMT・オフライン太陽軌道＆アンティーク月齢に対応。",
-        p_and_btn: "v1.1.1 APK をダウンロード →",
+        p_and_title: "Android — Release APK (v1.2.0 · 実機検証済)",
+        p_and: "Android 実機で動作検証済みのネイティブ版。24時間タイムスクラバー・Golden & Blue Hour・3D フリップ潮汐計・3D ウォッチパスポート地球儀・サイレント自動接続・全37都市 GMT に対応。",
+        p_and_btn: "v1.2.0 APK をダウンロード →",
         don_line: "<strong>完全無料・ドネーションウェア。</strong>サブスクリプションも広告もありません。気に入っていただけたら iPhone / Android アプリ内の任意 Tip Jar や GitHub Sponsors で開発を応援していただけます。",
         don_sponsor: "♥ GitHub Sponsors で応援", don_star: "★ GitHub リポジトリ",
         dev_summary: "開発者・技術レビュー向け：アーキテクチャ図解・セルフホスト Web 版・ソースコード",
@@ -1509,6 +1989,7 @@
         p_web_title: "Web Bluetooth PWA（セルフホスト・v1.1.0）",
         p_web: "Railway やローカル Node.js でご自身でデプロイして使う開発者向けエディション（公開 URL なし・Chrome / Edge / iOS Bluefy 対応・Fail-Closed Basic 認証内蔵）。",
         p_web_btn: "セルフホスト手順 →",
+        bp_0: "v1.2.0 · World Time Observatory・Golden Hour＆3D 潮汐仕様",
         bp_0a: "v1.1.1 · 3D ウォッチパスポート地球儀＆年間シェアカード仕様", bp_0b: "v1.1.1 · サイレント自動接続・着陸時差提案＆天文台ログ仕様",
         bp_1: "Dynamic Island・パワーリザーブ & ウィジェット構成", bp_2: "アンティーク・ムーンフェイス（月齢連動 4 表情仕様）",
         bp_3: "UI / UX デザインシステム", bp_4: "BLE & システム全体アーキテクチャ",
@@ -1629,6 +2110,268 @@
       `;
     }
 
+    // v1.2.0 Interactive Observatory Stage (3D Solar ⇄ Tide Flip + 24h World Time Scrubber)
+    let obsPlace = "coastal";
+    let obsScrubMins = 990; // 16:30 SGT (Sweet Spot)
+    const OBS_CITIES = [
+      { code: "SGT", en: "SINGAPORE", ja: "シンガポール", utc: 8 },
+      { code: "CET", en: "SCHAFFHAUSEN", ja: "シャフハウゼン", utc: 1 },
+      { code: "GMT", en: "LONDON", ja: "ロンドン", utc: 0 },
+      { code: "JST", en: "TOKYO", ja: "東京", utc: 9 }
+    ];
+
+    function toggleObsFlip() {
+      const card = document.getElementById("obsFlipCard");
+      if (!card) return;
+      card.classList.toggle("is-tide");
+    }
+
+    function setObsPlace(mode) {
+      obsPlace = mode;
+      document.getElementById("obsBtnCoastal")?.classList.toggle("active", mode === "coastal");
+      document.getElementById("obsBtnInland")?.classList.toggle("active", mode === "inland");
+      renderObsPlace();
+    }
+
+    function renderObsPlace() {
+      const isJa = lang === "ja";
+      const isCoastal = obsPlace === "coastal";
+      const solarCity = document.getElementById("obsSolarCity");
+      if (!solarCity) return;
+      if (isCoastal) {
+        solarCity.textContent = isJa ? "ホノルル · PHOTOGRAPHER’S SKY" : "HONOLULU · PHOTOGRAPHER’S SKY";
+        document.getElementById("obsSolarTime").textContent = "17:45";
+        document.getElementById("obsSolarAngles").textContent = "SUN 18° · 246° WSW · BLUE 19:06–19:30";
+        document.getElementById("obsGoldTitle").textContent = isJa ? "✦ ゴールデンアワーまで 36 分" : "✦ GOLDEN HOUR IN 36M";
+        document.getElementById("obsGoldWindow").textContent = isJa ? "18:21–19:06 · -15m で Alarm 2 を予約" : "18:21–19:06 · Tap -15m to arm Alarm 2";
+        document.getElementById("obsTideCity").textContent = isJa ? "ホノルル · MARÉOGRAPHE（沿岸）" : "HONOLULU · MARÉOGRAPHE";
+        document.getElementById("obsTideMain").textContent = "HIGH 22:08";
+        document.getElementById("obsTideSub").textContent = isJa ? "干潮 15:54 · M2/S2 完全オフライン潮汐" : "LOW 15:54 · M2/S2 Dual-Harmonic Offline";
+        document.getElementById("obsTideBadge").textContent = isJa ? "大潮 · SPRING" : "SPRING TIDE";
+        document.getElementById("obsTideBannerTitle").textContent = isJa ? "↗ 上げ潮 · 潮位 78%" : "↗ RISING TIDE · 78% LEVEL";
+        document.getElementById("obsTideBannerDesc").textContent = isJa ? "月齢 15.1 · GPS・通信ゼロで算出" : "Moon 15.1 · Zero GPS or network required";
+      } else {
+        solarCity.textContent = isJa ? "シャフハウゼン · PHOTOGRAPHER’S SKY" : "SCHAFFHAUSEN · PHOTOGRAPHER’S SKY";
+        document.getElementById("obsSolarTime").textContent = "16:12";
+        document.getElementById("obsSolarAngles").textContent = "SUN 9° · 232° SW · BLUE 16:46–17:20";
+        document.getElementById("obsGoldTitle").textContent = isJa ? "✦ ゴールデンアワー実施中" : "✦ GOLDEN HOUR NOW";
+        document.getElementById("obsGoldWindow").textContent = isJa ? "15:58–16:46 · -15m で Alarm 2 を予約" : "15:58–16:46 · Tap -15m to arm Alarm 2";
+        document.getElementById("obsTideCity").textContent = isJa ? "シャフハウゼン · 内陸モード" : "SCHAFFHAUSEN · INLAND MODE";
+        document.getElementById("obsTideMain").textContent = isJa ? "月の潮汐力 94%" : "TIDAL FORCE 94%";
+        document.getElementById("obsTideSub").textContent = isJa ? "内陸都市は誠実に引力指数を表示" : "Inland cities show honest lunar gravity index";
+        document.getElementById("obsTideBadge").textContent = isJa ? "内陸 · INLAND" : "INLAND · HONEST";
+        document.getElementById("obsTideBannerTitle").textContent = isJa ? "◎ 満月期 · 月の引力が最大域" : "◎ FULL MOON · PEAK LUNAR FORCE";
+        document.getElementById("obsTideBannerDesc").textContent = isJa ? "月齢 15.1 · 架空の海潮は表示しません" : "Moon 15.1 · No synthetic sea tides inland";
+      }
+    }
+
+    function fmtHHMM(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function updateObsScrubber(sgtMins) {
+      obsScrubMins = sgtMins;
+      const range = document.getElementById("obsScrubRange");
+      const thumb = document.getElementById("obsScrubThumb");
+      const grid = document.getElementById("obsCityGrid");
+      if (!grid) return;
+      if (range && Number(range.value) !== sgtMins) range.value = String(sgtMins);
+      if (thumb) thumb.style.left = `${(sgtMins / 1425) * 100}%`;
+
+      const utcMins = sgtMins - 8 * 60;
+      let bizCount = 0;
+      const rows = OBS_CITIES.map(city => {
+        const localMins = ((utcMins + city.utc * 60) % 1440 + 1440) % 1440;
+        const h = Math.floor(localMins / 60);
+        const isBiz = h >= 9 && h < 18;
+        const isDay = h >= 6 && h < 19;
+        if (isBiz) bizCount++;
+        const stateLabel = isBiz
+          ? (lang === "ja" ? "● 営業時間" : "● Business")
+          : (isDay ? (lang === "ja" ? "☀ 日中" : "☀ Daylight") : (lang === "ja" ? "☾ 夜間" : "☾ Night"));
+        return `<div class="obs-city-row${isBiz ? " biz" : ""}">
+          <div>
+            <div class="obs-city-name">${lang === "ja" ? city.ja : city.en}</div>
+            <div class="obs-city-sub${isBiz ? " biz-on" : ""}">${stateLabel} · UTC${city.utc >= 0 ? "+" + city.utc : city.utc}</div>
+          </div>
+          <div class="obs-city-time">${fmtHHMM(localMins)}</div>
+        </div>`;
+      }).join("");
+      grid.innerHTML = rows;
+
+      const isSweet = bizCount >= 3;
+      const offEl = document.getElementById("obsScrubOffset");
+      const cntEl = document.getElementById("obsBizCount");
+      if (offEl) {
+        offEl.textContent = `${fmtHHMM(sgtMins)} SGT · ${isSweet ? "✦ Sweet Spot" : (lang === "ja" ? "24時間プレビュー" : "24h Preview")}`;
+      }
+      if (cntEl) {
+        cntEl.textContent = lang === "ja" ? `● ${bizCount}/4 営業中` : `● ${bizCount}/4 Business`;
+      }
+    }
+
+    function jumpToSweetSpot() {
+      updateObsScrubber(990);
+    }
+
+    // Chapter 3 Interactive Watch Passport & Quiet Companion
+    let ppFinish = "fume";
+    let ppUnit = "km";
+    let ppCompTab = "arrival";
+
+    function setPassportFinish(f) {
+      ppFinish = f;
+      document.getElementById("ppFinishFume")?.classList.toggle("active", f === "fume");
+      document.getElementById("ppFinishNoir")?.classList.toggle("active", f === "noir");
+      renderPassportCard();
+    }
+
+    function setPassportUnit(u) {
+      ppUnit = u;
+      document.getElementById("ppUnitKm")?.classList.toggle("active", u === "km");
+      document.getElementById("ppUnitMi")?.classList.toggle("active", u === "mi");
+      renderPassportCard();
+    }
+
+    function renderPassportCard() {
+      const stage = document.getElementById("ppGlobeStage");
+      if (!stage) return;
+      const isNoir = ppFinish === "noir";
+      stage.classList.toggle("is-noir", isNoir);
+      const ed = document.getElementById("ppEditionLabel");
+      if (ed) {
+        ed.textContent = isNoir
+          ? (lang === "ja" ? "NOIR OBSIDIAN · ウォッチパスポート" : "NOIR OBSIDIAN · TIMEPIECE PASSPORT")
+          : (lang === "ja" ? "FUMÉ EDITION · ウォッチパスポート" : "FUMÉ EDITION · TIMEPIECE PASSPORT");
+      }
+      const sphere = document.getElementById("ppSphereCircle");
+      if (sphere) {
+        sphere.setAttribute("fill", isNoir ? "url(#ppSphereNoir)" : "url(#ppSphereFume)");
+      }
+      const rim = document.getElementById("ppGlobeRim");
+      if (rim) {
+        rim.setAttribute("stroke", isNoir ? "#d6c6a5" : "#38bdf8");
+      }
+      const a1 = document.getElementById("ppArc1");
+      const a2 = document.getElementById("ppArc2");
+      if (a1) a1.setAttribute("stroke", isNoir ? "#d6c6a5" : "#38bdf8");
+      if (a2) a2.setAttribute("stroke", isNoir ? "#f1e6cf" : "#7dd3fc");
+      const dist = document.getElementById("ppDistVal");
+      if (dist) dist.textContent = ppUnit === "km" ? "48,200 km" : "29,950 mi";
+    }
+
+    const COMPANION_TABS = {
+      arrival: {
+        en: {
+          kicker: "FLIGHT ARRIVAL · ZERO GPS TRACKING",
+          title: "One-Tap Home Switch the Moment You Land",
+          desc: "Opt-in arrival awareness notices when you enter a new time zone and offers a single tap to align your timepiece—without continuous GPS or storing location history.",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">LANDED IN TOKYO (UTC+9)?</div>
+              <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">Singapore (UTC+8) → Tokyo (UTC+9)</div>
+            </div>
+            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">Switch Home</span>
+          </div>`
+        },
+        ja: {
+          kicker: "着陸時の時差提案 · 常時 GPS 追跡なし",
+          title: "旅先に降り立った瞬間、1 タップで現地時刻へ",
+          desc: "任意 ON の着陸検知が新しいタイムゾーンへの移動を静かに捉え、ワンタップで時計のホーム都市を切り替えられます。位置座標の保存は一切行いません。",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">東京（UTC+9）に到着しましたか？</div>
+              <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">シンガポール (UTC+8) → 東京 (UTC+9)</div>
+            </div>
+            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">ホームを切替</span>
+          </div>`
+        }
+      },
+      connect: {
+        en: {
+          kicker: "SILENT AUTO-CONNECT · ZERO IDLE DRAIN",
+          title: "Poised & Connected the Instant You Open",
+          desc: "A breathing Fumé aura quietly reconnects to your remembered watch as soon as you open the app—no manual scan screens, and zero background battery drain when closed.",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pp-aura-dot"></span>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#f8fafc;">Reconnecting silently…</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:1px;">Calibre D10 · Ready in under 2 seconds</div>
+              </div>
+            </div>
+            <span style="padding:5px 10px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.42);font-size:10.5px;font-weight:800;color:#6ee7b7;">● Connected · 92%</span>
+          </div>`
+        },
+        ja: {
+          kicker: "サイレント自動接続 · 待機消費ゼロ",
+          title: "アプリを開いた瞬間、気配なく時計と繋がる",
+          desc: "スキャン画面を開く手間もなく、呼吸するようなフュメのオーラとともに記憶済みの時計へ静かに再接続。アプリを閉じている間の電池消費は一切ありません。",
+          visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pp-aura-dot"></span>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#f8fafc;">時計へ静かに再接続中…</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:1px;">Calibre D10 · 操作不要で即座に同期</div>
+              </div>
+            </div>
+            <span style="padding:5px 10px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.42);font-size:10.5px;font-weight:800;color:#6ee7b7;">● 接続中 · 92%</span>
+          </div>`
+        }
+      },
+      chronometer: {
+        en: {
+          kicker: "PRIVATE OBSERVATORY LEDGER · 30-DAY LOG",
+          title: "Chronometer Rate & Remaining Autonomy",
+          desc: "Like a quiet Geneva observatory sheet kept solely on your phone—follow your timepiece's 30-day precision rate and estimated days of power reserve at a glance.",
+          visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
+            <div>
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">PRECISION RATE</div>
+              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 s/day</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30-day local average</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">POWER RESERVE</div>
+              <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-top:2px;">88% · ~42d</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">Estimated autonomy</div>
+            </div>
+          </div>`
+        },
+        ja: {
+          kicker: "私設天文台ログ · 30日間の静かな記録",
+          title: "クロノメーター日差とパワーリザーブ残存日数",
+          desc: "ジュネーブ天文台の検定書のように、腕元の時計が刻む 30 日間の日差トレンドと推定バッテリー残存日数を、端末内だけに端正なグラフで記録します。",
+          visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
+            <div>
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">平均日差</div>
+              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 秒/日</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30日間ローカル記録</div>
+            </div>
+            <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
+              <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">残存パワーリザーブ</div>
+              <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-top:2px;">88% · 約42日</div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">推定稼働日数</div>
+            </div>
+          </div>`
+        }
+      }
+    };
+
+    function selectCompanionTab(tab) {
+      ppCompTab = tab;
+      document.querySelectorAll("[data-comp]").forEach(b => b.classList.toggle("active", b.dataset.comp === tab));
+      const d = COMPANION_TABS[tab][lang];
+      const k = document.getElementById("ppCompKicker");
+      if (!k) return;
+      k.textContent = d.kicker;
+      document.getElementById("ppCompTitle").textContent = d.title;
+      document.getElementById("ppCompVisual").innerHTML = d.visual;
+      document.getElementById("ppCompDesc").textContent = d.desc;
+    }
+
     let lang = (navigator.language || "en").startsWith("ja") ? "ja" : "en";
     function applyLang() {
       const c = COPY[lang];
@@ -1644,6 +2387,10 @@
       setSky(activeSky);
       selectMoon(curMoon);
       selectConstellation(curCon);
+      renderObsPlace();
+      updateObsScrubber(obsScrubMins);
+      renderPassportCard();
+      selectCompanionTab(ppCompTab);
       const sh = document.getElementById("selfHostLink");
       if (sh) {
         sh.href = lang === "ja"
@@ -1659,16 +2406,17 @@
 
     const LIGHTBOX_SETS = {
       screens: [
-        { src: "./appstore-screenshots-v1.1.1/01-dynamic-island.png", en: "Dynamic Island & 1-Second One-Shot Timer · 21-Tick Linear Power Reserve", ja: "1秒タイマーが Dynamic Island へ · 21目盛り Linear Power Reserve" },
-        { src: "./appstore-screenshots-v1.1.1/02-watch-passport.png", en: "3D Horological Watch Passport Globe · 10-Year Archive & 3× Fumé / Noir Share Cards", ja: "3D ウォッチパスポート地球儀 · 10年アーカイブ & Fumé / Noir 3× シェアカード" },
-        { src: "./appstore-screenshots-v1.1.1/03-astronomy-moon.png", en: "Offline Astronomy · 6 Seasonal Constellations & 4-Expression Antique Moon Face", ja: "オフライン天文 · 季節の6星座＆4表情アンティーク・ムーンフェイス" },
-        { src: "./appstore-screenshots-v1.1.1/04-widgets.png", en: "Home & Lock Screen Widgets · Solar Horizon, 1-Tap Voice & Instant Sync", ja: "ホーム＆ロック画面ウィジェット · 太陽軌道・音声起動・即時同期" },
-        { src: "./appstore-screenshots-v1.1.1/05-voice-first.png", en: "Pure Voice-First Stage · 5-Ring Acoustic Ripple · 6 Languages Offline", ja: "完全ボイス主役ステージ · 5重音波リップル · 6言語オフライン" },
-        { src: "./appstore-screenshots-v1.1.1/06-smart-companion.png", en: "Smart Companion · Silent Auto-Connect, Arrival Timezone Alerts & Chronometer Telemetry", ja: "スマートコンパニオン · 自動接続・着陸時差提案＆クロノメーター精度ログ" },
-        { src: "./appstore-screenshots-v1.1.1/07-gmt-rtc.png", en: "37 GMT Cities · 12H/24H + Auto DST & ±0s Precision Sync", ja: "全37都市 GMT · 12H/24H・Auto DST 連動 & ±0秒時刻同期" },
-        { src: "./appstore-screenshots-v1.1.1/08-themes-privacy.png", en: "3 Fumé Themes (Funky Blue / Fiery Red / Cosmic Green) · Zero Tracking & Demo Mode", ja: "3種フュメテーマ（Blue / Red / Green）· 広告ゼロ & 仮想デモモード内蔵" }
+        { src: "./appstore-screenshots-v1.2.0/01-dynamic-island.png", en: "Dynamic Island & 1-Second One-Shot Timer · 21-Tick Linear Power Reserve", ja: "1秒タイマーが Dynamic Island へ · 21目盛り Linear Power Reserve" },
+        { src: "./appstore-screenshots-v1.2.0/02-golden-hour-astronomy.png", en: "Golden & Blue Hour · Color-Temperature Solar Arc, Sun Angle, -15m Watch Alarm & 4-Expression Moon Face", ja: "Golden & Blue Hour · 色温度太陽弧・太陽高度/方位角・-15分時計アラーム＆4表情ムーンフェイス" },
+        { src: "./appstore-screenshots-v1.2.0/03-lunar-tide-flip.png", en: "Maréographe · 3D Flip to Offline M2/S2 Lunar Tide Wave, Spring/Neap Cycles & Inland Tidal Force", ja: "Maréographe · 3D フリップ潮汐計（オフライン M2/S2 潮汐波・大潮/小潮・内陸潮汐力 %）" },
+        { src: "./appstore-screenshots-v1.2.0/04-world-observatory.png", en: "World Time Observatory · 24h Horological Time Scrubber, Business Sweet Spot & ±0s RTC Sync", ja: "World Time Observatory · 24時間タイムスクラバー・Sweet Spot & ±0秒時刻同期" },
+        { src: "./appstore-screenshots-v1.2.0/05-watch-passport.png", en: "3D Horological Watch Passport Globe · 10-Year Archive & 3× Fumé / Noir Share Cards", ja: "3D ウォッチパスポート地球儀 · 10年アーカイブ & Fumé / Noir 3× シェアカード" },
+        { src: "./appstore-screenshots-v1.2.0/06-widgets.png", en: "Home & Lock Screen Widgets (v1.2.0) · 1:1 Fumé Syringe Hands, Golden Hour Arc & 1-Tap Voice", ja: "ホーム＆ロック画面ウィジェット（v1.2.0）· 1:1 シリンジ針・Golden Hour アーク＆音声起動" },
+        { src: "./appstore-screenshots-v1.2.0/07-voice-first.png", en: "Pure Voice-First Stage · 5-Ring Acoustic Ripple · 6 Languages Offline & Optional AI Concierge", ja: "完全ボイス主役ステージ · 5重音波リップル · 6言語オフライン＆任意 AI コンシェルジュ" },
+        { src: "./appstore-screenshots-v1.2.0/08-themes-companion.png", en: "3 Fumé Themes · Silent Auto-Connect, Chronometer Telemetry, Zero Tracking & Demo Mode", ja: "3種フュメテーマ · サイレント自動接続・クロノメーター精度ログ・広告ゼロ＆デモモード" }
       ],
       blueprints: [
+        { src: "./v1.2-world-observatory.svg", en: "v1.2.0 · World Time Observatory, Golden & Blue Hour, 3D Lunar Tide & 1:1 Fumé Dial Widgets", ja: "v1.2.0 · World Time Observatory・Golden & Blue Hour・3D 潮汐計＆1:1 文字盤ウィジェット仕様" },
         { src: "./v1.1.1-watch-passport.svg", en: "v1.1.1 · 3D Horological Watch Passport Globe & 3× Shareable Annual Journey Cards", ja: "v1.1.1 · 3D ウォッチパスポート地球儀＆3× 年間ジャーニーシェアカード仕様" },
         { src: "./v1.1.1-smart-companion.svg", en: "v1.1.1 · Silent Auto-Connect, Flight Arrival Alerts & Chronometer Telemetry", ja: "v1.1.1 · サイレント自動接続・着陸時差提案＆クロノメーター精度ログ仕様" },
         { src: "./v1.1-widget-live-activity.svg", en: "v1.1.0 · Dynamic Island, Linear Power Reserve Live Activity & Home/Lock Widgets", ja: "v1.1.0 · Dynamic Island・Linear Power Reserve ライブアクティビティ＆ウィジェット全体像" },

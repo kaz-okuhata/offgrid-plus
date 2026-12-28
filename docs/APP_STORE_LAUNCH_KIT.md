@@ -1,19 +1,19 @@
-# Off-Grid+ · App Store & Community Launch Kit (`v1.1.1`)
+# Off-Grid+ · App Store & Community Launch Kit (`v1.2.0`)
 
 Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and launch posts for App Store Connect and watch collector communities.
 
 ---
 
-## 1. App Store Connect Metadata (`v1.1.1`)
+## 1. App Store Connect Metadata (`v1.2.0`)
 
 ### English (`en-US` · Primary)
 - **App Name**: `Off-Grid+`
 - **Subtitle** (max 30 chars): `Calibre D10 Watch Companion`
 - **Category**: Utilities (Secondary: Lifestyle)
-- **Promotional Text** (170 chars):
-  > New in v1.1.1: 3D Watch Passport Globe with Fumé/Noir sharing, Silent Auto-Connect, opt-in Flight Arrival Timezone Alerts, and Chronometer Drift & Battery Log.
-- **Keywords** (95/100 chars):
-  > watch,calibre,d10,offgrid,passport,globe,widget,dynamic island,live activity,moon,alarm,gmt,ble
+- **Promotional Text** (161/170 chars):
+  > New in v1.2.0: 24h World Time Scrubber & Sweet Spot, Golden/Blue Hour color-temperature sky with -15m watch alarm, 3D Lunar Tide flip, and 1:1 Fumé Dial widgets.
+- **Keywords** (100/100 chars):
+  > watch,calibre,d10,offgrid,worldtime,goldenhour,tide,passport,widget,dynamicisland,moon,alarm,gmt,ble
 - **Marketing URL**: `https://kaz-okuhata.github.io/offgrid-plus/`
 - **Support URL**: `https://github.com/kaz-okuhata/offgrid-plus/blob/main/SUPPORT.md`
 - **Privacy Policy URL**: `https://github.com/kaz-okuhata/offgrid-plus/blob/main/PRIVACY.md`
@@ -21,10 +21,10 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 ### Japanese (`ja`)
 - **App Name**: `Off-Grid+`
 - **Subtitle** (30文字以内): `Calibre D10 互換時計コンパニオン`
-- **Promotional Text**:
-  > v1.1.1新登場：回転3D地球儀「ウォッチパスポート」（Fumé/Noir高解像度シェア対応）、開くだけの静かな自動接続、着陸時の時差自動提案、クロノメーター精度＆バッテリーログ。
-- **Keywords**:
-  > 腕時計,時計,パスポート,地球儀,ウィジェット,ライブアクティビティ,月齢,天文,タイマー,アラーム,GMT,Bluetooth,オフライン,音声
+- **Promotional Text** (94/170 chars):
+  > v1.2.0新登場：24時間タイムスクラバー＆Sweet Spot、色温度太陽弧・Golden/Blue Hour＆-15分時計アラーム、3Dフリップ潮汐計、実機1:1文字盤ウィジェット。
+- **Keywords** (90/100 chars):
+  > 腕時計,時計,ワールドタイム,ゴールデンアワー,潮汐,タイド,パスポート,ウィジェット,ライブアクティビティ,月齢,天文,タイマー,アラーム,GMT,Bluetooth,オフライン
 
 ### App Store Review Notes (Reviewer Demo Instructions)
 > Off-Grid+ is an independent, unofficial BLE companion for Calibre D10 compatible watches.
@@ -38,18 +38,18 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 
 ## 2. App Store Screenshots (8-Slide Storyboard · 6.9" `1320×2868`)
 
-Uploaded to App Store Connect (`en-US` & `ja`, 8/8 `COMPLETE`) and mirrored in [`docs/appstore-screenshots-v1.1.1/`](./appstore-screenshots-v1.1.1/):
+Staged for App Store Connect (`en-US` & `ja`) and mirrored in [`docs/appstore-screenshots-v1.2.0/`](./appstore-screenshots-v1.2.0/):
 
 | Slide | File | Focus | Headline (EN) | Headline (JA) |
 | :---: | :--- | :--- | :--- | :--- |
 | **01** | `01-dynamic-island.png` | **Dynamic Island & Linear Power Reserve + 1-Second Timer** | **Dynamic Island & 1-Second Timer.**<br>Horological gauge synced to watch :00s chime. | **1秒タイマーが Dynamic Island へ。**<br>21目盛り Linear Power Reserve で時計と完全同期 |
-| **02** | `02-watch-passport.png` | **3D Horological Watch Passport Globe & 3× Share Cards** | **3D Watch Passport Globe.**<br>10-year travel chronicle with Fumé & Noir sharing. | **3D ウォッチパスポート地球儀。**<br>旅の軌跡を10年保存・Fumé / Noir 3× 高解像度シェア |
-| **03** | `03-astronomy-moon.png` | **Offline NOAA Solar Arc, 6 Constellations & 4-Expression Moon Face** | **Offline Astronomy & Antique Moon Face.**<br>Solar arc, 6 constellations & 4 moon expressions. | **オフライン天文＆アンティーク月齢。**<br>太陽軌道・季節の6星座・4表情の月面を端末内計算 |
-| **04** | `04-widgets.png` | **Home & Lock Screen Widgets (Medium / Small / Lock + `↻` Sync)** | **Home & Lock Screen Widgets.**<br>Fumé dial, Solar Horizon, 1-tap Voice & ↻ sync. | **ホーム＆ロック画面ウィジェット。**<br>太陽軌道・ワンタップ音声・↻即時同期を3テーマで |
-| **05** | `05-voice-first.png` | **Pure Voice-First Stage (5-Ring Acoustic Ripple + 2×2 Guide)** | **Pure Voice-First. 100% Offline.**<br>6 languages at 0ms — or bring your own AI key. | **話すだけで完結。6言語 0ms オフライン。**<br>APIキー不要で即実行・好みの最新AIにも切替可能 |
-| **06** | `06-smart-companion.png` | **Silent Auto-Connect, Flight Arrival Alerts & Chronometer Telemetry** | **Silent Auto-Connect & Telemetry.**<br>Arrival timezone alerts & 30-day chronometer drift. | **開くだけで自動接続＆精度ログ。**<br>着陸時の時差提案・30日間の日差＆電池残存日数 |
-| **07** | `07-gmt-rtc.png` | **37 GMT Cities, 12H/24H + Auto DST & ±0s Precision Sync** | **37 Cities. ±0s Precision Sync.**<br>12H/24H + Auto DST & whole-second RTC sync. | **全37都市 GMT & ±0秒の時刻同期。**<br>12H/24H・DST 完全連動＆±2秒ズレ自動補正 |
-| **08** | `08-themes-privacy.png` | **3 Fumé Themes (Funky Blue / Fiery Red / Cosmic Green) & Demo Mode** | **3 Fumé Themes. Zero Tracking.**<br>100% free, direct BLE & built-in Demo Mode. | **3種フュメテーマ。完全オフライン・広告ゼロ。**<br>アカウント不要・仮想時計デモモード内蔵 |
+| **02** | `02-golden-hour-astronomy.png` | **Golden & Blue Hour · Photographer's Sky & Antique Moon** | **Golden & Blue Hour. Solar Arc & Moon.**<br>Color-temperature sky, sun angle & -15m watch alarm. | **Golden & Blue Hour・太陽弧＆月齢。**<br>色温度太陽弧・太陽高度/方位角＆-15分時計アラーム |
+| **03** | `03-lunar-tide-flip.png` | **Maréographe — 3D Flip to Offline Lunar Tide** | **3D Flip to Lunar Tide.**<br>Offline M2/S2 tides, Spring/Neap cycles & coastal waves. | **3D フリップで月齢潮汐計へ。**<br>完全オフライン M2/S2 潮汐波＆大潮/小潮・内陸潮汐力 % |
+| **04** | `04-world-observatory.png` | **World Time Observatory · 24h Scrubber & ±0s RTC Sync** | **24h Time Scrubber & ±0s RTC Sync.**<br>Business Sweet Spot, Destination Sky & whole-second sync. | **24時間タイムスクラバー & ±0秒同期。**<br>Sweet Spot・Destination Sky ＆ 12H/24H + Auto DST |
+| **05** | `05-watch-passport.png` | **3D Horological Watch Passport Globe & 3× Share Cards** | **Watch Passport & 3D World Archive.**<br>10-year offline journey log, constellations & 3x share cards. | **3D ウォッチパスポート地球儀。**<br>旅の軌跡を10年保存・Fumé / Noir 3× 高解像度シェア |
+| **06** | `06-widgets.png` | **Home & Lock Screen Widgets (1:1 Fumé Dial & Golden Hour)** | **Home & Lock Screen Widgets.**<br>1:1 syringe hands, Golden Hour arc, 1-tap Voice & ↻ sync. | **ホーム＆ロック画面ウィジェット（1:1 造形）。**<br>段差シリンジ針・Golden Hour アーク＆↻即時同期 |
+| **07** | `07-voice-first.png` | **Pure Voice-First Stage (5-Ring Acoustic Ripple + BYOK AI)** | **Pure Voice-First. 100% Offline.**<br>6 languages at 0ms — or bring your own AI key. | **話すだけで完結。6言語 0ms オフライン。**<br>APIキー不要で即実行・好みの最新AIにも切替可能 |
+| **08** | `08-themes-companion.png` | **3 Fumé Themes, Silent Auto-Connect & Chronometer Log** | **3 Fumé Themes. Zero Tracking.**<br>Auto-connect, chronometer log & built-in Demo Mode. | **3種フュメテーマ・自動接続＆精度ログ。**<br>完全無料・広告ゼロ・仮想時計デモモード内蔵 |
 
 ---
 
