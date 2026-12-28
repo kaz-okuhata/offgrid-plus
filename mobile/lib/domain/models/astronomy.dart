@@ -978,6 +978,7 @@ class TideInfo {
 
   static const double _m2PeriodHours = 12.4206012;
   static const double _s2PeriodHours = 12.0;
+  static const double _k1PeriodHours = 23.9344696;
   static const double _refEpochSec = 947182440.0; // 2000-01-06 18:14:00 UTC (New Moon)
   static const double _refGreenwichSolarHourAngle = 6.233333; // 18:14 UTC is +6.2333h past 12:00 UTC solar noon
 
@@ -1014,16 +1015,18 @@ class TideInfo {
     final forceNorm = (math.cos(distSyzygy * 4.0 * math.pi) + 1.0) * 0.5;
     final forcePct = (48 + forceNorm * 52).round().clamp(45, 100);
 
-    // Dual harmonic tide height evaluator (M2 weight 0.72 + S2 weight 0.28).
-    // Shift both harmonics by the local meridian hour angle at the New Moon reference epoch
+    // Triple harmonic tide height evaluator (M2 lunar 0.62 + S2 solar 0.24 + K1 diurnal 0.14).
+    // Shift harmonics by the local meridian hour angle at the New Moon reference epoch
     // so peaks occur at exact local lunar transit + lunitidal interval for every longitude,
-    // while M2 and S2 stay in constructive phase at every New/Full Moon (Spring Tide).
+    // M2 and S2 stay in constructive phase at every New/Full Moon (Spring Tide), and K1
+    // reproduces real diurnal inequality (different morning vs evening High/Low heights).
     final baseCycles = (_refGreenwichSolarHourAngle + lon / 15.0) / 12.0;
     double evalRaw(double epochSec) {
       final dtHr = (epochSec - _refEpochSec) / 3600.0;
       final m2 = math.cos(2.0 * math.pi * (baseCycles + (dtHr - phaseShiftHr) / _m2PeriodHours));
       final s2 = math.cos(2.0 * math.pi * (baseCycles + (dtHr - phaseShiftHr) / _s2PeriodHours));
-      return 0.72 * m2 + 0.28 * s2;
+      final k1 = math.cos(2.0 * math.pi * (baseCycles * 0.5 + (dtHr - phaseShiftHr) / _k1PeriodHours));
+      return 0.62 * m2 + 0.24 * s2 + 0.14 * k1;
     }
 
     final nowEpoch = cityLocalTime.toUtc().millisecondsSinceEpoch / 1000.0;
