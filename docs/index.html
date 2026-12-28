@@ -53,7 +53,15 @@
       --subtle: #64748b;
       --accent: #38bdf8;
       --accent-2: #3b82f6;
+      --accent-light: #7dd3fc;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-tint: rgba(56, 189, 248, 0.08);
+      --accent-border: rgba(56, 189, 248, 0.30);
+      --accent-border-strong: rgba(56, 189, 248, 0.48);
+      --accent-glow: rgba(56, 189, 248, 0.42);
+      --globe-bg-0: rgba(14, 58, 92, 0.44);
+      --globe-sphere-0: #12476b;
+      --globe-sphere-1: #071b2e;
       --dial-0: #38bdf8;
       --dial-1: #0d4a6e;
       --dial-2: #061829;
@@ -63,7 +71,15 @@
     body[data-theme="green"] {
       --accent: #34d399;
       --accent-2: #10b981;
+      --accent-light: #6ee7b7;
       --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-tint: rgba(52, 211, 153, 0.08);
+      --accent-border: rgba(52, 211, 153, 0.30);
+      --accent-border-strong: rgba(52, 211, 153, 0.48);
+      --accent-glow: rgba(52, 211, 153, 0.42);
+      --globe-bg-0: rgba(6, 78, 59, 0.44);
+      --globe-sphere-0: #0a5844;
+      --globe-sphere-1: #04221a;
       --dial-0: #34d399;
       --dial-1: #065f46;
       --dial-2: #041f18;
@@ -71,7 +87,15 @@
     body[data-theme="red"] {
       --accent: #fb7185;
       --accent-2: #e11d48;
+      --accent-light: #fda4af;
       --accent-soft: rgba(251, 113, 133, 0.14);
+      --accent-tint: rgba(251, 113, 133, 0.08);
+      --accent-border: rgba(251, 113, 133, 0.30);
+      --accent-border-strong: rgba(251, 113, 133, 0.48);
+      --accent-glow: rgba(251, 113, 133, 0.42);
+      --globe-bg-0: rgba(110, 18, 44, 0.46);
+      --globe-sphere-0: #741935;
+      --globe-sphere-1: #280812;
       --dial-0: #fb7185;
       --dial-1: #881337;
       --dial-2: #240710;
@@ -287,15 +311,15 @@
     }
     .obs-pill:hover { border-color: rgba(255, 255, 255, 0.28); color: var(--text); }
     .obs-pill.active {
-      background: var(--accent-soft); border-color: var(--accent); color: #e0f2fe;
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent-light);
     }
     .obs-flip-btn {
       padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.9px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(245, 176, 65, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.42); color: #f8fafc; cursor: pointer; font-family: inherit;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(245, 176, 65, 0.16));
+      border: 1px solid var(--accent-border-strong); color: #f8fafc; cursor: pointer; font-family: inherit;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .obs-flip-btn:hover { transform: translateY(-1px); border-color: #fbbf24; box-shadow: 0 0 18px rgba(56, 189, 248, 0.24); }
+    .obs-flip-btn:hover { transform: translateY(-1px); border-color: #fbbf24; box-shadow: 0 0 18px var(--accent-soft); }
     .obs-flip-scene { perspective: 1200px; width: 100%; }
     .obs-flip-card {
       position: relative; width: 100%; min-height: 292px;
@@ -379,12 +403,12 @@
     }
     .obs-thumb {
       position: absolute; top: 4px; bottom: 2px; width: 2px;
-      background: #ffffff; box-shadow: 0 0 10px #38bdf8; pointer-events: none; z-index: 2;
+      background: #ffffff; box-shadow: 0 0 10px var(--accent); pointer-events: none; z-index: 2;
     }
     .obs-thumb::after {
       content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
       width: 14px; height: 14px; border-radius: 50%; background: #ffffff;
-      border: 2.5px solid #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      border: 2.5px solid var(--accent); box-shadow: 0 0 12px var(--accent-glow);
     }
     .obs-ticks {
       display: flex; justify-content: space-between; font-size: 9.5px; color: #64748b;
@@ -411,7 +435,7 @@
 
     .obs-story-note {
       margin: 0 0 34px; padding: 20px 26px; border-left: 2px solid var(--accent);
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.07), rgba(13, 19, 32, 0.35));
+      background: linear-gradient(90deg, var(--accent-tint), rgba(13, 19, 32, 0.35));
       border-radius: 0 16px 16px 0;
     }
     .obs-story-note p { font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--text); }
@@ -419,8 +443,8 @@
 
     /* Chapter 3: Watch Passport & Quiet Companion (Celestial Poetics Taste) */
     .pp-globe-stage {
-      background: radial-gradient(circle at 50% 42%, rgba(14, 58, 92, 0.42), rgba(4, 7, 14, 0.96) 72%);
-      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 20px; padding: 18px 20px;
+      background: radial-gradient(circle at 50% 42%, var(--globe-bg-0), rgba(4, 7, 14, 0.96) 72%);
+      border: 1px solid var(--accent-border); border-radius: 20px; padding: 18px 20px;
       display: flex; flex-direction: column; gap: 14px;
       transition: background 0.35s ease, border-color 0.35s ease;
     }
@@ -439,7 +463,7 @@
     .pp-stat-label { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: var(--muted); text-transform: uppercase; }
     .pp-stat-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--text); }
     .pp-globe-stage.is-noir .pp-stat-val.accent { color: #e7dbc0; }
-    .pp-stat-val.accent { color: #7dd3fc; }
+    .pp-stat-val.accent { color: var(--accent-light); }
     .pp-comp-stage {
       background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 20px; padding: 20px; min-height: 256px;
@@ -449,15 +473,15 @@
     .pp-comp-title { font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.3; margin-top: 4px; }
     .pp-comp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
     .pp-comp-visual {
-      background: rgba(13, 21, 34, 0.78); border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(13, 21, 34, 0.78); border: 1px solid var(--accent-border);
       border-radius: 14px; padding: 14px 16px;
     }
     @keyframes ppAuraPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
-      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { box-shadow: 0 0 0 10px transparent; }
     }
     .pp-aura-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #38bdf8;
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
       display: inline-block; animation: ppAuraPulse 2.4s ease-in-out infinite;
     }
 
@@ -1193,8 +1217,8 @@
               <svg viewBox="62 184 300 224" style="width:100%;height:auto;" aria-label="Interactive Watch Passport 3D Globe Preview">
                 <defs>
                   <radialGradient id="ppSphereFume" cx="42%" cy="38%" r="62%">
-                    <stop offset="0%" stop-color="#12476b"/>
-                    <stop offset="62%" stop-color="#071b2e"/>
+                    <stop offset="0%" style="stop-color: var(--globe-sphere-0)"/>
+                    <stop offset="62%" style="stop-color: var(--globe-sphere-1)"/>
                     <stop offset="100%" stop-color="#030811"/>
                   </radialGradient>
                   <radialGradient id="ppSphereNoir" cx="42%" cy="38%" r="62%">
@@ -1725,11 +1749,18 @@
 
   <script>
     const THEMES = ["blue", "green", "red"];
+    const THEME_META = {
+      blue: { fumeLabel: "Fumé Blue", fumeUpper: "FUMÉ BLUE", accent: "#38bdf8", light: "#7dd3fc" },
+      green: { fumeLabel: "Fumé Green", fumeUpper: "FUMÉ GREEN", accent: "#34d399", light: "#6ee7b7" },
+      red: { fumeLabel: "Fumé Red", fumeUpper: "FUMÉ RED", accent: "#fb7185", light: "#fda4af" }
+    };
     let curTheme = "blue";
     function setTheme(t) {
       curTheme = t;
       document.body.dataset.theme = t;
       document.querySelectorAll(".theme-pill").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+      if (typeof renderPassportCard === "function") renderPassportCard();
+      if (typeof selectCompanionTab === "function") selectCompanionTab(ppCompTab);
     }
     function cycleTheme() {
       setTheme(THEMES[(THEMES.indexOf(curTheme) + 1) % THEMES.length]);
@@ -2240,12 +2271,15 @@
       const stage = document.getElementById("ppGlobeStage");
       if (!stage) return;
       const isNoir = ppFinish === "noir";
+      const tm = THEME_META[curTheme] || THEME_META.blue;
       stage.classList.toggle("is-noir", isNoir);
+      const fumeBtn = document.getElementById("ppFinishFume");
+      if (fumeBtn) fumeBtn.textContent = tm.fumeLabel;
       const ed = document.getElementById("ppEditionLabel");
       if (ed) {
         ed.textContent = isNoir
           ? (lang === "ja" ? "NOIR OBSIDIAN · ウォッチパスポート" : "NOIR OBSIDIAN · TIMEPIECE PASSPORT")
-          : (lang === "ja" ? "FUMÉ EDITION · ウォッチパスポート" : "FUMÉ EDITION · TIMEPIECE PASSPORT");
+          : (lang === "ja" ? `${tm.fumeUpper} · ウォッチパスポート` : `${tm.fumeUpper} · TIMEPIECE PASSPORT`);
       }
       const sphere = document.getElementById("ppSphereCircle");
       if (sphere) {
@@ -2253,12 +2287,12 @@
       }
       const rim = document.getElementById("ppGlobeRim");
       if (rim) {
-        rim.setAttribute("stroke", isNoir ? "#d6c6a5" : "#38bdf8");
+        rim.setAttribute("stroke", isNoir ? "#d6c6a5" : tm.accent);
       }
       const a1 = document.getElementById("ppArc1");
       const a2 = document.getElementById("ppArc2");
-      if (a1) a1.setAttribute("stroke", isNoir ? "#d6c6a5" : "#38bdf8");
-      if (a2) a2.setAttribute("stroke", isNoir ? "#f1e6cf" : "#7dd3fc");
+      if (a1) a1.setAttribute("stroke", isNoir ? "#d6c6a5" : tm.accent);
+      if (a2) a2.setAttribute("stroke", isNoir ? "#f1e6cf" : tm.light);
       const dist = document.getElementById("ppDistVal");
       if (dist) dist.textContent = ppUnit === "km" ? "48,200 km" : "29,950 mi";
     }
@@ -2271,10 +2305,10 @@
           desc: "Opt-in arrival awareness notices when you enter a new time zone and offers a single tap to align your timepiece—without continuous GPS or storing location history.",
           visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
-              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">LANDED IN TOKYO (UTC+9)?</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--accent-light);">LANDED IN TOKYO (UTC+9)?</div>
               <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">Singapore (UTC+8) → Tokyo (UTC+9)</div>
             </div>
-            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">Switch Home</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-border-strong);font-size:11px;font-weight:800;color:var(--accent-light);">Switch Home</span>
           </div>`
         },
         ja: {
@@ -2283,10 +2317,10 @@
           desc: "任意 ON の着陸検知が新しいタイムゾーンへの移動を静かに捉え、ワンタップで時計のホーム都市を切り替えられます。位置座標の保存は一切行いません。",
           visual: `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
-              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#7dd3fc;">東京（UTC+9）に到着しましたか？</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--accent-light);">東京（UTC+9）に到着しましたか？</div>
               <div style="font-size:12.5px;color:#e2e8f0;margin-top:3px;">シンガポール (UTC+8) → 東京 (UTC+9)</div>
             </div>
-            <span style="padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(56,189,248,0.48);font-size:11px;font-weight:800;color:#e0f2fe;">ホームを切替</span>
+            <span style="padding:6px 12px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-border-strong);font-size:11px;font-weight:800;color:var(--accent-light);">ホームを切替</span>
           </div>`
         }
       },
@@ -2330,7 +2364,7 @@
           visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
             <div>
               <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">PRECISION RATE</div>
-              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 s/day</div>
+              <div style="font-size:20px;font-weight:800;color:var(--accent-light);margin-top:2px;">+0.12 s/day</div>
               <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30-day local average</div>
             </div>
             <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
@@ -2347,7 +2381,7 @@
           visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums;">
             <div>
               <div style="font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:#94a3b8;">平均日差</div>
-              <div style="font-size:20px;font-weight:800;color:#7dd3fc;margin-top:2px;">+0.12 秒/日</div>
+              <div style="font-size:20px;font-weight:800;color:var(--accent-light);margin-top:2px;">+0.12 秒/日</div>
               <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">30日間ローカル記録</div>
             </div>
             <div style="border-left:1px solid rgba(255,255,255,0.08);padding-left:12px;">
