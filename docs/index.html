@@ -440,6 +440,12 @@
     }
     .obs-story-note p { font-family: var(--serif); font-size: 18px; line-height: 1.75; color: var(--text); }
     .obs-story-note span { color: var(--accent); }
+    .obs-resorts-why {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 0 0 12px; padding: 0 2px;
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+    }
+    .obs-resorts-why strong { color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
     .obs-resorts-ribbon {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
       margin: 0 0 30px;
@@ -752,7 +758,13 @@
       section { padding: 56px 0; }
       .hero { padding: 40px 0 40px; }
       .hero-grid, .video-stage, .passport-stage, .celestial-showcase, .editorial-3, .editorial-4, .voice-split, .steps-grid, .download-grid, .bp-grid { grid-template-columns: 1fr; }
-      .obs-resorts-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .obs-resorts-why {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 0 0 12px; padding: 0 2px;
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+    }
+    .obs-resorts-why strong { color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
+    .obs-resorts-ribbon { grid-template-columns: repeat(2, 1fr); }
       .moon-quad { grid-template-columns: repeat(2, 1fr); }
       .editorial-col, .editorial-4 .editorial-col { border-right: none; border-bottom: 1px solid var(--hairline); padding: 24px 0; }
       .editorial-col:last-child, .editorial-4 .editorial-col:last-child { border-bottom: none; }
@@ -1028,7 +1040,7 @@
       <div class="container">
         <span class="chapter-label" data-i18n="obs_label">02 · NEW IN v1.2.1 — MARÉOGRAPHE 27 RESORTS &amp; WORLD TIME OBSERVATORY</span>
         <h2 class="chapter-title" data-i18n="obs_title">Read the Tide, the Golden Light, and Every Time Zone—100% Offline.</h2>
-        <p class="chapter-lead" data-i18n="obs_lead">Upgraded in v1.2.1 with longitude-corrected M2+S2+K1 diurnal inequality, 27 curated coastal resorts across 4 regions, opt-in zero-tracking nearest-coast GPS, and a silky 24-hour wave—paired with Golden &amp; Blue Hour sky and the 24h World Time Scrubber.</p>
+        <p class="chapter-lead" data-i18n="obs_lead">The watch’s 37 built-in GMT cities cover major hubs—not beach resorts. Upgraded in v1.2.1 with 27 dedicated coastal resorts across 4 regions, longitude-corrected M2+S2+K1 diurnal inequality, opt-in zero-tracking nearest-coast GPS, and a silky 24-hour wave—paired with Golden &amp; Blue Hour sky and the 24h World Time Scrubber.</p>
 
         <div class="celestial-showcase" style="margin-bottom: 24px;">
           <!-- LEFT: INTERACTIVE 3D SOLAR ⇄ TIDE FLIP STAGE -->
@@ -1218,6 +1230,9 @@
         </div>
 
         <!-- v1.2.1 27 Curated Coastal Resorts Across 4 Regions -->
+        <div class="obs-resorts-why">
+          <span data-i18n-html="obs_resorts_why"><strong>Why 27 Dedicated Resorts?</strong> Off-Grid’s 37 built-in cities focus on major hubs (Tokyo, Bangkok, London, Schaffhausen) and don’t cover seaside escapes—so v1.2.1 adds 27 beach &amp; island destinations you can pick independently without changing your watch’s GMT city.</span>
+        </div>
         <div class="obs-resorts-ribbon" aria-label="27 Curated Coastal Resorts Across 4 Regions">
           <div class="obs-region-card">
             <div class="obs-region-head"><span data-i18n="obs_reg1_t">ASIA &amp; JAPAN</span><span class="obs-region-count">9</span></div>
@@ -1250,8 +1265,8 @@
           </div>
           <div class="editorial-col">
             <span class="editorial-sub" data-i18n="obs2_sub">27 RESORTS · ZERO-TRACKING GPS</span>
-            <h3 data-i18n="obs2_t">Nearest Coast, Automatically &amp; Privately</h3>
-            <p data-i18n="obs2_d">Browse 27 global resorts across 4 regional chapters + 23 coastal watch cities—or leave it on Auto for opt-in 3 km nearest-coast matching with zero stored coordinates.</p>
+            <h3 data-i18n="obs2_t">Beyond the 37 Watch Cities, Automatically</h3>
+            <p data-i18n="obs2_d">Because the watch’s 37 GMT cities don’t cover beach resorts, v1.2.1 adds 27 global resorts across 4 regions independently—plus opt-in 3 km nearest-coast GPS with zero stored coordinates.</p>
           </div>
           <div class="editorial-col">
             <span class="editorial-sub" data-i18n="obs3_sub">GOLDEN HOUR &amp; 1:1 WIDGETS</span>
@@ -1891,7 +1906,7 @@
         sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D Lunar Tide", sc_4: "24h Observatory", sc_5: "3D Watch Passport", sc_6: "1:1 Fumé Widgets", sc_7: "Voice & AI", sc_8: "Fumé & Privacy",
         obs_label: "02 · NEW IN v1.2.1 — MARÉOGRAPHE 27 RESORTS & WORLD TIME OBSERVATORY",
         obs_title: "Read the Tide, the Golden Light, and Every Time Zone—100% Offline.",
-        obs_lead: "Upgraded in v1.2.1 with longitude-corrected M2+S2+K1 diurnal inequality, 27 curated coastal resorts across 4 regions, opt-in zero-tracking nearest-coast GPS, and a silky 24-hour wave—paired with Golden & Blue Hour sky and the 24h World Time Scrubber.",
+        obs_lead: "The watch’s 37 built-in GMT cities cover major hubs—not beach resorts. Upgraded in v1.2.1 with 27 dedicated coastal resorts across 4 regions, longitude-corrected M2+S2+K1 diurnal inequality, opt-in zero-tracking nearest-coast GPS, and a silky 24-hour wave—paired with Golden & Blue Hour sky and the 24h World Time Scrubber.",
         obs_l_kicker: "MARÉOGRAPHE v1.2.1 & PHOTOGRAPHER’S SKY · 3D FLIP",
         obs_l_title: "27 Coastal Resorts & M2+S2+K1 Tides ⇄ Golden Hour Sky",
         obs_l_desc: "Switch destinations below or tap the card to flip in 3D. Experience real morning vs. evening tide contrast (diurnal inequality), opt-in nearest-coast GPS with zero stored coordinates, and a Past/Future 24h wave.",
@@ -1903,6 +1918,7 @@
         obs_r_desc: "Drag the horological scrubber below to preview up to six registered cities simultaneously. Overlapping business hours glow in emerald so cross-border calls take a single glance.",
         obs_scrub_sub: "DRAG TO SCRUB 24 HOURS", obs_leg_sweet: "Sweet Spot", obs_leg_day: "Daylight", obs_jump_sweet: "✦ Jump to Sweet Spot",
         obs_r_note: "Tap any city inside the GMT tab to expand its live Destination Sky, Golden Hour window, and solar elevation—plus refreshed 1:1 Fumé Dial iOS widgets.",
+        obs_resorts_why: "<strong>Why 27 Dedicated Resorts?</strong> Off-Grid’s 37 built-in cities focus on major hubs (Tokyo, Bangkok, London, Schaffhausen) and don’t cover seaside escapes—so v1.2.1 adds 27 beach &amp; island destinations you can pick independently without changing your watch’s GMT city.",
         obs_reg1_t: "ASIA & JAPAN", obs_reg1_s: "Phuket · Khao Lak · Koh Samui · Bali · Da Nang · Cebu/Boracay · Okinawa · Shonan · Guam",
         obs_reg2_t: "PACIFIC & INDIAN", obs_reg2_s: "Waikiki · Bora Bora · Fiji · Gold Coast · Maldives · Seychelles",
         obs_reg3_t: "EUROPE & MED", obs_reg3_s: "Nice · Amalfi · Ibiza · Santorini · Biarritz · Algarve",
@@ -1911,8 +1927,8 @@
         obs_story: "“I wanted to catch the <span>best golden light for travel memories</span>, check the <span>real tide at Phuket or any seaside resort</span> beside my watch, and set a timer simply by voice—every single feature in Off-Grid+ exists because I genuinely wanted it myself.”",
         obs1_sub: "M2+S2+K1 DIURNAL INEQUALITY", obs1_t: "Longitude-Corrected Silky 24h Wave",
         obs1_d: "Triple-harmonic offline lunar synthesis reproduces distinct morning vs. evening peak heights—with subdued Past and luminous marine Future split at NOW.",
-        obs2_sub: "27 RESORTS · ZERO-TRACKING GPS", obs2_t: "Nearest Coast, Automatically & Privately",
-        obs2_d: "Browse 27 global resorts across 4 regional chapters + 23 coastal watch cities—or leave it on Auto for opt-in 3 km nearest-coast matching with zero stored coordinates.",
+        obs2_sub: "27 RESORTS · ZERO-TRACKING GPS", obs2_t: "Beyond the 37 Watch Cities, Automatically",
+        obs2_d: "Because the watch’s 37 GMT cities don’t cover beach resorts, v1.2.1 adds 27 global resorts across 4 regions independently—plus opt-in 3 km nearest-coast GPS with zero stored coordinates.",
         obs3_sub: "GOLDEN HOUR & 1:1 WIDGETS", obs3_t: "-15m Alarm & Syringe-Hand Widgets",
         obs3_d: "Color-temperature solar arcs arm Alarm 2 + Dynamic Island 15 minutes before Golden Hour, mirrored by 1:1 stepped syringe hands on your iOS Home Screen.",
         pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
@@ -2016,7 +2032,7 @@
         sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D フリップ潮汐計", sc_4: "24h タイムスクラバー", sc_5: "3D パスポート", sc_6: "1:1 文字盤ウィジェット", sc_7: "音声 & AI", sc_8: "フュメ & 安心設計",
         obs_label: "02 · NEW IN v1.2.1 — MARÉOGRAPHE 27 リゾート & WORLD TIME OBSERVATORY",
         obs_title: "世界の海辺の潮汐と光、そして世界の時間を — 完全オフラインで読み解く。",
-        obs_lead: "v1.2.1 では経度補正・三重調和（M2+S2+K1）による日潮不等、4 地域 27 の沿岸リゾート、座標を一切残さない最寄り海岸 GPS 自動選択、そしてシルクのように滑らかな 24 時間潮汐波へ大刷新。Golden & Blue Hour と 24 時間ワールドタイム・スクラバーをひとつの計器に収めました。",
+        obs_lead: "時計内蔵の 37 都市はバンコク・東京・ロンドン等の主要都市中心で、海辺のリゾートの潮汐まではカバーできません。v1.2.1 では時計の都市設定を変えずに選べる 4 地域 27 の沿岸リゾートを新設し、経度補正 M2+S2+K1 日潮不等・座標非保存の最寄り海岸 GPS・滑らかな 24 時間潮汐波へ大刷新しました。",
         obs_l_kicker: "MARÉOGRAPHE v1.2.1 & PHOTOGRAPHER’S SKY · 3D フリップ",
         obs_l_title: "世界 27 リゾート & M2+S2+K1 潮汐波 ⇄ Golden Hour の空",
         obs_l_desc: "下のスポットを切り替えるか、カードをタップして 3D フリップしてみてください。朝夕で高さが異なるリアルな日潮不等、座標非保存の最寄り海岸 GPS、NOW で過去と未来を描き分ける 24 時間波形を体験できます。",
@@ -2028,6 +2044,7 @@
         obs_r_desc: "下のスクラバーを左右にドラッグすると、登録した最大 6 都市の時刻と昼夜がリアルタイムに連動。ビジネス時間帯が重なる Sweet Spot がエメラルドに浮かび上がります。",
         obs_scrub_sub: "左右にドラッグして 24 時間をプレビュー", obs_leg_sweet: "Sweet Spot（重複）", obs_leg_day: "昼間", obs_jump_sweet: "✦ Sweet Spot へ移動",
         obs_r_note: "アプリ内の GMT タブで都市をタップすると、その都市の太陽軌道と Golden Hour（Destination Sky）が展開。iOS ウィジェットも 1:1 の段差シリンジ針へ刷新しました。",
+        obs_resorts_why: "<strong>なぜ 27 リゾートを別途追加したのか？</strong> Off-Grid 本体に登録されている 37 都市は主要都市・内陸都市が中心で、プーケットや沖縄・モルディブ等の海辺のリゾートの潮汐には対応できないため、時計の GMT 都市を変更せずに選べる 27 の専用リゾートを追加しました。",
         obs_reg1_t: "アジア・日本", obs_reg1_s: "プーケット · カオラック · サムイ島 · バリ · ダナン · セブ/ボラカイ · 沖縄 · 湘南 · グアム",
         obs_reg2_t: "太平洋・インド洋", obs_reg2_s: "ワイキキ · ボラボラ · フィジー · ゴールドコースト · モルディブ · セーシェル",
         obs_reg3_t: "欧州・地中海", obs_reg3_s: "ニース · アマルフィ · イビサ · サントリーニ · ビアリッツ · アルガルヴェ",
@@ -2036,8 +2053,8 @@
         obs_story: "「旅の思い出をいちばん美しく残せる<span>ゴールデンアワーの撮影時間</span>を知りたい。プーケットなど海辺のリゾートで時計の傍らに<span>本物の潮汐（Tide）</span>を添えたい。声だけでタイマーを掛けたい——Off-Grid+ のすべての機能は、オーナーである自分自身が本当に欲しいから作りました。」",
         obs1_sub: "M2+S2+K1 日潮不等", obs1_t: "経度補正・シルク品質の 24 時間潮汐波",
         obs1_d: "三重調和モデルが 1 日 2 回の満潮・干潮の高低差まで完全オフラインで再現。NOW パールの左（過去）は控えめに、右（未来）はマリン発光で滑らかに描きます。",
-        obs2_sub: "世界 27 リゾート · 座標非保存 GPS", obs2_t: "旅先の最寄り海岸へ、静かに自動フィット",
-        obs2_d: "4 地域 27 リゾート＋23 沿岸ウォッチ都市を収録。デフォルト Auto なら許可済み端末で 3 km 粗位置から最寄り海岸を自動選定し、座標は一切保存しません。",
+        obs2_sub: "世界 27 リゾート · 座標非保存 GPS", obs2_t: "時計の 37 都市にない海のリゾートまでカバー",
+        obs2_d: "Off-Grid の登録都市だけでは賄えない世界 27 リゾート（4 地域）を独立収録。時計の都市を変えずに選べ、Auto なら許可済み端末で最寄り海岸へ自動フィットします。",
         obs3_sub: "GOLDEN HOUR & 1:1 ウィジェット", obs3_t: "-15分時計アラーム & 段差シリンジ針",
         obs3_d: "色温度グラデーション太陽弧から撮影 15 分前に Alarm 2＋Dynamic Island を予約。iOS ウィジェットも実機 1:1 の段差シリンジ針へ統一しました。",
         pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",

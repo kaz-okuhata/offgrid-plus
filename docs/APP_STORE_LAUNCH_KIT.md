@@ -15,7 +15,7 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 - **What's New (`whatsNew`)**:
   > Upgraded Maréographe (3D Lunar Tide):
   > • Longitude-corrected M2+S2+K1 triple-harmonic tide engine with realistic diurnal inequality (distinct morning vs. evening tide heights), 100% offline.
-  > • 27 curated coastal & resort destinations across 4 regions (Asia & Japan incl. Khao Lak, Phuket, Bali, Okinawa, Shonan; Pacific & Indian Ocean; Europe & Mediterranean; Americas & Caribbean) plus 23 coastal watch cities.
+  > • 27 curated beach & island resorts across 4 regions added independently of the watch's 37 major GMT cities (since watch cities don't cover coastal resorts—Asia & Japan incl. Phuket, Khao Lak, Bali, Okinawa, Shonan; Pacific & Indian Ocean; Europe & Mediterranean; Americas & Caribbean), plus 23 coastal watch cities.
   > • Opt-in nearest-coast Auto-Select (iOS): when location is already enabled, snaps to the nearest coast within 250 km using a single 3 km coarse check with zero stored coordinates and zero extra prompts.
   > • Silky C1-continuous 24-hour tide wave with subdued Past vs. luminous Future split at NOW and crisp 06/12/18 horizon ticks.
 - **Keywords** (100/100 chars):
@@ -32,7 +32,7 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 - **What's New (`whatsNew`)**:
   > 3D フリップ潮汐計（Maréographe）を大幅アップデート：
   > • 経度補正・三重調和（M2+S2+K1）モデルへ刷新し、1日2回の満潮・干潮の高さが異なるリアルな日潮不等まで100%オフラインで再現。
-  > • 世界27の沿岸リゾート（アジア・日本：カオラック/プーケット/サムイ島/バリ/ダナン/セブ/沖縄/湘南/グアム、太平洋・インド洋、欧州・地中海、米州・カリブ海の4地域）＋23沿岸ウォッチ都市を収録。
+  > • 時計本体に登録の37主要都市だけではカバーできない海辺のリゾートに対応するため、時計の都市設定を変えずに選べる世界27の沿岸リゾート（アジア・日本：プーケット/カオラック/サムイ島/バリ/ダナン/セブ/沖縄/湘南/グアム、太平洋・インド洋、欧州・地中海、米州・カリブ海の4地域）＋23沿岸ウォッチ都市を収録。
   > • プライバシー厳守の最寄り海岸自動選択（Auto）：位置情報がすでに許可済みのときだけ3km粗位置で250km圏内の最寄り海岸を自動表示（未許可ならダイアログを出さず、座標は一切保存・送信しません）。
   > • 滑らかな24時間潮汐波（NOWの左は過去・右は未来のマリン発光＆06/12/18目盛り）へ刷新。
 - **Keywords** (90/100 chars):
