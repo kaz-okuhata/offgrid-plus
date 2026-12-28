@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.2.0`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.1`)
 
 > [!WARNING]
 > **Disclaimer (Unofficial Project — Use at Your Own Risk)**
@@ -8,13 +8,13 @@
 
 > **Language / 言語**: [日本語](./README.md) | **English**
 > **App Name**: `Off-Grid+` (Calibre D10 Companion)
-> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.0+1`)
-> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`v1.2.0` Live)
+> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.1+1`)
+> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`main` = `v1.2.0` Live · this branch = upcoming `v1.2.1+1`)
 
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
 | :--- | :--- | :--- |
-| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.2.0](#whats-new-in-v120--world-time-observatory--celestial-complications) · [v1.1.1 Highlights](#whats-new-in-v111--effortless-connection-travel-awareness--chronometer-telemetry) | [Product Page & 26s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.2.1](#whats-new-in-v121--triple-harmonic-tide-engine-27-coastal-resorts--nearest-coast-gps) · [v1.2.0 Highlights](#whats-new-in-v120--world-time-observatory--celestial-complications) | [Product Page & 26s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [Support / FAQ](./SUPPORT.md) · [Privacy Policy](./PRIVACY.md) | [On-Device Voice Guide](#on-device-natural-language-guide-zero-ai-key--100-offline) · [Getting Started](#getting-started-end-users) | [Web Edition (`web/`)](./web) · [Mobile (`mobile/`)](./mobile) |
 | [License (AGPL-3.0)](./LICENSE) | [Architecture](#system-architecture) · [File Map](#repository-file-map) · [Technical Handoff](#technical-handoff-specification-for-ai-agents--developers) | [Diagrams (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -31,6 +31,20 @@
 </p>
 
 An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bluetooth PWA** suite for controlling the **H. Moser & Cie. Streamliner Off-Grid (Calibre D10 / Sequent platform)** directly from your phone or desktop—no official app and no backend required for BLE.
+
+---
+
+## What's New in `v1.2.1` — Triple-Harmonic Tide Engine, 27 Coastal Resorts & Nearest-Coast GPS
+
+> **A coastal Maréographe engineered for real shores—longitude-corrected diurnal inequality, 27 curated resort destinations, and zero-storage nearest-coast auto-selection.**  
+> `v1.2.1+1` elevates the 3D Lunar Tide complication across physics, global resort coverage, visual wave craft, and privacy-first location handling.
+
+| | Highlight | Experience |
+| :--- | :--- | :--- |
+| **01** | **Longitude-Corrected Triple-Harmonic Tides (`M2+S2+K1`)** | Upgrades the offline tide engine with exact longitude-shifted lunar transit (`baseCycles = (6.233333 + lon / 15.0) / 12.0`) and a **`0.62·M2 + 0.24·S2 + 0.14·K1`** synthesis—eliminating global phase inversions and reproducing real **diurnal inequality** (distinct higher-high / lower-high morning vs. evening peaks) 100% offline. |
+| **02** | **27 Curated Coastal Resorts + 23 Coastal Watch Cities (4 Regions)** | Tap the Maréographe pill to browse 4 regional chapters in 6 languages: **Asia & Japan (9: Khao Lak, Phuket, Koh Samui, Bali, Da Nang, Cebu/Boracay, Okinawa, Shonan, Guam)**, **Pacific & Indian Ocean (6: Waikiki, Bora Bora, Fiji, Gold Coast, Maldives, Seychelles)**, **Europe & Mediterranean (6: Nice, Amalfi, Ibiza, Santorini, Biarritz, Algarve)**, and **Americas & Caribbean (6: Miami Beach, Bahamas, St. Barts, Cancún, Cabo San Lucas, Malibu)** (`moser_tide_spot_v1`), alongside calibrated sea/port names for all 23 coastal watch cities. |
+| **03** | **Opt-In Nearest-Coast GPS Auto-Select (Zero Stored Coords · iOS)** | In the default **`Auto`** mode, when iOS location is already authorized, Off-Grid+ reads a single coarse fix (`3 km` accuracy, 2h cache / 4s single-shot—**never prompts if unauthorized, never stores or transmits coordinates**) to snap to the closest shore within 250 km across all 50 coastal spots with a live GPS crosshair badge (`· GPS`), falling back honestly to Lunar Tidal Force % when inland. |
+| **04** | **Silky C1-Continuous 24h Tide Wave (Past / Future Split)** | Replaces jagged cubic steps with a smooth quadratic-midpoint 24-hour wave. Past hours left of the `NOW` pearl stay softly subdued while upcoming tides glow in marine Fumé, framed by crisp `06 / 12 / 18` ticks and High/Low markers. |
 
 ---
 
@@ -78,13 +92,13 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 
 ### Platform Version & Feature Parity Matrix (iOS / Android / Web)
 
-iOS and Android share the exact same Flutter codebase (`v1.2.0+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background notification triggers) differ by platform:
+iOS and Android share the exact same Flutter codebase (`v1.2.1+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background location triggers) differ by platform:
 
-| Feature Area | iOS (`v1.2.0+1`) | Android (`v1.2.0+1`) | Web (`v1.1.0`) | Platform Notes |
+| Feature Area | iOS (`v1.2.1+1`) | Android (`v1.2.1+1`) | Web (`v1.1.0`) | Platform Notes |
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory (24h Scrubber & Sweet Spot)** | ✅ | ✅ | — | Simultaneous 6-city 24h preview, overlapping Business Sweet Spot, tap-to-expand Destination Sky |
 | **Travel Photographer's Sky (Golden/Blue Hour & `-15m`)** | ✅ | ✅ | — | Color-temperature solar arc, NOAA sun elevation/azimuth, one-tap `-15m` watch alarm |
-| **Maréographe (3D Lunar Tide Flip)** | ✅ | ✅ | — | 100% offline M2/S2 lunar tide model (coastal marine wave & inland lunar tidal force %) |
+| **Maréographe (3D Tide Flip · 27 Resorts & `M2+S2+K1`)** | ✅ | ✅ | — | Longitude-corrected diurnal-inequality 24h silky wave, 27 resorts in 4 regions + 23 coastal cities (iOS adds opt-in nearest-coast GPS auto-select) |
 | **BLE Handshake & Silent Auto-Connect** | ✅ | ✅ | ✅ *(manual)* | Direct launch/resume reconnect on both mobile OSes; Android adds post-disconnect BLE settle delay |
 | **Quick Alarm 2 (One-Shot ±30s Rounding)** | ✅ | ✅ | ✅ | 36-tick horological gauge + auto-OFF on next reconnect |
 | **Quick Alarm Phone Notification (Opt-In)** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` · Android: `AlarmManager` exact alarm (`QuickAlarmNotify.kt`) |
@@ -346,8 +360,8 @@ flowchart LR
 | `mobile/lib/ui/core/voice_wave.dart` | **(`v1.1.0` Redesigned)** 60fps high-sensitivity pure acoustic ripple visualizer — 5 fine concentric ripple rings + dual counter-rotating instantaneous RMS harmonic halos + 24-tick horological compass ring (no center mic icon, `110px` in Voice Stage / `92px` default, perceptual boost `((raw - 0.07) / 0.52)^0.72`) |
 | `mobile/lib/ui/core/chime_player.dart` | Offline 16-bit PCM WAV two-tone chime (`C6 → G6`, `audioplayers` + iOS `playback / mixWithOthers`) |
 | `mobile/lib/ui/core/i18n.dart` / `moser_icons.dart` / `theme.dart` | 6-language strings, Option C Custom SVGs, 3 Fumé themes |
-| `mobile/lib/domain/models/astronomy.dart` | **(`v1.1.0`)** Offline NOAA solar position (sunrise/sunset/arc progress) & lunar age engine for all 37 Moser cities (zero GPS) |
-| `mobile/lib/data/services/widget_bridge_service.dart` | **(`v1.1.0`)** Zero-dependency iOS WidgetKit / Live Activity native bridge (`MethodChannel('offgrid/widget')`, `offgridplus://` deep link parser, `forceReload` theme sync) |
+| `mobile/lib/domain/models/astronomy.dart` | **(`v1.2.1` Upgraded)** Offline NOAA solar ephemeris (sunrise/sunset/elevation/azimuth/Golden & Blue Hour) & lunar phase + longitude-corrected **triple-harmonic `M2+S2+K1` `TideInfo`**, 27 curated `TideSpot`s across 4 `TideRegion`s + 23 coastal city sea/port names & `_coastalLunitidalHours`, and 250 km Haversine `TideInfo.nearestCoastalSpot` |
+| `mobile/lib/data/services/widget_bridge_service.dart` | **(`v1.2.1` Extended)** Zero-dependency iOS WidgetKit / Live Activity / notifications / share / coarse-location bridge (`MethodChannel('offgrid/widget')`, `offgridplus://` deep links, `forceReload` theme sync, `getCoarseLocationIfAuthorized()`) |
 | `mobile/lib/ui/core/solar_horizon.dart` | **(`v1.1.0`)** Grand 64px in-app Solar Horizon Arc (12-ray Sun / starry night dome + 6 seasonal constellations) & 34px Antique Horological Moon Face complication (4 lunar-phase expressions) |
 | `mobile/ios/Shared/OffGridSharedState.swift` | **(`v1.1.0`)** App Group shared snapshot (`UserDefaults` + durable `Library/Application Support/*.json` atomic dual store + legacy Cache fallback, `widgetVisibleEquals`), 3 Fumé palettes, mini dial, NOAA ephemeris & Solar Horizon View |
 | `mobile/ios/Shared/OffGridAlarmAttributes.swift` | **(`v1.1.0`)** ActivityKit `ActivityAttributes` (`startedAt`, `targetDate`, `themeId`, `cityLabel`, `alarmTimeText`, `minutesSet`, `presetLabel`) |
@@ -358,8 +372,8 @@ flowchart LR
 | `mobile/ios/Runner/AppDelegate.swift` | iOS `SFSpeechRecognizer` + `AVAudioEngine` live RMS metering, StoreKit 2 Tip Jar (`offgrid/tipjar`), and **budget-safe WidgetKit / ActivityKit bridge (`offgrid/widget`)** |
 | `mobile/ios/Runner/OffGridTipJar.storekit` | Xcode local StoreKit 2 test configuration (USD `$2.99` / `$7.99` / `$14.99`) |
 | `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer` (`moser/voice`), `QuickAlarmNotify.kt` exact alarms, `TravelNotify.kt` timezone alerts, and `FileProvider` Watch Passport PNG share (100% non-monetized / zero Billing SDK for Google Play Non-Trader privacy) |
-| `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.0`)** Color-temperature solar arc with Blue Hour & sun angles, offline M2/S2 Lunar Tide (`Maréographe`), and 24h Horological Time Scrubber with Business Sweet Spot |
-| `mobile/test/widget_test.dart` | Protocol, BYOK AI, 6-language, `#XXXX` extraction, deep links, `:00`-sec/RTC drift, nearest-minute rounding, astronomy, device-timezone initial city, Auto RTC Sync (≥2s), widget theme sync & live countdown, Watch Passport, Smart Auto-Connect, Golden/Blue Hour, Sweet Spot, Lunar Tide, 3D flip, and Demo Mode regression tests (**37 tests**) |
+| `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.1` Upgraded)** Color-temperature solar arc with Blue Hour & sun angles, silky C1-continuous 24h `M2+S2+K1` tide wave (Past/Future split at `NOW`, `06/12/18` ticks, tappable spot pill & GPS badge), and 24h Horological Time Scrubber with Business Sweet Spot |
+| `mobile/test/widget_test.dart` | Protocol, BYOK AI, 6-language, `#XXXX` extraction, deep links, `:00`-sec/RTC drift, nearest-minute rounding, `TZ=UTC`-safe astronomy, device-timezone initial city, Auto RTC Sync (≥2s), widget theme sync & live countdown, Watch Passport, Smart Auto-Connect, Golden/Blue Hour, Sweet Spot, longitude-corrected `M2+S2+K1` diurnal inequality, 27-resort catalog & GPS nearest-coast auto-select, 3D flip, and Demo Mode regression tests (**41 tests**) |
 | `mobile/ios/Flutter/Debug.xcconfig` / `Release.xcconfig` | `TARGETED_DEVICE_FAMILY = 1`, default Bundle ID, and optional `#include? "LocalSigning.xcconfig"` (keeps personal signing cleanly gitignored) |
 | `mobile/ios/Runner/PrivacyInfo.xcprivacy` | iOS 17+ Privacy Manifest (zero tracking/collection, `UserDefaults` `CA92.1`, bundled into `Runner.app` via `project.pbxproj`) |
 | `mobile/ios/Runner/{en,ja,fr,de,it,es}.lproj/InfoPlist.strings` | Localized iOS Bluetooth / Microphone / Speech Recognition permission prompts (6 languages, bundled into `Runner.app` via `PBXVariantGroup`) |
@@ -373,7 +387,7 @@ flowchart LR
 | `.github/workflows/auto-close-prs.yml` / `.github/PULL_REQUEST_TEMPLATE.md` | Auto-closes external PRs (excluding owner & `dependabot[bot]`) with a polite redirect to Issues |
 | `.github/dependabot.yml` / `.github/FUNDING.yml` | Weekly dependency security updates (`github-actions` / `pub`) and GitHub Sponsors config |
 | `SECURITY.md` | Vulnerability disclosure policy and security design summary |
-| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | Bilingual luxury marketing LP (JSON-LD, `robots.txt`, `sitemap.xml`, 26s product film, `v1.2.0` 8-screenshot gallery, interactive 3D Solar/Tide flip, 24h Scrubber, Watch Passport & Celestial Poetics) |
+| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | Bilingual luxury marketing LP (JSON-LD `1.2.1`, `robots.txt`, `sitemap.xml`, 26s product film, `v1.2.0` 8-screenshot gallery, `v1.2.1` interactive 3D Solar/Tide flip (`Khao Lak (GPS)` / `Honolulu` / `Schaffhausen`), 24h Scrubber, Watch Passport & full 3-Fumé theme sync) |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | 8 App Store Connect 6.9" PNG screenshots (1320×2868 — Dynamic Island, Golden/Blue Hour, 3D Lunar Tide, 24h Observatory, 3D Watch Passport, 1:1 Fumé Widgets, Voice & AI, 3 Fumé Themes) + bilingual `v1.2.0` submission copy & launch templates |
 | `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.0` World Time Observatory, Golden/Blue Hour & 3D Lunar Tide diagram**, `v1.1.1` 3D Watch Passport & Smart Companion diagrams, `v1.1.0` WidgetKit / Dynamic Island / Solar Horizon & Antique Moon Face 4-expression diagrams, system architecture, UI/UX design system, and BLE onboarding flow |
 
@@ -480,8 +494,17 @@ flowchart LR
      - **GMT Day/Night & Business Hours + 3D Celestial Watch Passport (`v1.1.1`)**: Upgrades GMT city rows with offline NOAA `AstronomyInfo.compute` day/night icons and a subtle local business-hours (9:00–18:00) indicator. Automatically logs Home city transitions locally (`moser_travel_journal_v1`, max 2,000 entries, 10-min accidental-return undo, delete confirmation dialog, `moser_distance_miles` for `km / mi` toggle, manual Add Trip defaults destination to `SCHAFFHAUSEN`) with offline Haversine great-circle distance. `TravelJournalSheet` renders an interactive **3D Antique Celestial Globe** (1-finger inertial spin, 2-finger pinch zoom with parent scroll-lock, `3D/2D` toggle, soft feathered solar twilight penumbra, upper-left seasonal constellation, live watch dial + today's `AntiqueMoonFacePainter`, `Fumé / Noir` finishes, Earth-orbit subtitle, and per-trip historical moon phases) and exports a 3× retina 4:5 PNG through the native share sheet: iOS `UIActivityViewController`, Android `ACTION_SEND`, with zero extra packages.
      - **Pure Voice-First Tab (Option B)**: Removed the text field and tappable example chips in favor of a centered Tap-to-Speak voice stage + non-interactive 2×2 visual command guide (Timer / Alarm / GMT City / Watch) + recent history. Bottom tab dynamically switches between `Voice` (mic icon) when On-Device and `AI` (✨ icon) when BYOK AI is configured; changing app language (`setLang`) resets `_voiceLangOverride` so voice recognition automatically tracks the app language by default.
    - **iOS / Android Implementation Parity & Release Handoff Matrix (100% AI-Agent Ready)**:
-     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.2.0+1`) drives Android (`flutter.versionName` / `flutter.versionCode`), iOS `Runner` & `OffGridWidgetExtension` (`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`), and the dynamic Settings footer version string.
-       - **Web Edition (`web/`)**: Remains at `v1.1.0` (`web/index.html`, `web/sw.js`); mobile-only `v1.1.1`–`v1.2.0` features (auto-connect, alerts, telemetry, Watch Passport, Observatory, Tide) are intentionally omitted from Web.
+     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.2.1+1`) drives Android (`flutter.versionName` / `flutter.versionCode`) and iOS `Runner` & `OffGridWidgetExtension` (`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`). Keep the Settings footer version string (`home_screen.dart`) synced (covered by widget tests).
+     - **`v1.2.1` Invariants (Triple-Harmonic Tide Engine, 27 Resorts, Opt-In Nearest-Coast GPS & Silky 24h Wave)**:
+       - **Longitude-Corrected Triple-Harmonic Formula (`astronomy.dart`)**: Compute local lunar transit via `baseCycles = (6.233333 + lon / 15.0) / 12.0` from the `2000-01-06 18:14 UTC` reference New Moon and synthesize `0.62 * cos(2π * m2) + 0.24 * cos(2π * s2) + 0.14 * cos(2π * k1)` (`M2=12.4206012h`, `S2=12.0h`, `K1=23.9344696h`) to reproduce real diurnal inequality. Never omit `lon` (doing so inverts global tide phases).
+       - **27 Curated Coastal Resorts (4 Regions) + 23 Coastal Watch Cities**: Keep `kTideSpots` (`TideRegion`: `asia` 9 incl. Khao Lak, `pacificIndian` 6, `europe` 6, `americas` 6), `_coastalSeaNames` (23 cities), and `_coastalLunitidalHours`, persisting manual selection under `SharedPreferences: moser_tide_spot_v1` (`null` = Auto).
+       - **Privacy-Preserving Opt-In Nearest-Coast GPS**:
+         - `AppDelegate.swift` `getCoarseLocation` checks `authorizationStatus` first and returns `nil` immediately if not already authorized (**never prompts**). When authorized, it returns a `<2h` cached fix or a single-shot `kCLLocationAccuracyThreeKilometers` `requestLocation()` with a 4s timeout, storing and transmitting zero coordinates.
+         - Dart `WidgetBridgeService.getCoarseLocationIfAuthorized()` MUST call **`_channel.invokeMapMethod<String, dynamic>('getCoarseLocation')`** (never `invokeMethod<Map<Object?, Object?>>`, which throws a cast error silently caught by `catch (_)`).
+         - `TideInfo.nearestCoastalSpot(lat:, lon:, maxDistanceKm: 250.0)` searches all 50 coastal spots (27 resorts + 23 watch cities), returning `null` inland so the UI falls back to Lunar Tidal Force %. Call `WatchViewModel.refreshAutoTideSpot()` on `init()`, `setTravelNotify()`, `setTideSpotId(null)`, and app `resumed`.
+       - **Silky C1-Continuous 24h Tide Wave (`tide_horizon.dart`)**: Render the 24h curve via quadratic midpoint smoothing (`quadraticBezierTo`) spanning `topY=8..botY=h-7`, split at the `NOW` pearl into subdued Past vs. luminous marine Future with `06/12/18` ticks. **NEVER use horizontal-tangent `cubicTo(cx, a.dy, cx, b.dy, ...)`** (creates a 48-step staircase wiggle). `_TideCurvePainter.shouldRepaint` MUST compare `locationName` and `isCoastal`.
+       - **UTC CI Test Determinism (`TZ=UTC`)**: Always build test instants with `city.nowInCity(...)` instead of plain `DateTime(...)` so `TZ=UTC flutter test` passes identically on Ubuntu CI and macOS.
+       - **Web Edition (`web/`)**: Remains at `v1.1.0` (`web/index.html`, `web/sw.js`); mobile-only `v1.1.1`–`v1.2.1` features (auto-connect, alerts, telemetry, Watch Passport, Observatory, Tide) are intentionally omitted from Web.
      - **Native Bridge (`MethodChannel('offgrid/widget')` & `MethodChannel('offgrid/voice')`) Platform Map**:
 
        | Capability / Method | Dart Guard (`widget_bridge_service.dart` / `voice_input_service.dart`) | iOS Native (`mobile/ios/Runner/`) | Android Native (`mobile/android/.../moser_offgrid_mobile/`) |
@@ -490,11 +513,12 @@ flowchart LR
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` on Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, zero stored coords) | `TravelNotify.kt` (`TravelTimezoneReceiver` listening to `ACTION_TIMEZONE_CHANGED`, zero location permissions) |
+       | `getCoarseLocation` (Auto Nearest Coast) | `_isIos` (`invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (only if already authorized: `3 km` accuracy, `<2h` cache / 4s single-shot, never prompts, zero stored coords) | Not implemented (returns `null` → city-linked or manual resort picker) |
        | `syncSnapshot` | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`OffGridSharedSnapshot` + immediate WidgetKit reload) | `MainActivity.kt` (persists Home city IANA timezone for `TravelNotify` only) |
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` only | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | Not implemented (no-op) |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |
        | BLE Handshake & Reconnect | Shared `moser_ble_service.dart` | Direct CoreBluetooth reconnect | Post-disconnect settle cooldown (`androidReconnectSettleRemaining`) + `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` |
-     - **Test Coverage**: `flutter test` **30/30 passing** (covers Android notification permission guards, Android Watch Passport share, Android reconnect settle gap, Bluetooth-off detection, and dynamic pubspec version footer).
+     - **Test Coverage**: `TZ=UTC flutter test` **41/41 passing** (covers longitude-corrected `M2+S2+K1` diurnal inequality, 27-resort catalog & GPS nearest-coast auto-select, `TZ=UTC`-safe astronomy, Android notification permission guards, Android Watch Passport share, Android reconnect settle gap, Bluetooth-off detection, and version footer checks).
 
 ---
 
