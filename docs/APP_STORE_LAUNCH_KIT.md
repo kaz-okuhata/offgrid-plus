@@ -10,8 +10,8 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 - **App Name**: `Off-Grid+`
 - **Subtitle** (max 30 chars): `Calibre D10 Watch Companion`
 - **Category**: Utilities (Secondary: Lifestyle)
-- **Promotional Text** (166/170 chars):
-  > New in v1.2.1: Longitude-corrected M2+S2+K1 lunar tides with diurnal inequality, 27 global coastal resorts (Khao Lak to Bora Bora), and zero-tracking nearest-coast GPS.
+- **Promotional Text** (164/170 chars):
+  > New in v1.2.1: Longitude-corrected M2+S2+K1 lunar tides with diurnal inequality, 27 global coastal resorts (Phuket to Bora Bora), and zero-tracking nearest-coast GPS.
 - **What's New (`whatsNew`)**:
   > Upgraded Maréographe (3D Lunar Tide):
   > • Longitude-corrected M2+S2+K1 triple-harmonic tide engine with realistic diurnal inequality (distinct morning vs. evening tide heights), 100% offline.
@@ -28,7 +28,7 @@ Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and la
 - **App Name**: `Off-Grid+`
 - **Subtitle** (30文字以内): `Calibre D10 互換時計コンパニオン`
 - **Promotional Text** (98/170 chars):
-  > v1.2.1新登場：経度補正M2+S2+K1日潮不等タイド、カオラック・沖縄・ワイキキ等世界27沿岸リゾート、座標非保存の最寄り海岸GPS自動選択＆滑らかな24h潮汐波。
+  > v1.2.1新登場：経度補正M2+S2+K1日潮不等タイド、プーケット・沖縄・ワイキキ等世界27沿岸リゾート、座標非保存の最寄り海岸GPS自動選択＆滑らかな24h潮汐波。
 - **What's New (`whatsNew`)**:
   > 3D フリップ潮汐計（Maréographe）を大幅アップデート：
   > • 経度補正・三重調和（M2+S2+K1）モデルへ刷新し、1日2回の満潮・干潮の高さが異なるリアルな日潮不等まで100%オフラインで再現。
