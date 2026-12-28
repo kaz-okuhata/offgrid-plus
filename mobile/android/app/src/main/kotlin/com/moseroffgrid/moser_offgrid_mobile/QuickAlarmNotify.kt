@@ -15,7 +15,7 @@ import androidx.core.app.NotificationCompat
 object QuickAlarmNotify {
     const val CHANNEL_ID = "offgrid_quick_alarm"
     const val NOTIFY_ID = 7415
-    const val ACTION_FIRE = "com.moseroffgrid.moser_offgrid_mobile.QUICK_ALARM_FIRE"
+    const val ACTION_FIRE = "com.offgridplus.companion.QUICK_ALARM_FIRE"
     private const val PREFS = "offgrid_quick_alarm"
     private const val KEY_TARGET_MS = "target_ms"
     private const val KEY_TITLE = "title"

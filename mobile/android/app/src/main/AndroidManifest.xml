@@ -59,7 +59,7 @@
             android:name=".QuickAlarmReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.moseroffgrid.moser_offgrid_mobile.QUICK_ALARM_FIRE" />
+                <action android:name="${applicationId}.QUICK_ALARM_FIRE" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
