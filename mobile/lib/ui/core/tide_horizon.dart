@@ -184,16 +184,17 @@ class _TideHorizonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    const padX = 14.0;
-    const topY = 10.0;
-    final botY = h - 10.0;
+    const padX = 16.0;
+    const topY = 13.0;
+    final botY = h - 13.0;
     final midY = (topY + botY) * 0.5;
     final spanX = math.max(1.0, w - padX * 2);
-    final ampY = (botY - topY) * 0.5;
+    final ampSpan = botY - topY;
+    final centerX = padX + spanX * 0.5;
 
     // Mean sea-level dashed hairline (aligns visually with Solar horizon line)
     final dashPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.14)
+      ..color = Colors.white.withValues(alpha: 0.13)
       ..strokeWidth = 1.0
       ..strokeCap = StrokeCap.round;
     var dx = 0.0;
@@ -206,101 +207,161 @@ class _TideHorizonPainter extends CustomPainter {
       dx += 7.0;
     }
 
-    final samples = tide.curve24h;
-    if (samples.length < 2) return;
+    // Whisper-soft center NOW meridian reference line
+    canvas.drawLine(
+      Offset(centerX, topY - 4),
+      Offset(centerX, botY + 4),
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.10)
+        ..strokeWidth = 1.0,
+    );
 
-    Offset samplePt(int i) {
+    final samples = tide.curve12h.length >= 3 ? tide.curve12h : tide.curve24h;
+    if (samples.length < 3) return;
+
+    final pts = List<Offset>.generate(samples.length, (i) {
       final frac = i / (samples.length - 1);
       final x = padX + spanX * frac;
-      final y = botY - samples[i] * (ampY * 2.0);
+      final y = botY - samples[i] * ampSpan;
       return Offset(x, y);
+    });
+
+    // Build a silky C1-continuous quadratic midpoint curve (zero staircase stepping)
+    Path buildSmoothRange(int startIdx, int endIdx) {
+      final p = Path()..moveTo(pts[startIdx].dx, pts[startIdx].dy);
+      for (var i = startIdx + 1; i < endIdx; i++) {
+        final mid = Offset(
+          (pts[i].dx + pts[i + 1].dx) * 0.5,
+          (pts[i].dy + pts[i + 1].dy) * 0.5,
+        );
+        p.quadraticBezierTo(pts[i].dx, pts[i].dy, mid.dx, mid.dy);
+      }
+      p.lineTo(pts[endIdx].dx, pts[endIdx].dy);
+      return p;
     }
 
-    // Build smooth cubic path across 24h tide curve
-    final wavePath = Path();
-    final fillPath = Path();
-    final p0 = samplePt(0);
-    wavePath.moveTo(p0.dx, p0.dy);
-    fillPath.moveTo(p0.dx, h);
-    fillPath.lineTo(p0.dx, p0.dy);
+    final midIdx = samples.length ~/ 2;
+    final pastWave = buildSmoothRange(0, midIdx);
+    final futureWave = buildSmoothRange(midIdx, samples.length - 1);
 
-    for (var i = 0; i < samples.length - 1; i++) {
-      final a = samplePt(i);
-      final b = samplePt(i + 1);
-      final cx = (a.dx + b.dx) * 0.5;
-      wavePath.cubicTo(cx, a.dy, cx, b.dy, b.dx, b.dy);
-      fillPath.cubicTo(cx, a.dy, cx, b.dy, b.dx, b.dy);
-    }
-    fillPath
-      ..lineTo(samplePt(samples.length - 1).dx, h)
+    // Soft fill under past (left) and luminous marine fill under upcoming (right)
+    final pastFill = Path.from(pastWave)
+      ..lineTo(pts[midIdx].dx, h)
+      ..lineTo(pts.first.dx, h)
+      ..close();
+    final futureFill = Path.from(futureWave)
+      ..lineTo(pts.last.dx, h)
+      ..lineTo(pts[midIdx].dx, h)
       ..close();
 
-    // Deep marine Fumé gradient under wave
     canvas.drawPath(
-      fillPath,
+      pastFill,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            accent.withValues(alpha: tide.isCoastal ? 0.24 : 0.12),
+            accent.withValues(alpha: tide.isCoastal ? 0.08 : 0.05),
             accent.withValues(alpha: 0.0),
           ],
-        ).createShader(Rect.fromLTRB(padX, topY, w - padX, h)),
+        ).createShader(Rect.fromLTRB(padX, topY, centerX, h)),
+    );
+    canvas.drawPath(
+      futureFill,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            accent.withValues(alpha: tide.isCoastal ? 0.28 : 0.14),
+            accent.withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromLTRB(centerX, topY, w - padX, h)),
     );
 
-    // Subtle ambient glow + crisp wave stroke
+    // Past wave stroke (calm, subdued)
     canvas.drawPath(
-      wavePath,
+      pastWave,
       Paint()
-        ..color = accent.withValues(alpha: 0.24)
-        ..strokeWidth = 6.0
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.34 : 0.24)
+        ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
+
+    // Upcoming wave glow + crisp luminous stroke
+    canvas.drawPath(
+      futureWave,
+      Paint()
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.24 : 0.12)
+        ..strokeWidth = 6.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
     );
     canvas.drawPath(
-      wavePath,
+      futureWave,
       Paint()
-        ..color = accent.withValues(alpha: tide.isCoastal ? 0.92 : 0.55)
-        ..strokeWidth = 2.4
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.96 : 0.62)
+        ..strokeWidth = 2.6
         ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
     );
 
-    // Mark local peaks & troughs with subtle watchmaker dots
-    for (var i = 1; i < samples.length - 1; i++) {
-      final isPeak = samples[i] > samples[i - 1] && samples[i] >= samples[i + 1];
-      final isTrough = samples[i] < samples[i - 1] && samples[i] <= samples[i + 1];
-      if (isPeak || isTrough) {
-        final pt = samplePt(i);
+    // Mark the single High (H) and Low (L) turning points within the 12h window
+    if (tide.isCoastal) {
+      for (var i = 3; i < samples.length - 3; i++) {
+        final isPeak = samples[i] > samples[i - 1] && samples[i] >= samples[i + 1];
+        final isTrough = samples[i] < samples[i - 1] && samples[i] <= samples[i + 1];
+        if (!isPeak && !isTrough) continue;
+        final pt = pts[i];
+        if ((pt.dx - centerX).abs() < 22.0) continue;
+        final isFuture = i >= midIdx;
         canvas.drawCircle(
           pt,
           2.6,
-          Paint()..color = isPeak ? MoserPalette.text.withValues(alpha: 0.85) : accent.withValues(alpha: 0.65),
+          Paint()
+            ..color = isPeak
+                ? MoserPalette.text.withValues(alpha: isFuture ? 0.90 : 0.42)
+                : accent.withValues(alpha: isFuture ? 0.85 : 0.42),
         );
+        final tp = TextPainter(
+          text: TextSpan(
+            text: isPeak ? 'H' : 'L',
+            style: TextStyle(
+              fontSize: 8.0,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.4,
+              color: (isPeak ? MoserPalette.text : accent)
+                  .withValues(alpha: isFuture ? 0.80 : 0.36),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final labelY = isPeak ? math.max(0.0, pt.dy - 12.5) : math.min(h - tp.height, pt.dy + 4.0);
+        tp.paint(canvas, Offset(pt.dx - tp.width * 0.5, labelY));
       }
     }
 
-    // Current-time luminous marine pearl on the wave
-    final curX = padX + spanX * tide.currentDayProgress;
-    final curY = botY - tide.normalizedLevel * (ampY * 2.0);
-    final curPt = Offset(curX, curY);
-
+    // Center NOW luminous marine pearl on the wave
+    final curPt = pts[midIdx];
     canvas.drawCircle(
       curPt,
       16.0,
       Paint()
         ..shader = RadialGradient(
-          colors: [accent.withValues(alpha: 0.54), accent.withValues(alpha: 0.0)],
+          colors: [accent.withValues(alpha: 0.56), accent.withValues(alpha: 0.0)],
         ).createShader(Rect.fromCircle(center: curPt, radius: 16.0)),
     );
-    canvas.drawCircle(curPt, 5.5, Paint()..color = MoserPalette.text);
+    canvas.drawCircle(curPt, 5.2, Paint()..color = MoserPalette.text);
     canvas.drawCircle(
       curPt,
-      5.5,
+      5.2,
       Paint()
         ..color = accent
-        ..strokeWidth = 1.6
+        ..strokeWidth = 1.8
         ..style = PaintingStyle.stroke,
     );
   }

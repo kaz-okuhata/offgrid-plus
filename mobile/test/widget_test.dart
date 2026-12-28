@@ -1188,6 +1188,8 @@ void main() {
     expect(fullMoonCoastal.cycleKind, TideCycleKind.spring);
     expect(fullMoonCoastal.tidalForcePercent, greaterThanOrEqualTo(95));
     expect(fullMoonCoastal.curve24h.length, 49);
+    expect(fullMoonCoastal.curve12h.length, 73);
+    expect(fullMoonCoastal.curve12h[36], closeTo(fullMoonCoastal.normalizedLevel, 0.001));
     expect(fullMoonCoastal.nextHighText, matches(RegExp(r'^\d{2}:\d{2}$')));
     expect(fullMoonCoastal.nextLowText, matches(RegExp(r'^\d{2}:\d{2}$')));
 

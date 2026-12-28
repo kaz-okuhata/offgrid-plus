@@ -525,6 +525,7 @@ class TideInfo {
     required this.nextHighText,
     required this.nextLowText,
     required this.curve24h,
+    required this.curve12h,
     required this.currentDayProgress,
     required this.moonPhase,
     required this.tidalForcePercent,
@@ -540,6 +541,7 @@ class TideInfo {
   final String nextHighText;
   final String nextLowText;
   final List<double> curve24h; // 49 samples across 00:00..24:00 local time (0..1)
+  final List<double> curve12h; // 73 samples across now-6h..now+6h (every 10 min, center index 36 = now)
   final double currentDayProgress; // 0.0..1.0 within local day
   final double moonPhase;
   final int tidalForcePercent; // 45..100% relative lunar-solar gravitational pull
@@ -1036,6 +1038,15 @@ class TideInfo {
     );
     final curve = rawSamples.map((v) => ((v + 1.0) * 0.5).clamp(0.0, 1.0)).toList();
 
+    // 73 samples across a centered 12-hour window (now - 6h .. now + 6h, every 10 min)
+    // showing one calm, single-cycle horological wave with `now` at center index 36.
+    const sampleCount12h = 73;
+    final start12hEpoch = nowEpoch - 6.0 * 3600.0;
+    final curve12h = List<double>.generate(
+      sampleCount12h,
+      (i) => ((evalRaw(start12hEpoch + i * 600.0) + 1.0) * 0.5).clamp(0.0, 1.0),
+    );
+
     final nowRaw = evalRaw(nowEpoch);
     final soonRaw = evalRaw(nowEpoch + 600.0);
     final isRising = soonRaw >= nowRaw;
@@ -1072,6 +1083,7 @@ class TideInfo {
       nextHighText: nextHigh,
       nextLowText: nextLow,
       curve24h: curve,
+      curve12h: curve12h,
       currentDayProgress: (curMin / 1440.0).clamp(0.0, 1.0),
       moonPhase: moonPhase,
       tidalForcePercent: forcePct,
