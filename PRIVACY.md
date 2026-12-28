@@ -28,9 +28,10 @@ All settings are stored strictly on your device:
 - By default, Off-Grid+ operates **100% offline** using its built-in local parser.
 - If you voluntarily configure an AI provider (**OpenAI**, **Google Gemini**, **Anthropic Claude**, or a **Custom** endpoint) with your own API key in Settings, only the command text you submit (along with current time and active city name) is sent directly from your device to your chosen AI provider to parse watch commands. Each provider's own privacy policy applies to those requests.
 
-### 5. Optional In-App Tip Jar (App Store / Google Play)
+### 5. Optional In-App Tip Jar (iOS App Store Only)
 - All features of Off-Grid+ are 100% free with no ads or subscriptions.
-- If you choose to send an optional tip on iOS or Android, payment processing is handled entirely by Apple through the App Store (StoreKit) or by Google through Google Play Billing. The developer never receives your payment details, billing address, Apple ID, or Google account.
+- If you choose to send an optional tip on **iOS**, payment processing is handled entirely by Apple through the App Store (StoreKit 2). The developer never receives your payment details, billing address, or Apple ID.
+- The **Android** and **Web** editions contain no in-app billing SDK and are 100% non-monetized (optional community support is available externally via GitHub Sponsors).
 
 ### 6. Unofficial Disclaimer
 Off-Grid+ is an independent personal project and is not affiliated with, endorsed by, or sponsored by any watch manufacturer. Provided "AS IS" under the [AGPL-3.0 License](./LICENSE) (commercial dual-licensing available upon inquiry).
@@ -63,9 +64,10 @@ For questions or issues, please open an issue on the GitHub repository:
 - 初期状態では **100% オフライン**（端末内ローカルパーサー）で動作します。
 - ユーザーが設定画面で任意に AI プロバイダー（**OpenAI** / **Google Gemini** / **Anthropic Claude** / **Custom**）とご自身の API キーを設定した場合に限り、入力した指示テキスト（および現在時刻・アクティブ都市名）が端末から選択した AI プロバイダーへ直接送信されます。この通信には各 AI プロバイダーのプライバシーポリシーが適用されます。
 
-### 5. 任意のアプリ内 Tip Jar（App Store / Google Play 決済）について
+### 5. 任意のアプリ内 Tip Jar（iOS App Store のみ）
 - Off-Grid+ の全機能は完全無料・広告なし・サブスクリプションなしで利用できます。
-- iOS または Android アプリ内で任意のチップ（Tip Jar）を贈る場合、決済処理はすべて Apple（App Store / StoreKit）または Google（Google Play のアプリ内課金）によって行われます。クレジットカード情報・請求先住所・Apple ID・Google アカウントなどの決済情報が開発者へ送信されることはありません。
+- **iOS** アプリ内で任意のチップ（Tip Jar）を贈る場合、決済処理はすべて Apple（App Store / StoreKit 2）によって行われます。クレジットカード情報・請求先住所・Apple ID などの決済情報が開発者へ送信されることはありません。
+- **Android 版**および **Web 版**はアプリ内課金 SDK を一切搭載しない完全非課金版です（任意のご支援は GitHub Sponsors から可能です）。
 
 ### 6. 非公式アプリに関する免責事項
 本アプリは個人開発の非公式ソフトウェアであり、いかなる時計メーカーとも関係ありません。[AGPL-3.0 License](./LICENSE) に基づき無保証（AS IS）・自己責任にて提供されます（商用ライセンスは別途ご相談ください）。

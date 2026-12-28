@@ -377,7 +377,7 @@ flowchart LR
 | `mobile/lib/data/services/moser_ble_service.dart` | `flutter_blue_plus` ドライバ（`BluetoothAdapterState.on` 待機、`systemDevices` 確認、名前/Manufacturer ID `0x61C2`/Service UUID 3重マッチ、再接続時 Char バインド保証、正秒境界 RTC 同期、`0x180A` 端末情報読み取り） |
 | `mobile/lib/data/services/ai_watch_parser_service.dart` | BYOK マルチプロバイダー AI パーサー（OpenAI / Gemini / Claude / Custom、`AiModelOption` プルダウン定義、`temperature` 非送信） |
 | `mobile/lib/data/services/voice_input_service.dart` | 依存ゼロのネイティブ音声認識ブリッジ（`MethodChannel('moser/voice')`、`onPartial` リアルタイム文字起こし＋`onLevel` 音量 RMS 配信） |
-| `mobile/lib/data/services/tip_jar_service.dart` | 依存ゼロの消耗型 Tip Jar ブリッジ（`MethodChannel('offgrid/tipjar')`、iOS StoreKit 2 / Android Play Billing、USD `$2.99` / `$7.99` / `$14.99` 基準） |
+| `mobile/lib/data/services/tip_jar_service.dart` | 依存ゼロの消耗型 Tip Jar ブリッジ（`MethodChannel('offgrid/tipjar')`、iOS StoreKit 2 専用、USD `$2.99` / `$7.99` / `$14.99` 基準。Android は完全非課金） |
 | `mobile/lib/data/services/local_prefs_service.dart` | `SharedPreferences`（設定・履歴・1回だけアラーム自動OFFメタ）＋ `flutter_secure_storage: ^11.2.0`（Keychain/Keystore 暗号化 API キー保存） |
 | `mobile/lib/ui/features/home/view_models/watch_view_model.dart` | 全状態管理（未接続時自動接続＋全状態ハイドレーション、即時反映トグル＋失敗時ロールバック、1回だけ Alarm 2 次回接続自動 OFF、音声・AI 履歴） |
 | `mobile/lib/ui/features/home/views/home_screen.dart` | 5タブ画面本体（`PageView.builder` 左右スワイプ＋タブタップ即時 `jumpToPage`、各タブ独立 `ScrollController`、カスタムダークグラス・モーザートグル、ロック表示/編集モードの API キー & `m1_user_id`、手動時刻同期は設定タブへ集約） |
@@ -398,8 +398,7 @@ flowchart LR
 | `mobile/ios/Runner/SceneDelegate.swift` | **(`v1.1.0`)** Deep Link（`offgridplus://`）受信、フォアグラウンド復帰時の期限切れ Live Activity 清掃、`sceneWillResignActive` での遅延ウィジェット同期フラッシュ |
 | `mobile/ios/Runner/AppDelegate.swift` | iOS `SFSpeechRecognizer` + `AVAudioEngine` リアルタイム RMS 計測、StoreKit 2 消耗型 Tip Jar（`offgrid/tipjar`）、**WidgetKit 省予算同期＆ActivityKit 制御（`offgrid/widget`）** ネイティブ実装 |
 | `mobile/ios/Runner/OffGridTipJar.storekit` | Xcode ローカル課金テスト用 StoreKit Configuration（USD `$2.99` / `$7.99` / `$14.99`） |
-| `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer` による `moser/voice` 実装。認識はアプリ内で行い、途中経過と音量を `onPartial` / `onLevel` で返す。Watch Passport の PNG は `FileProvider` 経由でシステムの共有シートへ渡す。Tip Jar は `offgrid/tipjar` |
-| `mobile/android/app/src/main/kotlin/.../TipJarBilling.kt` | Google Play Billing の消耗型 Tip Jar（`offgrid_tip_coffee` / `offgrid_tip_lunch` / `offgrid_tip_patron`）。購入後に consume して再購入できるようにする |
+| `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer`（`VoiceInput.kt`）、正確アラーム（`QuickAlarmNotify.kt`）、タイムゾーン変更通知（`TravelNotify.kt`）、Watch Passport PNG 共有（`FileProvider`）。Google Play Non-Trader プライバシー保護のため完全非課金（Billing SDK 非搭載） |
 | `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.1` 拡張)** 色温度グラデーション太陽弧・Blue Hour・太陽高度/方位角、シルク品質 C1 連続 24 時間 `M2+S2+K1` 潮汐波（Past/Future スプリット・`06/12/18` 目盛り・スポットピル＆GPS バッジ）、24 時間ホロジカル・タイムスクラバー（Sweet Spot ハイライト＋稼働都市カウンター） |
 | `mobile/test/widget_test.dart` | プロトコル・BYOK AI・6言語・`#XXXX` 抽出・Deep Link・`:00`秒＆RTCズレ補正・四捨五入・天文計算（`TZ=UTC` 独立）・端末タイムゾーン初期都市・自動時刻同期（±2秒以上）・テーマ連動＆ライブカウントダウン・Watch Passport・Smart Auto-Connect・Golden/Blue Hour・Sweet Spot・経度補正 `M2+S2+K1` 日潮不等・27 リゾート＆最寄り海岸 GPS 自動選択・3D フリップ・デモモード回帰テスト（**全41テスト**） |
 | `mobile/ios/Flutter/Debug.xcconfig` / `Release.xcconfig` | `TARGETED_DEVICE_FAMILY = 1`・デフォルト Bundle ID 設定＋`#include? "LocalSigning.xcconfig"`（個人署名は `.gitignore` 済みローカルファイルへ完全分離） |
@@ -640,7 +639,7 @@ Off-Grid+ は**全機能完全無料・広告なし・サブスクリプショ�
   - `offgrid_tip_coffee` — `$2.99 USD`（Coffee）
   - `offgrid_tip_lunch` — `$7.99 USD`（Lunch）
   - `offgrid_tip_patron` — `$14.99 USD`（Watchmaker Patron）
-- **Android アプリ内（Google Play Billing 消耗型）**：同じ 3 つの Product ID を Play Console の one-time product として登録します。価格が取れたときだけ設定画面に Tip Jar を出します。アプリ内に外部決済リンクは置きません。
+- **Android 版**：Google Play Non-Trader プライバシー保護のため、アプリ内課金（Google Play Billing）を一切搭載しない **100% 完全非課金版** として提供しています。
 - **GitHub / LP**：[`.github/FUNDING.yml`](./.github/FUNDING.yml) および [docs/index.html](./docs/index.html) にて GitHub Sponsors（および任意の Buy Me a Coffee / Ko-fi）へ対応。
 
 ---

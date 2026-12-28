@@ -359,7 +359,7 @@ flowchart LR
 | `mobile/lib/data/services/moser_ble_service.dart` | `flutter_blue_plus` driver (awaits `BluetoothAdapterState.on`, checks `systemDevices`, 3-way scan matching, reconnect char binding guard, whole-second boundary RTC sync, `0x180A` device info reader) |
 | `mobile/lib/data/services/ai_watch_parser_service.dart` | BYOK Multi-Provider AI parser (OpenAI / Gemini / Claude / Custom, curated `AiModelOption` dropdowns, omits `temperature`) |
 | `mobile/lib/data/services/voice_input_service.dart` | Zero-dependency native voice bridge (`MethodChannel('moser/voice')`, live `onPartial` + `onLevel` RMS callbacks) |
-| `mobile/lib/data/services/tip_jar_service.dart` | Zero-dependency consumable Tip Jar bridge (`MethodChannel('offgrid/tipjar')`, iOS StoreKit 2 / Android Play Billing, USD `$2.99` / `$7.99` / `$14.99`) |
+| `mobile/lib/data/services/tip_jar_service.dart` | Zero-dependency consumable Tip Jar bridge (`MethodChannel('offgrid/tipjar')`, iOS StoreKit 2 only, USD `$2.99` / `$7.99` / `$14.99`; Android stays 100% non-monetized) |
 | `mobile/lib/data/services/local_prefs_service.dart` | `SharedPreferences` + `flutter_secure_storage: ^11.2.0` (Keychain/Keystore encrypted API key storage) |
 | `mobile/lib/ui/features/home/view_models/watch_view_model.dart` | Full state management (auto-connect full hydration, optimistic toggle with error rollback, expired one-shot Alarm 2 auto-OFF, voice & AI history) |
 | `mobile/lib/ui/features/home/views/home_screen.dart` | 5-tab UI (`PageView.builder` horizontal swipe + instant `jumpToPage` tap switching, per-tab `ScrollController`s, custom dark-glass Moser toggle, locked view/edit API key & `m1_user_id`, manual Sync Time consolidated into Settings) |
@@ -560,7 +560,7 @@ Off-Grid+ is **100% free, ad-free, and subscription-free** donationware:
   - `offgrid_tip_coffee` — `$2.99 USD` (Coffee)
   - `offgrid_tip_lunch` — `$7.99 USD` (Lunch)
   - `offgrid_tip_patron` — `$14.99 USD` (Watchmaker Patron)
-- **Android In-App Tip Jar (Google Play Billing consumable)**: Register the same 3 Product IDs as one-time products in Play Console. Settings shows the Tip Jar only after store prices load. The app does not include external payment links.
+- **Android Edition**: 100% non-monetized with zero Google Play Billing SDK to preserve Non-Trader developer privacy.
 - **GitHub & Landing Page**: Configured via [`.github/FUNDING.yml`](./.github/FUNDING.yml) and [docs/index.html](./docs/index.html) for GitHub Sponsors (and optional Buy Me a Coffee / Ko-fi).
 
 ---
