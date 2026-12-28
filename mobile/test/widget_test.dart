@@ -1068,9 +1068,13 @@ void main() {
   });
 
   test('AstronomyInfo computes morning/evening Golden Hour windows and solar phases', () {
+    final tokyo = kCityByIndex[31]!; // Asia/Tokyo (UTC+9)
+    DateTime tokyoAt(int hour, int minute) =>
+        tokyo.nowInCity(baseUtc: DateTime.utc(2026, 12, 26, hour, minute).subtract(const Duration(hours: 9)));
+
     final base = AstronomyInfo.compute(
-      cityName: 'TOKYO',
-      cityLocalTime: DateTime(2026, 12, 26, 12, 0),
+      cityName: tokyo.name,
+      cityLocalTime: tokyoAt(12, 0),
     );
     expect(base.solarPhase, SolarPhaseKind.day);
     expect(base.sunriseMinutes, isNotNull);
@@ -1082,30 +1086,30 @@ void main() {
 
     final riseMin = base.sunriseMinutes!.round() + 15;
     final morning = AstronomyInfo.compute(
-      cityName: 'TOKYO',
-      cityLocalTime: DateTime(2026, 12, 26, riseMin ~/ 60, riseMin % 60),
+      cityName: tokyo.name,
+      cityLocalTime: tokyoAt(riseMin ~/ 60, riseMin % 60),
     );
     expect(morning.solarPhase, SolarPhaseKind.goldenMorning);
 
     final setMin = base.sunsetMinutes!.round() - 15;
     final evening = AstronomyInfo.compute(
-      cityName: 'TOKYO',
-      cityLocalTime: DateTime(2026, 12, 26, setMin ~/ 60, setMin % 60),
+      cityName: tokyo.name,
+      cityLocalTime: tokyoAt(setMin ~/ 60, setMin % 60),
     );
     expect(evening.solarPhase, SolarPhaseKind.goldenEvening);
     expect(evening.minutesUntilNextGoldenHour, 0);
 
     final blueEveMin = base.sunsetMinutes!.round() + 10;
     final blueEve = AstronomyInfo.compute(
-      cityName: 'TOKYO',
-      cityLocalTime: DateTime(2026, 12, 26, blueEveMin ~/ 60, blueEveMin % 60),
+      cityName: tokyo.name,
+      cityLocalTime: tokyoAt(blueEveMin ~/ 60, blueEveMin % 60),
     );
     expect(blueEve.solarPhase, SolarPhaseKind.blueEvening);
     expect(blueEve.blueEveningRangeText, isNotNull);
 
     final night = AstronomyInfo.compute(
-      cityName: 'TOKYO',
-      cityLocalTime: DateTime(2026, 12, 26, 22, 0),
+      cityName: tokyo.name,
+      cityLocalTime: tokyoAt(22, 0),
     );
     expect(night.solarPhase, SolarPhaseKind.night);
     expect(base.minutesUntilNextGoldenHour, greaterThan(0));
