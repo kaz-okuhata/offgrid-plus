@@ -487,23 +487,30 @@ class WorldTimeSweetSpot {
   }
 }
 
-/// Curated offline coastal/resort tide station override (independent of the watch's 37-city firmware list).
+/// Regional grouping for the Tide Location / Coastal Resort picker.
+enum TideRegion { asia, pacificIndian, europe, americas }
+
+/// Curated offline coastal/resort tide station (independent of the watch's 37-city firmware list).
 class TideSpot {
   const TideSpot({
     required this.id,
     required this.name,
     required this.seaName,
+    required this.lat,
     required this.lon,
     required this.lunitidalHours,
     required this.tzName,
+    required this.region,
   });
 
   final String id;
   final String name;
   final String seaName;
+  final double lat;
   final double lon;
   final double lunitidalHours;
   final String tzName;
+  final TideRegion region;
 }
 
 /// Offline astronomical lunar tide model (M2 principal lunar + S2 principal solar harmonics)
@@ -540,104 +547,285 @@ class TideInfo {
   final String? seaLabel; // e.g. 'Andaman Sea', 'Gulf of Thailand', 'Tokyo Bay' (null if inland)
   final bool isCustomSpot;
 
-  /// Curated seaside & resort destinations not present in the 37-city Calibre D10 list.
-  /// Calibrated against published harmonic tide tables using exact coastal longitudes.
+  /// 27 curated seaside & resort destinations grouped by region, calibrated against
+  /// published harmonic tide tables using exact coastal coordinates.
   static const List<TideSpot> resortSpots = [
+    // Asia & Japan
+    TideSpot(
+      id: 'khao_lak',
+      name: 'KHAO LAK',
+      seaName: 'Andaman Sea',
+      lat: 8.6476,
+      lon: 98.2484,
+      lunitidalHours: 10.40,
+      tzName: 'Asia/Bangkok',
+      region: TideRegion.asia,
+    ),
     TideSpot(
       id: 'phuket',
       name: 'PHUKET',
       seaName: 'Andaman Sea',
+      lat: 7.8804,
       lon: 98.3923,
       lunitidalHours: 11.20,
       tzName: 'Asia/Bangkok',
+      region: TideRegion.asia,
+    ),
+    TideSpot(
+      id: 'koh_samui',
+      name: 'KOH SAMUI',
+      seaName: 'Gulf of Thailand',
+      lat: 9.5120,
+      lon: 100.0136,
+      lunitidalHours: 11.10,
+      tzName: 'Asia/Bangkok',
+      region: TideRegion.asia,
     ),
     TideSpot(
       id: 'bali',
       name: 'BALI',
       seaName: 'Indian Ocean',
+      lat: -8.7482,
       lon: 115.2126,
       lunitidalHours: 10.80,
       tzName: 'Asia/Makassar',
+      region: TideRegion.asia,
+    ),
+    TideSpot(
+      id: 'da_nang',
+      name: 'DA NANG',
+      seaName: 'South China Sea',
+      lat: 16.0544,
+      lon: 108.2022,
+      lunitidalHours: 6.30,
+      tzName: 'Asia/Ho_Chi_Minh',
+      region: TideRegion.asia,
+    ),
+    TideSpot(
+      id: 'cebu',
+      name: 'CEBU / BORACAY',
+      seaName: 'Bohol & Sulu Sea',
+      lat: 10.3157,
+      lon: 123.8854,
+      lunitidalHours: 12.40,
+      tzName: 'Asia/Manila',
+      region: TideRegion.asia,
     ),
     TideSpot(
       id: 'okinawa',
       name: 'OKINAWA',
       seaName: 'East China Sea',
+      lat: 26.2124,
       lon: 127.6792,
       lunitidalHours: 8.05,
       tzName: 'Asia/Tokyo',
+      region: TideRegion.asia,
     ),
     TideSpot(
       id: 'shonan',
       name: 'SHONAN',
       seaName: 'Sagami Bay',
+      lat: 35.3000,
       lon: 139.4800,
       lunitidalHours: 5.15,
       tzName: 'Asia/Tokyo',
+      region: TideRegion.asia,
     ),
+    TideSpot(
+      id: 'guam',
+      name: 'GUAM',
+      seaName: 'Philippine Sea',
+      lat: 13.4443,
+      lon: 144.7937,
+      lunitidalHours: 9.35,
+      tzName: 'Pacific/Guam',
+      region: TideRegion.asia,
+    ),
+
+    // Pacific & Indian Ocean
     TideSpot(
       id: 'waikiki',
       name: 'WAIKIKI',
       seaName: 'Pacific Ocean',
+      lat: 21.2793,
       lon: -157.8300,
       lunitidalHours: 4.20,
       tzName: 'Pacific/Honolulu',
+      region: TideRegion.pacificIndian,
     ),
     TideSpot(
-      id: 'maldives',
-      name: 'MALDIVES',
-      seaName: 'Indian Ocean',
-      lon: 73.5093,
-      lunitidalHours: 1.35,
-      tzName: 'Indian/Maldives',
+      id: 'bora_bora',
+      name: 'BORA BORA',
+      seaName: 'South Pacific',
+      lat: -16.5004,
+      lon: -151.7415,
+      lunitidalHours: 12.10,
+      tzName: 'Pacific/Tahiti',
+      region: TideRegion.pacificIndian,
+    ),
+    TideSpot(
+      id: 'fiji',
+      name: 'FIJI',
+      seaName: 'South Pacific',
+      lat: -17.7765,
+      lon: 177.4167,
+      lunitidalHours: 7.35,
+      tzName: 'Pacific/Fiji',
+      region: TideRegion.pacificIndian,
     ),
     TideSpot(
       id: 'gold_coast',
       name: 'GOLD COAST',
       seaName: 'Coral Sea',
+      lat: -28.0167,
       lon: 153.4296,
       lunitidalHours: 2.15,
       tzName: 'Australia/Brisbane',
+      region: TideRegion.pacificIndian,
     ),
+    TideSpot(
+      id: 'maldives',
+      name: 'MALDIVES',
+      seaName: 'Indian Ocean',
+      lat: 4.1755,
+      lon: 73.5093,
+      lunitidalHours: 1.35,
+      tzName: 'Indian/Maldives',
+      region: TideRegion.pacificIndian,
+    ),
+    TideSpot(
+      id: 'seychelles',
+      name: 'SEYCHELLES',
+      seaName: 'Indian Ocean',
+      lat: -4.6796,
+      lon: 55.4513,
+      lunitidalHours: 5.90,
+      tzName: 'Indian/Mahe',
+      region: TideRegion.pacificIndian,
+    ),
+
+    // Europe
     TideSpot(
       id: 'nice',
       name: 'NICE',
       seaName: "Côte d'Azur",
+      lat: 43.7102,
       lon: 7.2620,
       lunitidalHours: 8.50,
       tzName: 'Europe/Paris',
+      region: TideRegion.europe,
     ),
     TideSpot(
       id: 'amalfi',
       name: 'AMALFI',
       seaName: 'Tyrrhenian Sea',
+      lat: 40.6340,
       lon: 14.6027,
       lunitidalHours: 8.85,
       tzName: 'Europe/Rome',
+      region: TideRegion.europe,
+    ),
+    TideSpot(
+      id: 'ibiza',
+      name: 'IBIZA',
+      seaName: 'Balearic Sea',
+      lat: 38.9067,
+      lon: 1.4206,
+      lunitidalHours: 8.70,
+      tzName: 'Europe/Madrid',
+      region: TideRegion.europe,
+    ),
+    TideSpot(
+      id: 'santorini',
+      name: 'SANTORINI',
+      seaName: 'Aegean Sea',
+      lat: 36.3932,
+      lon: 25.4615,
+      lunitidalHours: 1.25,
+      tzName: 'Europe/Athens',
+      region: TideRegion.europe,
     ),
     TideSpot(
       id: 'biarritz',
       name: 'BIARRITZ',
       seaName: 'Bay of Biscay',
+      lat: 43.4832,
       lon: -1.5586,
       lunitidalHours: 3.90,
       tzName: 'Europe/Paris',
+      region: TideRegion.europe,
     ),
+    TideSpot(
+      id: 'algarve',
+      name: 'ALGARVE',
+      seaName: 'Atlantic Ocean',
+      lat: 37.1028,
+      lon: -8.6742,
+      lunitidalHours: 2.45,
+      tzName: 'Europe/Lisbon',
+      region: TideRegion.europe,
+    ),
+
+    // Americas & Caribbean
     TideSpot(
       id: 'miami',
       name: 'MIAMI BEACH',
       seaName: 'Atlantic Ocean',
+      lat: 25.7907,
       lon: -80.1300,
       lunitidalHours: 8.65,
       tzName: 'America/New_York',
+      region: TideRegion.americas,
+    ),
+    TideSpot(
+      id: 'bahamas',
+      name: 'BAHAMAS',
+      seaName: 'Nassau · Atlantic',
+      lat: 25.0443,
+      lon: -77.3554,
+      lunitidalHours: 8.30,
+      tzName: 'America/Nassau',
+      region: TideRegion.americas,
+    ),
+    TideSpot(
+      id: 'st_barts',
+      name: 'ST. BARTS',
+      seaName: 'Caribbean Sea',
+      lat: 17.9000,
+      lon: -62.8333,
+      lunitidalHours: 6.05,
+      tzName: 'America/St_Barthelemy',
+      region: TideRegion.americas,
+    ),
+    TideSpot(
+      id: 'cancun',
+      name: 'CANCÚN',
+      seaName: 'Caribbean Sea',
+      lat: 21.1619,
+      lon: -86.8515,
+      lunitidalHours: 10.20,
+      tzName: 'America/Cancun',
+      region: TideRegion.americas,
+    ),
+    TideSpot(
+      id: 'cabo',
+      name: 'CABO SAN LUCAS',
+      seaName: 'Sea of Cortez',
+      lat: 22.8905,
+      lon: -109.9167,
+      lunitidalHours: 8.05,
+      tzName: 'America/Mazatlan',
+      region: TideRegion.americas,
     ),
     TideSpot(
       id: 'malibu',
       name: 'MALIBU',
       seaName: 'Pacific Ocean',
+      lat: 34.0259,
       lon: -118.6919,
       lunitidalHours: 9.45,
       tzName: 'America/Los_Angeles',
+      region: TideRegion.americas,
     ),
   ];
 
@@ -647,6 +835,89 @@ class TideInfo {
       if (s.id == id) return s;
     }
     return null;
+  }
+
+  static List<TideSpot> spotsForRegion(TideRegion region) =>
+      resortSpots.where((s) => s.region == region).toList(growable: false);
+
+  static const Map<String, String> _coastalCityTimezones = {
+    'HAWAII': 'Pacific/Honolulu',
+    'ANCHORAGE': 'America/Anchorage',
+    'LOS ANGELES': 'America/Los_Angeles',
+    'NEW YORK': 'America/New_York',
+    'SAO PAULO': 'America/Sao_Paulo',
+    'S. GEORGIA': 'Atlantic/South_Georgia',
+    'AZORES': 'Atlantic/Azores',
+    'LONDON': 'Europe/London',
+    'CAIRO': 'Africa/Cairo',
+    'ISTANBUL': 'Europe/Istanbul',
+    'DUBAI': 'Asia/Dubai',
+    'KARACHI': 'Asia/Karachi',
+    'DHAKA': 'Asia/Dhaka',
+    'BANGKOK': 'Asia/Bangkok',
+    'SINGAPORE': 'Asia/Singapore',
+    'HONG KONG': 'Asia/Hong_Kong',
+    'TAIPEI': 'Asia/Taipei',
+    'TOKYO': 'Asia/Tokyo',
+    'SEOUL': 'Asia/Seoul',
+    'SYDNEY': 'Australia/Sydney',
+    'NOUMEA': 'Pacific/Noumea',
+    'AUCKLAND': 'Pacific/Auckland',
+    'APIA': 'Pacific/Apia',
+  };
+
+  /// Finds the nearest coastal station (across all 26 curated resorts AND 23 coastal watch cities)
+  /// within [maxDistanceKm] of an in-memory coarse coordinate. Returns `null` when inland.
+  static TideSpot? nearestCoastalSpot({
+    required double lat,
+    required double lon,
+    double maxDistanceKm = 250.0,
+  }) {
+    double distKm(double lat2, double lon2) {
+      const r = 6371.0;
+      final dLat = (lat2 - lat) * math.pi / 180.0;
+      final dLon = (lon2 - lon) * math.pi / 180.0;
+      final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+          math.cos(lat * math.pi / 180.0) *
+              math.cos(lat2 * math.pi / 180.0) *
+              math.sin(dLon / 2) *
+              math.sin(dLon / 2);
+      return r * 2.0 * math.atan2(math.sqrt(a), math.sqrt((1.0 - a).clamp(0.0, 1.0)));
+    }
+
+    TideSpot? best;
+    double bestDist = maxDistanceKm;
+
+    for (final s in resortSpots) {
+      final d = distKm(s.lat, s.lon);
+      if (d <= bestDist) {
+        bestDist = d;
+        best = s;
+      }
+    }
+
+    for (final entry in _coastalLunitidalHours.entries) {
+      final coords = AstronomyInfo._cityCoords[entry.key];
+      final sea = _coastalSeaNames[entry.key];
+      final tzName = _coastalCityTimezones[entry.key];
+      if (coords == null || sea == null || tzName == null) continue;
+      final d = distKm(coords.lat, coords.lon);
+      if (d <= bestDist) {
+        bestDist = d;
+        best = TideSpot(
+          id: 'city_${entry.key.toLowerCase().replaceAll(' ', '_')}',
+          name: entry.key,
+          seaName: sea,
+          lat: coords.lat,
+          lon: coords.lon,
+          lunitidalHours: entry.value,
+          tzName: tzName,
+          region: TideRegion.asia,
+        );
+      }
+    }
+
+    return best;
   }
 
   // Reference lunitidal interval (hours after local lunar meridian transit) for coastal Moser cities.

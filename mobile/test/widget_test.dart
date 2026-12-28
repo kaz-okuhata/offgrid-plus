@@ -1295,4 +1295,55 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('moser_tide_spot_v1'), 'phuket');
   });
+
+  test('TideInfo.nearestCoastalSpot matches Khao Lak, Phuket, Tokyo and returns null inland', () {
+    // 27 resorts across all 4 regions
+    expect(TideInfo.resortSpots.length, 27);
+    for (final r in TideRegion.values) {
+      expect(TideInfo.spotsForRegion(r), isNotEmpty);
+    }
+    expect(TideInfo.nearestCoastalSpot(lat: 8.65, lon: 98.25)?.id, 'khao_lak');
+    expect(TideInfo.nearestCoastalSpot(lat: 7.88, lon: 98.39)?.id, 'phuket');
+    expect(TideInfo.nearestCoastalSpot(lat: 35.68, lon: 139.65)?.name, 'TOKYO');
+    expect(TideInfo.nearestCoastalSpot(lat: 47.70, lon: 8.64), isNull); // Schaffhausen (inland)
+  });
+
+  testWidgets('Auto Tide Spot selects nearest coast (Khao Lak) when iOS coarse location is authorized', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    var coarseCalled = 0;
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'getCoarseLocation') {
+          coarseCalled++;
+          return {'lat': 8.65, 'lon': 98.25}; // Khao Lak, Thailand
+        }
+        return null;
+      },
+    );
+    try {
+      SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+      await tester.pumpWidget(const MoserOffGridApp());
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      final demoEn = find.text('Try Demo Mode');
+      if (demoEn.evaluate().isNotEmpty) {
+        await tester.tap(demoEn);
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tap(find.byKey(const Key('hero-solar-tide-flip-btn')));
+      await tester.pumpAndSettle();
+
+      expect(coarseCalled, greaterThan(0));
+      expect(find.textContaining('KHAO LAK'), findsWidgets);
+      expect(find.textContaining('Andaman Sea · GPS'), findsOneWidget);
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 }

@@ -109,7 +109,12 @@ class AppStrings {
     required this.tideSpotTitle,
     required this.tideSpotSubtitle,
     required this.tideSpotAuto,
+    required this.tideSpotAutoGps,
     required this.tideSpotResorts,
+    required this.tideRegionAsia,
+    required this.tideRegionPacific,
+    required this.tideRegionEurope,
+    required this.tideRegionAmericas,
     required this.skyTonightLbl,
     required this.prefRtc,
     required this.prefRtcSub,
@@ -300,7 +305,12 @@ class AppStrings {
   final String tideSpotTitle;
   final String tideSpotSubtitle;
   final String tideSpotAuto;
+  final String tideSpotAutoGps;
   final String tideSpotResorts;
+  final String tideRegionAsia;
+  final String tideRegionPacific;
+  final String tideRegionEurope;
+  final String tideRegionAmericas;
   final String skyTonightLbl;
   final String prefRtc;
   final String prefRtcSub;
@@ -712,7 +722,12 @@ class AppStrings {
       tideSpotTitle: '潮汐の観測地点',
       tideSpotSubtitle: '完全オフライン · 時計のホーム都市設定には影響しません',
       tideSpotAuto: '自動（時計のホーム都市に連動）',
+      tideSpotAutoGps: '自動（GPS 最寄りの海を自動選択）',
       tideSpotResorts: 'リゾート・海岸プリセット',
+      tideRegionAsia: 'アジア・日本',
+      tideRegionPacific: '太平洋・インド洋',
+      tideRegionEurope: 'ヨーロッパ',
+      tideRegionAmericas: '米州・カリブ海',
       skyTonightLbl: '今夜の星座',
       prefRtc: '内部時刻 (RTC) 同期',
       prefRtcSub: 'UTC時刻をこの端末に合わせる',
@@ -919,7 +934,12 @@ class AppStrings {
       tideSpotTitle: 'Tide Location',
       tideSpotSubtitle: '100% offline · Independent of watch Home city',
       tideSpotAuto: 'Auto · Follow Watch City',
+      tideSpotAutoGps: 'Auto · Nearest Coast (GPS)',
       tideSpotResorts: 'RESORT & COASTAL SPOTS',
+      tideRegionAsia: 'ASIA & JAPAN',
+      tideRegionPacific: 'PACIFIC & INDIAN OCEAN',
+      tideRegionEurope: 'EUROPE',
+      tideRegionAmericas: 'AMERICAS & CARIBBEAN',
       skyTonightLbl: "TONIGHT'S SKY",
       prefRtc: 'Sync Internal Clock (RTC)',
       prefRtcSub: 'Match watch UTC time to this device',
@@ -1126,7 +1146,12 @@ class AppStrings {
       tideSpotTitle: 'Lieu de marée',
       tideSpotSubtitle: '100 % hors ligne · Indépendant de la ville de la montre',
       tideSpotAuto: 'Auto · Suivre la montre',
+      tideSpotAutoGps: 'Auto · Côte la plus proche (GPS)',
       tideSpotResorts: 'STATIONS CÔTIÈRES',
+      tideRegionAsia: 'ASIE & JAPON',
+      tideRegionPacific: 'PACIFIQUE & OCÉAN INDIEN',
+      tideRegionEurope: 'EUROPE',
+      tideRegionAmericas: 'AMÉRIQUES & CARAÏBES',
       skyTonightLbl: 'CIEL DU SOIR',
       prefRtc: 'Synchroniser l\'heure (RTC)',
       prefRtcSub: 'Aligner l\'heure UTC sur cet appareil',
@@ -1333,7 +1358,12 @@ class AppStrings {
       tideSpotTitle: 'Gezeitenort',
       tideSpotSubtitle: '100 % offline · Unabhängig von der Uhr-Heimatstadt',
       tideSpotAuto: 'Auto · Uhr-Stadt folgen',
+      tideSpotAutoGps: 'Auto · Nächste Küste (GPS)',
       tideSpotResorts: 'KÜSTEN- & RESORT-ORTE',
+      tideRegionAsia: 'ASIEN & JAPAN',
+      tideRegionPacific: 'PAZIFIK & INDISCHER OZEAN',
+      tideRegionEurope: 'EUROPA',
+      tideRegionAmericas: 'AMERIKA & KARIBIK',
       skyTonightLbl: 'NACHTHIMMEL',
       prefRtc: 'Uhrzeit synchronisieren (RTC)',
       prefRtcSub: 'UTC-Zeit mit diesem Gerät abgleichen',
@@ -1540,7 +1570,12 @@ class AppStrings {
       tideSpotTitle: 'Località di marea',
       tideSpotSubtitle: '100% offline · Indipendente dalla città dell’orologio',
       tideSpotAuto: 'Auto · Segui città orologio',
+      tideSpotAutoGps: 'Auto · Costa più vicina (GPS)',
       tideSpotResorts: 'LOCALITÀ COSTIERE',
+      tideRegionAsia: 'ASIA & GIAPPONE',
+      tideRegionPacific: 'PACIFICO & OCEANO INDIANO',
+      tideRegionEurope: 'EUROPA',
+      tideRegionAmericas: 'AMERICHE & CARAIBI',
       skyTonightLbl: 'CIELO NOTTURNO',
       prefRtc: 'Sincronizza ora (RTC)',
       prefRtcSub: 'Allinea l\'ora UTC a questo dispositivo',
@@ -1747,7 +1782,12 @@ class AppStrings {
       tideSpotTitle: 'Ubicación de marea',
       tideSpotSubtitle: '100% sin conexión · Independiente de la ciudad del reloj',
       tideSpotAuto: 'Auto · Seguir ciudad del reloj',
+      tideSpotAutoGps: 'Auto · Costa más cercana (GPS)',
       tideSpotResorts: 'DESTINOS COSTEROS',
+      tideRegionAsia: 'ASIA & JAPÓN',
+      tideRegionPacific: 'PACÍFICO & OCÉANO ÍNDICO',
+      tideRegionEurope: 'EUROPA',
+      tideRegionAmericas: 'AMÉRICA & CARIBE',
       skyTonightLbl: 'CIELO NOCTURNO',
       prefRtc: 'Sincronizar reloj (RTC)',
       prefRtcSub: 'Igualar hora UTC con este dispositivo',

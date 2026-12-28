@@ -97,6 +97,24 @@ class WidgetBridgeService {
     return null;
   }
 
+  /// Returns an in-memory coarse coordinate on iOS ONLY if Location permission
+  /// is already granted (never prompts, never stores coordinates).
+  Future<({double lat, double lon})?> getCoarseLocationIfAuthorized() async {
+    if (!_isSupported) return null;
+    try {
+      final res = await _channel.invokeMapMethod<String, dynamic>('getCoarseLocation');
+      if (res == null) return null;
+      final lat = (res['lat'] as num?)?.toDouble();
+      final lon = (res['lon'] as num?)?.toDouble();
+      if (lat == null || lon == null) return null;
+      return (lat: lat, lon: lon);
+    } on MissingPluginException {
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> syncSnapshot({
     required MoserFumeTheme theme,
     required GmtCity activeCity,

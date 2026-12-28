@@ -34,6 +34,8 @@ import ActivityKit
   private var latestTranscript: String = ""
   private var lastLevelTime: TimeInterval = 0
   private var travelLocationManager: CLLocationManager?
+  private var pendingCoarseLocationResult: FlutterResult?
+  private var coarseLocationTimeoutWork: DispatchWorkItem?
 
   override func application(
     _ application: UIApplication,
@@ -180,6 +182,8 @@ import ActivityKit
         }
         let filename = (args["filename"] as? String) ?? "offgrid-journey.png"
         self.presentImageShareSheet(data: typed.data, filename: filename, result: result)
+      case "getCoarseLocation":
+        self.getCoarseLocationIfAuthorized(result: result)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -508,13 +512,59 @@ import ActivityKit
     }
   }
 
+  private func resolveCoarseLocation(_ payload: [String: Double]?) {
+    coarseLocationTimeoutWork?.cancel()
+    coarseLocationTimeoutWork = nil
+    if let cb = pendingCoarseLocationResult {
+      pendingCoarseLocationResult = nil
+      cb(payload)
+    }
+  }
+
+  private func getCoarseLocationIfAuthorized(result: @escaping FlutterResult) {
+    DispatchQueue.main.async {
+      let mgr = self.ensureTravelLocationManager()
+      let status = mgr.authorizationStatus
+      guard status == .authorizedAlways || status == .authorizedWhenInUse else {
+        result(nil)
+        return
+      }
+      // Return recent cached coarse coordinate immediately (zero GPS drain, never stored).
+      if let cached = mgr.location, abs(cached.timestamp.timeIntervalSinceNow) < 7200 {
+        result([
+          "lat": cached.coordinate.latitude,
+          "lon": cached.coordinate.longitude,
+        ])
+        return
+      }
+      self.resolveCoarseLocation(nil)
+      self.pendingCoarseLocationResult = result
+      mgr.desiredAccuracy = kCLLocationAccuracyThreeKilometers
+      mgr.requestLocation()
+      let work = DispatchWorkItem { [weak self] in
+        self?.resolveCoarseLocation(nil)
+      }
+      self.coarseLocationTimeoutWork = work
+      DispatchQueue.main.asyncAfter(deadline: .now() + 4.0, execute: work)
+    }
+  }
+
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-    // Coordinates are intentionally never read, stored, or transmitted.
-    // Significant Location Changes (cell-tower handover after landing) is used purely
-    // as a low-power wake trigger to compare the device's OS timezone against the watch city.
+    if let latest = locations.last, pendingCoarseLocationResult != nil {
+      // Returned in memory only to match the nearest offline coastal tide station;
+      // coordinates are never persisted or transmitted off-device.
+      resolveCoarseLocation([
+        "lat": latest.coordinate.latitude,
+        "lon": latest.coordinate.longitude,
+      ])
+    }
     if UIApplication.shared.applicationState != .active {
       AppDelegate.checkAndNotifyTimezoneChange(allowOnlyStrictlyBackground: false)
     }
+  }
+
+  func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+    resolveCoarseLocation(nil)
   }
 
   override func userNotificationCenter(

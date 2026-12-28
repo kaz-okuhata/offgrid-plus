@@ -222,6 +222,7 @@ class _HomeScreenState extends State<HomeScreen>
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
       widget.vm.refreshDeviceTimezone();
+      widget.vm.refreshAutoTideSpot();
       if (!widget.vm.needsOnboarding) {
         widget.vm.trySilentAutoConnect();
       }
@@ -1518,6 +1519,7 @@ class _HomeScreenState extends State<HomeScreen>
                           tideCycleText,
                           s,
                           p,
+                          isGpsAuto: vm.isUsingGpsTideSpot,
                           onSelectSpot: () {
                             HapticFeedback.selectionClick();
                             _showTideSpotSheet(vm, s, p);
@@ -2699,6 +2701,7 @@ class _HomeScreenState extends State<HomeScreen>
     String cycleLabel,
     AppStrings s,
     MoserPalette p, {
+    bool isGpsAuto = false,
     VoidCallback? onSelectSpot,
   }) {
     final marine = Color.lerp(const Color(0xFF38BDF8), p.accent, 0.55)!;
@@ -2709,7 +2712,7 @@ class _HomeScreenState extends State<HomeScreen>
         ? tide.locationName
         : (tide.seaLabel != null ? tide.locationName : 'AUTO');
     final rightFooter = tide.seaLabel != null
-        ? '${tide.locationName} · ${tide.seaLabel}'
+        ? '${tide.locationName} · ${tide.seaLabel}${isGpsAuto ? ' · GPS' : ''}'
         : (tide.isCoastal
             ? 'HIGH ${tide.nextHighText} · LOW ${tide.nextLowText}'
             : s.tideEstimate);
@@ -2765,7 +2768,7 @@ class _HomeScreenState extends State<HomeScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.place_outlined,
+                          isGpsAuto ? Icons.my_location_rounded : Icons.place_outlined,
                           size: 11,
                           color: tide.isCustomSpot ? const Color(0xFFBAE6FD) : MoserPalette.muted,
                         ),
@@ -2827,6 +2830,13 @@ class _HomeScreenState extends State<HomeScreen>
   Future<void> _showTideSpotSheet(WatchViewModel vm, AppStrings s, MoserPalette p) async {
     final marine = Color.lerp(const Color(0xFF38BDF8), p.accent, 0.55)!;
     final activeId = vm.tideSpotId;
+    final gpsSpot = vm.isUsingGpsTideSpot ? vm.activeTideSpot : null;
+    final regionSections = <(TideRegion, String)>[
+      (TideRegion.asia, s.tideRegionAsia),
+      (TideRegion.pacificIndian, s.tideRegionPacific),
+      (TideRegion.europe, s.tideRegionEurope),
+      (TideRegion.americas, s.tideRegionAmericas),
+    ];
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -2838,7 +2848,7 @@ class _HomeScreenState extends State<HomeScreen>
         return SafeArea(
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(ctx).size.height * 0.72,
+              maxHeight: MediaQuery.of(ctx).size.height * 0.78,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -2884,12 +2894,15 @@ class _HomeScreenState extends State<HomeScreen>
                 Flexible(
                   child: ListView(
                     shrinkWrap: true,
-                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 16),
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 18),
                     children: [
                       _buildTideSpotOption(
                         ctx: ctx,
-                        title: s.tideSpotAuto,
-                        subtitle: vm.activeCity.name,
+                        key: const ValueKey('tide-spot-auto'),
+                        title: gpsSpot != null ? s.tideSpotAutoGps : s.tideSpotAuto,
+                        subtitle: gpsSpot != null
+                            ? '${gpsSpot.name} · ${gpsSpot.seaName}'
+                            : vm.activeCity.name,
                         selected: activeId == null,
                         accent: marine,
                         onTap: () {
@@ -2898,32 +2911,34 @@ class _HomeScreenState extends State<HomeScreen>
                           Navigator.of(ctx).pop();
                         },
                       ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(6, 12, 6, 6),
-                        child: Text(
-                          s.tideSpotResorts,
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.2,
-                            color: MoserPalette.muted.withValues(alpha: 0.85),
+                      for (final (region, heading) in regionSections) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(6, 14, 6, 6),
+                          child: Text(
+                            heading,
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                              color: marine.withValues(alpha: 0.85),
+                            ),
                           ),
                         ),
-                      ),
-                      for (final spot in TideInfo.resortSpots)
-                        _buildTideSpotOption(
-                          ctx: ctx,
-                          key: ValueKey('tide-spot-${spot.id}'),
-                          title: spot.name,
-                          subtitle: spot.seaName,
-                          selected: activeId == spot.id,
-                          accent: marine,
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            vm.setTideSpotId(spot.id);
-                            Navigator.of(ctx).pop();
-                          },
-                        ),
+                        for (final spot in TideInfo.spotsForRegion(region))
+                          _buildTideSpotOption(
+                            ctx: ctx,
+                            key: ValueKey('tide-spot-${spot.id}'),
+                            title: spot.name,
+                            subtitle: spot.seaName,
+                            selected: activeId == spot.id,
+                            accent: marine,
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              vm.setTideSpotId(spot.id);
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                      ],
                     ],
                   ),
                 ),

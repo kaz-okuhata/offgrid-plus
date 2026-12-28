@@ -119,6 +119,7 @@ class WatchViewModel extends ChangeNotifier {
   List<TravelJournalEntry> _travelJournal = const [];
   bool _useMiles = false;
   String? _tideSpotId;
+  TideSpot? _autoNearestTideSpot;
   bool _isListening = false;
   String _liveTranscript = '';
   double _voiceLevel = 0.0;
@@ -348,7 +349,8 @@ class WatchViewModel extends ChangeNotifier {
   List<TravelJournalEntry> get travelJournal => List.unmodifiable(_travelJournal);
   bool get useMiles => _useMiles;
   String? get tideSpotId => _tideSpotId;
-  TideSpot? get activeTideSpot => TideInfo.spotById(_tideSpotId);
+  bool get isUsingGpsTideSpot => _tideSpotId == null && _autoNearestTideSpot != null;
+  TideSpot? get activeTideSpot => TideInfo.spotById(_tideSpotId) ?? _autoNearestTideSpot;
   DateTime get tideLocalTime {
     final spot = activeTideSpot;
     if (spot != null) {
@@ -377,6 +379,23 @@ class WatchViewModel extends ChangeNotifier {
     _tideSpotId = TideInfo.spotById(spotId)?.id;
     await _prefs.setTideSpotId(_tideSpotId);
     notifyListeners();
+    if (_tideSpotId == null) {
+      await refreshAutoTideSpot();
+    }
+  }
+
+  /// Resolves the nearest offline coastal tide station in memory when Location is already
+  /// authorized on iOS and the user has Tide Spot set to Auto (`_tideSpotId == null`).
+  Future<void> refreshAutoTideSpot() async {
+    if (_tideSpotId != null) return;
+    final loc = await _widgetBridge.getCoarseLocationIfAuthorized();
+    final matched = loc != null
+        ? TideInfo.nearestCoastalSpot(lat: loc.lat, lon: loc.lon)
+        : null;
+    if (matched?.id != _autoNearestTideSpot?.id) {
+      _autoNearestTideSpot = matched;
+      notifyListeners();
+    }
   }
 
   static List<TravelJournalEntry> applyTravelTransition({
@@ -559,6 +578,9 @@ class WatchViewModel extends ChangeNotifier {
         .toList();
     _useMiles = await _prefs.getUseMiles();
     _tideSpotId = TideInfo.spotById(await _prefs.getTideSpotId())?.id;
+    if (_tideSpotId == null) {
+      unawaited(refreshAutoTideSpot());
+    }
     final savedLang = await _prefs.getLang();
     if (savedLang != null && AppStrings.supportedCodes.contains(savedLang)) {
       _langCode = savedLang;
@@ -712,6 +734,7 @@ class WatchViewModel extends ChangeNotifier {
       await _prefs.setTravelNotify(false);
     }
     await _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
+    unawaited(refreshAutoTideSpot());
     notifyListeners();
   }
 
