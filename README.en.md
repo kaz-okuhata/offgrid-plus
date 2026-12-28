@@ -36,6 +36,10 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 
 ## What's New in `v1.2.1` — Triple-Harmonic Tide Engine, 27 Coastal Resorts & Nearest-Coast GPS
 
+<p align="center">
+  <img src="./docs/v1.2.1-mareographe-resorts.svg" alt="Off-Grid+ v1.2.1 — M2+S2+K1 Diurnal-Inequality Tides, 27 Curated Coastal Resorts Across 4 Regions & Opt-In Zero-Storage Nearest-Coast GPS" width="100%" />
+</p>
+
 > **A coastal Maréographe engineered for real shores—longitude-corrected diurnal inequality, 27 curated resort destinations, and zero-storage nearest-coast auto-selection.**  
 > `v1.2.1+1` elevates the 3D Lunar Tide complication across physics, global resort coverage, visual wave craft, and privacy-first location handling.
 
@@ -45,6 +49,11 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 | **02** | **27 Curated Coastal Resorts + 23 Coastal Watch Cities (4 Regions)** | **Because the watch's 37 built-in GMT cities cover major business & inland hubs rather than beach resorts**, `v1.2.1` adds 27 dedicated coastal destinations you can select independently without changing your watch's GMT city. Tap the Maréographe pill to browse 4 regional chapters in 6 languages: **Asia & Japan (9: Phuket, Khao Lak, Koh Samui, Bali, Da Nang, Cebu/Boracay, Okinawa, Shonan, Guam)**, **Pacific & Indian Ocean (6: Waikiki, Bora Bora, Fiji, Gold Coast, Maldives, Seychelles)**, **Europe & Mediterranean (6: Nice, Amalfi, Ibiza, Santorini, Biarritz, Algarve)**, and **Americas & Caribbean (6: Miami Beach, Bahamas, St. Barts, Cancún, Cabo San Lucas, Malibu)** (`moser_tide_spot_v1`), alongside calibrated sea/port names for all 23 coastal watch cities. |
 | **03** | **Opt-In Nearest-Coast GPS Auto-Select (Zero Stored Coords · iOS)** | In the default **`Auto`** mode, when iOS location is already authorized, Off-Grid+ reads a single coarse fix (`3 km` accuracy, 2h cache / 4s single-shot—**never prompts if unauthorized, never stores or transmits coordinates**) to snap to the closest shore within 250 km across all 50 coastal spots with a live GPS crosshair badge (`· GPS`), falling back honestly to Lunar Tidal Force % when inland. |
 | **04** | **Silky C1-Continuous 24h Tide Wave (Past / Future Split)** | Replaces jagged cubic steps with a smooth quadratic-midpoint 24-hour wave. Past hours left of the `NOW` pearl stay softly subdued while upcoming tides glow in marine Fumé, framed by crisp `06 / 12 / 18` ticks and High/Low markers. |
+
+> [!NOTE]
+> **Why Add 27 Dedicated Beach Resorts Beyond the Watch's 37 Built-In Cities?**
+> - The 37 GMT cities stored inside a Calibre D10 / Off-Grid watch focus on **major business & inland hubs** (Tokyo, Bangkok, London, Schaffhausen) and do not include coastal resort destinations such as Phuket, Khao Lak, Okinawa, Shonan, Bali, Bora Bora, Maldives, or Ibiza.
+> - `v1.2.1` therefore introduces an independent catalog of **27 curated beach & island resorts across 4 regions** that you can choose inside the Maréographe **without changing your watch's GMT city** (e.g., keep your watch on `BANGKOK` while checking live tides for `Phuket` or `Khao Lak`—or leave `Auto` on iOS to snap to the nearest coast within 250 km when location is already authorized).
 
 ---
 
@@ -389,7 +398,7 @@ flowchart LR
 | `SECURITY.md` | Vulnerability disclosure policy and security design summary |
 | `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | Bilingual luxury marketing LP (JSON-LD `1.2.1`, `robots.txt`, `sitemap.xml`, 26s product film, `v1.2.0` 8-screenshot gallery, `v1.2.1` interactive 3D Solar/Tide flip (`Phuket (GPS)` / `Honolulu` / `Schaffhausen`), 24h Scrubber, Watch Passport & full 3-Fumé theme sync) |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | 8 App Store Connect 6.9" PNG screenshots (1320×2868 — Dynamic Island, Golden/Blue Hour, 3D Lunar Tide, 24h Observatory, 3D Watch Passport, 1:1 Fumé Widgets, Voice & AI, 3 Fumé Themes) + bilingual `v1.2.0` submission copy & launch templates |
-| `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.0` World Time Observatory, Golden/Blue Hour & 3D Lunar Tide diagram**, `v1.1.1` 3D Watch Passport & Smart Companion diagrams, `v1.1.0` WidgetKit / Dynamic Island / Solar Horizon & Antique Moon Face 4-expression diagrams, system architecture, UI/UX design system, and BLE onboarding flow |
+| `docs/v1.2.1-mareographe-resorts.svg` / `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.1` Maréographe 27 Resorts & Diurnal-Inequality diagram**, `v1.2.0` World Time Observatory, Golden/Blue Hour & 3D Lunar Tide diagram, `v1.1.1` 3D Watch Passport & Smart Companion diagrams, `v1.1.0` WidgetKit / Dynamic Island / Solar Horizon & Antique Moon Face 4-expression diagrams, system architecture, UI/UX design system, and BLE onboarding flow |
 
 > **Strict Privacy Rule**: Local files (`config.json`, `ble_scan.json`, `gatt_dump.json`, `*.py`, **`mobile/ios/Flutter/LocalSigning.xcconfig`**) are `.gitignore`d. **NEVER commit personal `m1_user_id`, watch MAC/suffix, personal Railway URL, or personal Apple Team ID / Bundle ID** (always put iOS local signing in `LocalSigning.xcconfig`, never in `project.pbxproj`).
 

@@ -36,6 +36,10 @@
 
 ## What's New in `v1.2.1` — 三重調和潮汐エンジン・世界 27 リゾート & 最寄り海岸 GPS
 
+<p align="center">
+  <img src="./docs/v1.2.1-mareographe-resorts.svg" alt="Off-Grid+ v1.2.1 — M2+S2+K1 Diurnal-Inequality Tides, 27 Curated Coastal Resorts Across 4 Regions & Opt-In Zero-Storage Nearest-Coast GPS" width="100%" />
+</p>
+
 > **海辺のリゾートで本当に使える潮汐計へ。経度補正と日潮不等、世界 27 リゾート、そして座標を一切残さない最寄り海岸オートセレクト。**  
 > `v1.2.1+1` では、Maréographe（潮汐コンプリケーション）を物理モデル・スポット数・波形美・プライバシー設計のすべてにわたって徹底的に磨き上げました。
 
@@ -45,6 +49,11 @@
 | **02** | **世界 27 沿岸リゾート & 23 沿岸ウォッチ都市（4 地域別ピッカー）** | **Off-Grid 本体に登録されている 37 都市は主要都市・内陸都市が中心で、海辺のリゾートの潮汐まではカバーできないため**、時計の GMT 都市設定を変えずに選べる専用リゾート 27 カ所を新設。潮汐カードのピルから **アジア・日本（9：プーケット・カオラック・サムイ島・バリ・ダナン・セブ/ボラカイ・沖縄・湘南・グアム）**、**太平洋・インド洋（6：ワイキキ・ボラボラ・フィジー・ゴールドコースト・モルディブ・セーシェル）**、**欧州・地中海（6：ニース・アマルフィ・イビサ・サントリーニ・ビアリッツ・アルガルヴェ）**、**米州・カリブ海（6：マイアミ・バハマ・セントバーツ・カンクン・カボ・マリブ）** を 6 言語で即座に選択・保存（`moser_tide_spot_v1`）。23 の沿岸ウォッチ都市にも海域・港湾名と局地潮汐補正を内蔵しています。 |
 | **03** | **オプトイン最寄り海岸 GPS オートセレクト（座標非保存・iOS）** | デフォルトの **`Auto`** モードでは、iOS で位置情報がすでに許可済みの場合に限り、低消費電力の粗位置（`3km` 精度・2 時間キャッシュ／4 秒単発、**未許可なら確認ダイアログを一切出さず、座標は一切保存・送信しない**）で 250 km 圏内の最寄り海岸（全 50 スポット）を自動選択。GPS 照準アイコン＋`· GPS` バッジで現在地の海を表示し、内陸にいる場合は誠実に「月の潮汐力（%）」へフォールバックします。 |
 | **04** | **シルク品質 C1 連続 24 時間潮汐波（Past / Future スプリット）** | 2 次ベジェ中点補間による滑らかな 24 時間潮汐波形へ刷新。`NOW` パールの左側（過去）を控えめに、右側（未来）をマリン・フュメ発光で描き分け、`06 / 12 / 18` 目盛りと満潮・干潮マーカーにより 1 日の潮の満ち引きと高低差がひと目で読めます。 |
+
+> [!NOTE]
+> **なぜ Off-Grid 登録の 37 都市とは別に「27 の海辺リゾート」を追加したのか？**
+> - Calibre D10 / Off-Grid 本体に内蔵されている 37 の GMT 都市は、東京・バンコク・ロンドン・シャフハウゼンといった **世界の主要都市・内陸都市が中心** であり、プーケット・カオラック・沖縄・湘南・バリ・ボラボラ・モルディブ・イビサといった **海辺のリゾートの潮汐には対応できません**。
+> - そのため `v1.2.1` では、**時計本体の GMT 都市設定を一切変更せずに** 潮汐計（Maréographe）だけで選べる **27 の専用リゾート（4 地域）** を独立収録しました。たとえば時計の Home は `BANGKOK` のまま、潮汐だけ `Phuket` や `Khao Lak` を表示でき、iOS で位置情報が許可済みならデフォルトの `Auto` が 250 km 圏内の最寄り海岸へ自動で合わせます。
 
 ---
 
@@ -408,7 +417,7 @@ flowchart LR
 | `SECURITY.md` | Public リポジトリ向け脆弱性報告ポリシー・セキュリティ設計要約 |
 | `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD `1.2.1` / `robots.txt` / `sitemap.xml` / 26秒動画 / `v1.2.0` 8枚ギャラリー / `v1.2.1` インタラクティブ 3D 潮汐フリップ（`Phuket (GPS)` / `Honolulu` / `Schaffhausen`）・24h スクラバー・Watch Passport・全 3 Fumé テーマ同期付き） |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / Golden & Blue Hour / 3D Lunar Tide / 24h Observatory / 3D Watch Passport / 1:1 Fumé Widgets / Voice & AI / 3 Themes）＆申請メタデータ・SNS ローンチキット |
-| `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解**、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
+| `docs/v1.2.1-mareographe-resorts.svg` / `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.1` Maréographe 27 リゾート＆日潮不等図解**、`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
 | `README.md` / `README.en.md` | 日本語 / 英語 100% 引き継ぎドキュメント |
 
 > **プライバシー厳守ルール**: `config.json`, `ble_scan.json`, `gatt_dump.json`, `*.py`, **`mobile/ios/Flutter/LocalSigning.xcconfig`** は `.gitignore` 済み。**個人の `m1_user_id`、時計 MAC アドレス／末尾4桁、個人 Railway URL、および個人 Apple Team ID / Bundle ID は絶対に Git にコミットしないこと**（iOS 実機署名は必ず `LocalSigning.xcconfig` に記載し、`project.pbxproj` を汚さないこと）。

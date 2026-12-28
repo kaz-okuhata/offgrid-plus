@@ -56,6 +56,11 @@
 - はい、**課金なしで全機能が 100% 無料・広告なし**でご利用いただけます。Tip Jar は完全に任意の応援チップ（消耗型 IAP）です。
 - 誤って購入された場合などの返金手続きは、iPhone では Apple の公式窓口 [reportaproblem.apple.com](https://reportaproblem.apple.com/)、Android では [Google Play の払い戻し](https://support.google.com/googleplay/answer/2479637) から申請してください。決済は各ストアが管理しています。
 
+### Q9. 潮汐計（Maréographe）になぜ時計の 37 都市とは別の「27 の海辺リゾート」があるのですか？GPS 自動選択はどう動きますか？
+- **理由**：Off-Grid（Calibre D10）本体に登録されている 37 都市は東京・バンコク・ロンドン・シャフハウゼンなどの主要都市・内陸都市が中心であり、プーケット・カオラック・沖縄・湘南・バリ・モルディブ・ボラボラといった海辺のリゾートの潮汐まではカバーできないためです。
+- **独立選択**：潮汐カード上のスポットピルから、時計本体の GMT 都市設定を一切変更せずに 4 地域 27 リゾート＋23 沿岸ウォッチ都市の潮汐を 100% オフラインで確認できます。
+- **Auto（最寄り海岸自動選択・iOS）**：デフォルトの `Auto` では、位置情報がすでに許可済みのときだけ 3 km 精度の粗位置をメモリ上で 1 回照合し、250 km 圏内の最寄り海岸（全 50 スポット）を自動表示します。未許可の端末に許可ダイアログを出すことはなく、座標は一切保存・送信しません（内陸では誠実に「月の潮汐力 %」を表示します）。
+
 ---
 
 ## お問い合わせ・不具合報告
@@ -88,6 +93,7 @@ Welcome to the official support page for **Off-Grid+** (Unofficial Calibre D10 /
 - **BYOK AI API Key Privacy**: Stored encrypted in iOS Keychain / Android Keystore (write-only; never revealed again). Command text goes directly from your device to your chosen AI provider, never to the developer.
 - **Switching Watches**: Go to **Settings → Switch Watch** to forget the remembered watch and scan again (multi-watch pickers show `#XXXX` and sort by proximity).
 - **In-App Tip Jar & Refunds**: Every feature of Off-Grid+ is **100% free** with no ads or subscriptions. The Tip Jar is strictly optional on iPhone and Android. iPhone payments are processed by Apple, so refund requests go through [reportaproblem.apple.com](https://reportaproblem.apple.com/). Android payments are processed by Google Play, so refund requests go through [Google Play refunds](https://support.google.com/googleplay/answer/2479637).
+- **Why does the Tide card include 27 dedicated beach resorts in addition to the watch's 37 GMT cities? How does Auto GPS work?**: Because the 37 GMT cities built into a Calibre D10 watch cover major business and inland hubs (Tokyo, Bangkok, London, Schaffhausen) rather than beach resorts like Phuket, Khao Lak, Okinawa, Shonan, Bali, Maldives, or Bora Bora. Tapping the Tide card pill lets you browse 27 resorts across 4 regions independently without changing your watch's GMT city. In default **Auto** mode on iOS, if location is already authorized, Off-Grid+ checks a single coarse (~3 km) location in memory to match the nearest of 50 coastal spots within 250 km—never prompting if unauthorized and never storing or transmitting coordinates (inland locations honestly display Lunar Tidal Force %).
 
 ### Contact & Links
 - **Report an Issue / Ask a Question**: https://github.com/kaz-okuhata/offgrid-plus/issues
