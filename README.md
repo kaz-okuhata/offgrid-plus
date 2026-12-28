@@ -14,7 +14,7 @@
 <!-- Quick Navigation Menu -->
 | ドキュメント | ページ内メニュー | リソース & リリース |
 | :--- | :--- | :--- |
-| [日本語 README](./README.md) · [English](./README.en.md) | [v1.2.1 新機能ハイライト](#whats-new-in-v121--三重調和潮汐エンジン世界27リゾート--最寄り海岸gps) · [v1.2.0 ハイライト](#whats-new-in-v120--world-time-observatory--天文潮汐コンプリケーション) | [紹介ページ & 26秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [日本語 README](./README.md) · [English](./README.en.md) | [v1.2.1 新機能ハイライト](#whats-new-in-v121--三重調和潮汐エンジン世界27リゾート--最寄り海岸gps) · [v1.2.0 ハイライト](#whats-new-in-v120--world-time-observatory--天文潮汐コンプリケーション) | [紹介ページ & 34秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [サポート / FAQ](./SUPPORT.md) · [プライバシー](./PRIVACY.md) | [オンデバイス自然語](#オンデバイス自然語コマンドガイドaiapiキー不要完全オフライン) · [使い方 & ゲストモード](#使い方エンドユーザー向け) | [Web 版 (`web/`)](./web) · [モバイル版 (`mobile/`)](./mobile) |
 | [ライセンス (AGPL-3.0)](./LICENSE) | [システム構成](#システム構成図) · [ファイルマップ](#リポジトリ構成全ファイルマップ) · [引き継ぎ仕様](#ai-エージェント開発者向け-100-引き継ぎ技術仕様) | [図解 (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="https://apps.apple.com/app/id6850928474"><strong> App Store でダウンロード</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>紹介ページ &amp; 26秒デモ動画を見る</strong></a>
+  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>紹介ページ &amp; 34秒デモ動画を見る</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest"><strong>Android 版 APK</strong></a>
 </p>
@@ -414,7 +414,7 @@ flowchart LR
 | `.github/workflows/auto-close-prs.yml` / `.github/PULL_REQUEST_TEMPLATE.md` | オーナー＆`dependabot[bot]` 以外の外部 PR を案内コメント付きで自動クローズ |
 | `.github/dependabot.yml` / `.github/FUNDING.yml` | 週次依存脆弱性チェック（GitHub Actions / Flutter pub）および GitHub Sponsors 設定 |
 | `SECURITY.md` | Public リポジトリ向け脆弱性報告ポリシー・セキュリティ設計要約 |
-| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD `1.2.1` / `robots.txt` / `sitemap.xml` / 26秒動画 / `v1.2.0` 8枚ギャラリー / `v1.2.1` インタラクティブ 3D 潮汐フリップ（`Phuket (GPS)` / `Honolulu` / `Schaffhausen`）・24h スクラバー・Watch Passport・全 3 Fumé テーマ同期付き） |
+| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD `1.2.1` / `robots.txt` / `sitemap.xml` / 34秒動画 / `v1.2.1` 8枚ギャラリー / `v1.2.1` インタラクティブ 3D 潮汐フリップ（`Phuket (GPS)` / `Honolulu` / `Schaffhausen`）・24h スクラバー・Watch Passport・全 3 Fumé テーマ同期付き） |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / Golden & Blue Hour / 3D Lunar Tide / 24h Observatory / 3D Watch Passport / 1:1 Fumé Widgets / Voice & AI / 3 Themes）＆申請メタデータ・SNS ローンチキット |
 | `docs/v1.2.1-mareographe-resorts.svg` / `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.1` Maréographe 27 リゾート＆日潮不等図解**、`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
 | `README.md` / `README.en.md` | 日本語 / 英語 100% 引き継ぎドキュメント |

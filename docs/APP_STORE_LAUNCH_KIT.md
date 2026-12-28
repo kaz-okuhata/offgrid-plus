@@ -1,6 +1,6 @@
 # Off-Grid+ · App Store & Community Launch Kit (`v1.2.1`)
 
-Ready-to-use copy, 8-slide screenshot storyboard, 26-second product tour, and launch posts for App Store Connect and watch collector communities.
+Ready-to-use copy, 8-slide screenshot storyboard, 34-second product tour, and launch posts for App Store Connect and watch collector communities.
 
 ---
 
@@ -65,17 +65,19 @@ Staged for App Store Connect (`en-US` & `ja`) and mirrored in [`docs/appstore-sc
 
 ---
 
-## 3. Watch Collector Community Launch Posts (26-Second Product Tour)
+## 3. Watch Collector Community Launch Posts (34-Second Product Tour)
 
-> **Ready-to-post 26s Product Tour Video (9:16 · 1080×1920 · 30fps · Chime Audio)**: [`docs/demo.mp4`](./demo.mp4) (also live at `https://kaz-okuhata.github.io/offgrid-plus/demo.mp4`)
+> **Ready-to-post 34s Product Tour Video (9:16 · 1080×1920 · 30fps · Chime Audio)**: [`docs/demo.mp4`](./demo.mp4) (also live at `https://kaz-okuhata.github.io/offgrid-plus/demo.mp4`)
 
-### 26-Second Video Chapters
-- `0:00–0:04`: Fumé dial + Solar Horizon Arc transitioning into a starry **ORION** night dome & smiling **Antique Moon Face**.
-- `0:04–0:09`: Rotating **3D Watch Passport Globe** with solar twilight penumbra, great-circle arcs (Singapore → Schaffhausen → Tokyo), `48,200 km` (`1.2× AROUND THE EARTH`), 10-year archive & Fumé/Noir 3× PNG share.
-- `0:09–0:13`: 36-tick Horological Gauge `+7m Once` → two-tone chime → **Dynamic Island** (`SCHAFFHAUSEN`) & Lock Screen **21-tick Linear Power Reserve** card (`10:17 AM`).
-- `0:13–0:17`: **Smart Companion** — Silent Auto-Connect on launch, Flight Arrival banner (`Landed in Tokyo (UTC+9)?`), and dual **Chronometer Drift (`+0.12 s/day`) & Power Reserve (`88% · ~42d`)** sparklines.
-- `0:17–0:22`: Pure **Voice-First Stage** (5-ring acoustic ripple) + **Home Widgets** cycling across **Cosmic Green → Fiery Red** with 1-tap Voice launch.
-- `0:22–0:26`: End card — **Off-Grid+ v1.1.1 · Live on the App Store · 100% Free & Offline**.
+### 34-Second Video Chapters
+- `0:00–0:04`: Fumé dial + **Golden & Blue Hour Photographer's Sky** (`SUN 18° · 246° WSW`, `-15m` watch alarm armed) transitioning into starry **ORION** & smiling **Antique Moon Face**.
+- `0:04–0:09`: **3D Flip Maréographe (`PHUKET · ANDAMAN SEA ◎ GPS`)** — silky 24h `M2+S2+K1` diurnal-inequality wave (`AM 93%` vs `PM 77%`) & **27 Dedicated Coastal Resorts** beyond the watch's 37 cities.
+- `0:09–0:13`: **Global Call Sweet Spot (24h World Time Scrubber)** — glides to `16:30 SGT · ✦ Call Sweet Spot` (`● 3/4 Business`), illuminating Singapore, Schaffhausen, and Tokyo in emerald while London stays quietly dimmed.
+- `0:13–0:17`: Rotating **3D Watch Passport Globe** (`48,200 km`, `1.2× AROUND THE EARTH`, 10-year archive & 3× Fumé/Noir share).
+- `0:17–0:22`: 36-tick Horological Gauge `+7m Once` → chime → **Dynamic Island** (`SCHAFFHAUSEN`) & Lock Screen **21-tick Linear Power Reserve** (`10:17 AM`).
+- `0:22–0:26`: **Smart Companion** — Silent Auto-Connect (`88%`), Flight Arrival banner (`Landed in Tokyo?`), and dual **Chronometer Drift (`+0.12 s/day`) & Power Reserve (`88% · ~42d`)** sparklines.
+- `0:26–0:30`: Pure **Voice-First Stage** (5-ring acoustic ripple) + **1:1 Fumé Widgets** cycling **Cosmic Green → Fiery Red** with `↻` sync.
+- `0:30–0:34`: End card — **Off-Grid+ v1.2.1 · iOS · Android · Web · 100% Free & Offline**.
 
 ### Reddit (`r/Watches`) / Watchuseek Post Template
 > **Title:** I updated my free, 100% offline iOS & Android companion for Calibre D10 Off-Grid watches—now with a rotating 3D Watch Passport Globe, Silent Auto-Connect, and Chronometer Drift Telemetry

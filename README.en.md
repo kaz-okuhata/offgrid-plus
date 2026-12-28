@@ -14,7 +14,7 @@
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
 | :--- | :--- | :--- |
-| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.2.1](#whats-new-in-v121--triple-harmonic-tide-engine-27-coastal-resorts--nearest-coast-gps) · [v1.2.0 Highlights](#whats-new-in-v120--world-time-observatory--celestial-complications) | [Product Page & 26s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [English README](./README.en.md) · [日本語](./README.md) | [What's New in v1.2.1](#whats-new-in-v121--triple-harmonic-tide-engine-27-coastal-resorts--nearest-coast-gps) · [v1.2.0 Highlights](#whats-new-in-v120--world-time-observatory--celestial-complications) | [Product Page & 34s Demo (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [Support / FAQ](./SUPPORT.md) · [Privacy Policy](./PRIVACY.md) | [On-Device Voice Guide](#on-device-natural-language-guide-zero-ai-key--100-offline) · [Getting Started](#getting-started-end-users) | [Web Edition (`web/`)](./web) · [Mobile (`mobile/`)](./mobile) |
 | [License (AGPL-3.0)](./LICENSE) | [Architecture](#system-architecture) · [File Map](#repository-file-map) · [Technical Handoff](#technical-handoff-specification-for-ai-agents--developers) | [Diagrams (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -25,7 +25,7 @@
 <p align="center">
   <a href="https://apps.apple.com/app/id6850928474"><strong> Download on the App Store</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>Explore Landing Page &amp; 26s Demo Video</strong></a>
+  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>Explore Landing Page &amp; 34s Demo Video</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest"><strong>Android APK</strong></a>
 </p>
@@ -396,7 +396,7 @@ flowchart LR
 | `.github/workflows/auto-close-prs.yml` / `.github/PULL_REQUEST_TEMPLATE.md` | Auto-closes external PRs (excluding owner & `dependabot[bot]`) with a polite redirect to Issues |
 | `.github/dependabot.yml` / `.github/FUNDING.yml` | Weekly dependency security updates (`github-actions` / `pub`) and GitHub Sponsors config |
 | `SECURITY.md` | Vulnerability disclosure policy and security design summary |
-| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | Bilingual luxury marketing LP (JSON-LD `1.2.1`, `robots.txt`, `sitemap.xml`, 26s product film, `v1.2.0` 8-screenshot gallery, `v1.2.1` interactive 3D Solar/Tide flip (`Phuket (GPS)` / `Honolulu` / `Schaffhausen`), 24h Scrubber, Watch Passport & full 3-Fumé theme sync) |
+| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | Bilingual luxury marketing LP (JSON-LD `1.2.1`, `robots.txt`, `sitemap.xml`, 34s product film, `v1.2.1` 8-screenshot gallery, `v1.2.1` interactive 3D Solar/Tide flip (`Phuket (GPS)` / `Honolulu` / `Schaffhausen`), 24h Scrubber, Watch Passport & full 3-Fumé theme sync) |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | 8 App Store Connect 6.9" PNG screenshots (1320×2868 — Dynamic Island, Golden/Blue Hour, 3D Lunar Tide, 24h Observatory, 3D Watch Passport, 1:1 Fumé Widgets, Voice & AI, 3 Fumé Themes) + bilingual `v1.2.0` submission copy & launch templates |
 | `docs/v1.2.1-mareographe-resorts.svg` / `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.1` Maréographe 27 Resorts & Diurnal-Inequality diagram**, `v1.2.0` World Time Observatory, Golden/Blue Hour & 3D Lunar Tide diagram, `v1.1.1` 3D Watch Passport & Smart Companion diagrams, `v1.1.0` WidgetKit / Dynamic Island / Solar Horizon & Antique Moon Face 4-expression diagrams, system architecture, UI/UX design system, and BLE onboarding flow |
 
