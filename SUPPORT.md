@@ -18,6 +18,10 @@
 
 > **実機をお持ちでない場合 / 動作確認のみの場合**: 初回画面または **設定タブ →「デモモードで試す」** から仮想時計（`Calibre D10 (Demo)`）に接続し、すべての機能をそのまま体験できます。
 
+<p align="center">
+  <img src="./docs/onboarding-demo-flow.svg" alt="Off-Grid+ 初回接続・自動再接続・トラブル解決・デモモードの流れ" width="100%" />
+</p>
+
 ---
 
 ## よくある質問（FAQ）
@@ -67,6 +71,10 @@
 
 ### 3. ウィジェット・音声コマンド & AI
 
+<p align="center">
+  <img src="./docs/v1.1-widget-live-activity.svg" alt="Dynamic Island・Linear Power Reserve・ホーム＆ロック画面ウィジェット（↻ 再同期ボタン）" width="100%" />
+</p>
+
 #### Q9. ホーム画面ウィジェットのテーマ色や都市がすぐ切り替わりません（iOS）
 - iOS のシステム仕様（WidgetKit の更新制限）により、短時間に連続して設定を変更した場合、ウィジェット側の反映が数十秒遅れることがあります。
 - すぐに最新状態へ揃えたいときは、ウィジェット右上にある小さな **`↻`（再同期）ボタン** を 1 回タップしてください。即座に最新のテーマ・都市・接続状態へ更新されます。
@@ -82,6 +90,10 @@
 ---
 
 ### 4. GMT・Watch Passport・潮汐（Maréographe）
+
+<p align="center">
+  <img src="./docs/v1.2.1-mareographe-resorts.svg" alt="Maréographe 24時間潮汐波・世界 27 沿岸リゾート（37 都市とは別枠）・最寄り海岸 GPS" width="100%" />
+</p>
 
 #### Q12. 潮汐計（Maréographe）の開き方と、時計の 37 都市とは別に「27 の海辺リゾート」がある理由は？
 - **開き方**：Quick タブ上部の **文字盤カードをタップ（または左右スワイプ）して 3D フリップ** すると、裏面の潮汐計（Maréographe）へ切り替わります。
@@ -142,6 +154,10 @@ Here you will find a quick setup guide, answers to common questions, platform di
 
 > **No physical watch nearby?** Tap **Try Demo Mode** on the welcome sheet or under **Settings** to explore every feature using the virtual `Calibre D10 (Demo)` watch.
 
+<p align="center">
+  <img src="./docs/onboarding-demo-flow.svg" alt="Off-Grid+ First-Time Setup, BLE Auto-Connect, Troubleshooting & Demo Mode Flow" width="100%" />
+</p>
+
 ---
 
 ### Frequently Asked Questions (FAQ)
@@ -191,6 +207,10 @@ Here you will find a quick setup guide, answers to common questions, platform di
 
 ### 3. Widgets, Voice Commands & AI
 
+<p align="center">
+  <img src="./docs/v1.1-widget-live-activity.svg" alt="Dynamic Island, Linear Power Reserve, and Home & Lock Screen Widgets with ↻ Refresh Button" width="100%" />
+</p>
+
 #### Q9. My Home Screen widget didn't update its theme color or city immediately (iOS)
 - Because iOS WidgetKit (`chronod`) rate-limits rapid back-to-back updates from an app, consecutive changes may take 15–60 seconds to reflect automatically.
 - To update immediately, tap the small **`↻` refresh button** in the top-right corner of the widget. It reloads your latest theme, city, and connection state right away.
@@ -206,6 +226,10 @@ Here you will find a quick setup guide, answers to common questions, platform di
 ---
 
 ### 4. GMT, Watch Passport & Lunar Tide (Maréographe)
+
+<p align="center">
+  <img src="./docs/v1.2.1-mareographe-resorts.svg" alt="Maréographe 24h Tide Wave, 27 Dedicated Coastal Resorts Beyond 37 Watch Cities & Opt-In Nearest-Coast GPS" width="100%" />
+</p>
 
 #### Q12. How do I open the Tide card, and why are there 27 beach resorts in addition to the watch's 37 GMT cities?
 - **How to open**: Tap (or swipe) the **dial card at the top of the Quick tab** to flip it in 3D to the **Maréographe (Lunar Tide)**.
