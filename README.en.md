@@ -9,7 +9,7 @@
 > **Language / 言語**: [日本語](./README.md) | **English**
 > **App Name**: `Off-Grid+` (Calibre D10 Companion)
 > **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.0+1`)
-> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`main` = live release `v1.1.1` · this branch = upcoming `v1.2.0+1`)
+> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`v1.2.0` Live)
 
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
