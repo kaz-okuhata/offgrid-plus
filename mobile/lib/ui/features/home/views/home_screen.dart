@@ -222,6 +222,7 @@ class _HomeScreenState extends State<HomeScreen>
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
       widget.vm.refreshDeviceTimezone();
+      widget.vm.refreshAutoTideSpot();
       if (!widget.vm.needsOnboarding) {
         widget.vm.trySilentAutoConnect();
       }
@@ -1271,8 +1272,9 @@ class _HomeScreenState extends State<HomeScreen>
     final astro = AstronomyInfo.compute(cityName: vm.activeCity.name, cityLocalTime: dt);
     final tide = TideInfo.compute(
       cityName: vm.activeCity.name,
-      cityLocalTime: dt,
+      cityLocalTime: vm.tideLocalTime,
       moonPhase: astro.moonPhase,
+      spotOverride: vm.activeTideSpot,
     );
     final tideCycleText = switch (tide.cycleKind) {
       TideCycleKind.spring => s.tideSpring,
@@ -1512,7 +1514,17 @@ class _HomeScreenState extends State<HomeScreen>
                           cycleLabel: tideCycleText,
                         ),
                         const SizedBox(height: 10),
-                        _buildTideHighlightBanner(tide, tideCycleText, s, p),
+                        _buildTideHighlightBanner(
+                          tide,
+                          tideCycleText,
+                          s,
+                          p,
+                          isGpsAuto: vm.isUsingGpsTideSpot,
+                          onSelectSpot: () {
+                            HapticFeedback.selectionClick();
+                            _showTideSpotSheet(vm, s, p);
+                          },
+                        ),
                       ],
                     ),
             ),
@@ -2688,17 +2700,27 @@ class _HomeScreenState extends State<HomeScreen>
     TideInfo tide,
     String cycleLabel,
     AppStrings s,
-    MoserPalette p,
-  ) {
+    MoserPalette p, {
+    bool isGpsAuto = false,
+    VoidCallback? onSelectSpot,
+  }) {
     final marine = Color.lerp(const Color(0xFF38BDF8), p.accent, 0.55)!;
     final label = tide.isCoastal
-        ? '${tide.isRising ? s.tideRising : s.tideFalling} · $cycleLabel · ${s.tideEstimate}'
+        ? '${tide.isRising ? s.tideRising : s.tideFalling} · $cycleLabel'
         : '${s.tideInland} · ${tide.tidalForcePercent}% · $cycleLabel';
+    final spotPillText = tide.isCustomSpot
+        ? tide.locationName
+        : (tide.seaLabel != null ? tide.locationName : 'AUTO');
+    final rightFooter = tide.seaLabel != null
+        ? '${tide.locationName} · ${tide.seaLabel}${isGpsAuto ? ' · GPS' : ''}'
+        : (tide.isCoastal
+            ? 'HIGH ${tide.nextHighText} · LOW ${tide.nextLowText}'
+            : s.tideEstimate);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          padding: const EdgeInsets.fromLTRB(11, 5, 6, 5),
           decoration: BoxDecoration(
             color: MoserPalette.bg.withValues(alpha: 0.72),
             borderRadius: BorderRadius.circular(11),
@@ -2727,6 +2749,44 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ),
               ),
+              if (onSelectSpot != null) ...[
+                const SizedBox(width: 6),
+                GestureDetector(
+                  key: const ValueKey('tide-spot-picker-btn'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onSelectSpot,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: (tide.isCustomSpot ? marine : Colors.white).withValues(alpha: tide.isCustomSpot ? 0.18 : 0.06),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: (tide.isCustomSpot ? marine : Colors.white).withValues(alpha: tide.isCustomSpot ? 0.55 : 0.16),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          isGpsAuto ? Icons.my_location_rounded : Icons.place_outlined,
+                          size: 11,
+                          color: tide.isCustomSpot ? const Color(0xFFBAE6FD) : MoserPalette.muted,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          '$spotPillText ▾',
+                          style: TextStyle(
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.4,
+                            color: tide.isCustomSpot ? const Color(0xFFE0F2FE) : MoserPalette.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -2746,22 +2806,204 @@ class _HomeScreenState extends State<HomeScreen>
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
-              Text(
-                tide.isCoastal
-                    ? 'HIGH ${tide.nextHighText} · LOW ${tide.nextLowText}'
-                    : s.tideEstimate,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.3,
-                  color: marine.withValues(alpha: 0.9),
-                  fontFeatures: const [FontFeature.tabularFigures()],
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  rightFooter,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.3,
+                    color: marine.withValues(alpha: 0.9),
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Future<void> _showTideSpotSheet(WatchViewModel vm, AppStrings s, MoserPalette p) async {
+    final marine = Color.lerp(const Color(0xFF38BDF8), p.accent, 0.55)!;
+    final activeId = vm.tideSpotId;
+    final gpsSpot = vm.isUsingGpsTideSpot ? vm.activeTideSpot : null;
+    final regionSections = <(TideRegion, String)>[
+      (TideRegion.asia, s.tideRegionAsia),
+      (TideRegion.pacificIndian, s.tideRegionPacific),
+      (TideRegion.europe, s.tideRegionEurope),
+      (TideRegion.americas, s.tideRegionAmericas),
+    ];
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: MoserPalette.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.78,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 14, 8),
+                  child: Row(
+                    children: [
+                      Icon(Icons.waves_rounded, color: marine, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.tideSpotTitle,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: MoserPalette.text,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              s.tideSpotSubtitle,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: MoserPalette.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close_rounded, color: MoserPalette.muted, size: 20),
+                        onPressed: () => Navigator.of(ctx).pop(),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: MoserPalette.border),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 18),
+                    children: [
+                      _buildTideSpotOption(
+                        ctx: ctx,
+                        key: const ValueKey('tide-spot-auto'),
+                        title: gpsSpot != null ? s.tideSpotAutoGps : s.tideSpotAuto,
+                        subtitle: gpsSpot != null
+                            ? '${gpsSpot.name} · ${gpsSpot.seaName}'
+                            : vm.activeCity.name,
+                        selected: activeId == null,
+                        accent: marine,
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          vm.setTideSpotId(null);
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
+                      for (final (region, heading) in regionSections) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(6, 14, 6, 6),
+                          child: Text(
+                            heading,
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                              color: marine.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ),
+                        for (final spot in TideInfo.spotsForRegion(region))
+                          _buildTideSpotOption(
+                            ctx: ctx,
+                            key: ValueKey('tide-spot-${spot.id}'),
+                            title: spot.name,
+                            subtitle: spot.seaName,
+                            selected: activeId == spot.id,
+                            accent: marine,
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              vm.setTideSpotId(spot.id);
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildTideSpotOption({
+    required BuildContext ctx,
+    Key? key,
+    required String title,
+    required String subtitle,
+    required bool selected,
+    required Color accent,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: selected ? accent.withValues(alpha: 0.14) : MoserPalette.bg.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: selected ? accent.withValues(alpha: 0.65) : MoserPalette.border,
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: selected ? const Color(0xFFE0F2FE) : MoserPalette.text,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: MoserPalette.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected) Icon(Icons.check_circle_rounded, color: accent, size: 18),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -2944,6 +3186,14 @@ class _HomeScreenState extends State<HomeScreen>
         .map((c) => c.nowInCity(baseUtc: nowUtc, dstEnabled: vm.isDst))
         .toList();
     final sweetSpot = WorldTimeSweetSpot.compute(cityTimesNow);
+    final scrubSlotIdx = (_worldScrubOffsetMin ~/ WorldTimeSweetSpot.slotMinutes)
+        .clamp(0, WorldTimeSweetSpot.totalSlots - 1);
+    final activeBusinessMatches = sweetSpot.slotMatches.isNotEmpty
+        ? sweetSpot.slotMatches[scrubSlotIdx]
+        : 0;
+    final isAtSweetSpot = !_gmtEditMode &&
+        sweetSpot.hasOverlap &&
+        activeBusinessMatches == sweetSpot.maxMatches;
     String? sweetSpotLabel;
     if (sweetSpot.hasOverlap && cities.isNotEmpty) {
       final home = cities.first;
@@ -3030,7 +3280,14 @@ class _HomeScreenState extends State<HomeScreen>
             ],
             const SizedBox(height: 12),
             for (var slotIdx = 0; slotIdx < vm.cityIndices.length; slotIdx++)
-              _buildCityRow(vm, slotIdx, s, p, baseUtc: nowUtc),
+              _buildCityRow(
+                vm,
+                slotIdx,
+                s,
+                p,
+                baseUtc: nowUtc,
+                isAtSweetSpot: isAtSweetSpot,
+              ),
             if (_gmtEditMode) ...[
               const SizedBox(height: 8),
               Row(
@@ -3129,6 +3386,7 @@ class _HomeScreenState extends State<HomeScreen>
     AppStrings s,
     MoserPalette p, {
     required DateTime baseUtc,
+    bool isAtSweetSpot = false,
   }) {
     final cityIdx = vm.cityIndices[slotIdx];
     final info = kCityByIndex[cityIdx] ?? kGmtCities[31];
@@ -3146,18 +3404,51 @@ class _HomeScreenState extends State<HomeScreen>
         astro.solarPhase == SolarPhaseKind.goldenEvening;
     final isBusinessHours = dt.hour >= 9 && dt.hour < 18;
     final isSkyExpanded = !_gmtEditMode && _expandedSkySlot == slotIdx;
+    final isSweetSpotCity = !_gmtEditMode && isAtSweetSpot && isBusinessHours;
+    final isQuietOffHours = !_gmtEditMode && isAtSweetSpot && !isBusinessHours;
+
+    final Color cardBg;
+    final Color cardBorder;
+    final double cardBorderWidth;
+    if (isSkyExpanded) {
+      cardBg = p.dial2.withValues(alpha: 0.52);
+      cardBorder = isSweetSpotCity
+          ? MoserPalette.emerald.withValues(alpha: 0.72)
+          : p.accent.withValues(alpha: 0.72);
+      cardBorderWidth = 1.25;
+    } else if (isSweetSpotCity) {
+      cardBg = const Color(0xFF0A241E);
+      cardBorder = MoserPalette.emerald.withValues(alpha: 0.64);
+      cardBorderWidth = 1.25;
+    } else if (!_gmtEditMode && isBusinessHours) {
+      cardBg = const Color(0xFF0A1C1B);
+      cardBorder = MoserPalette.emerald.withValues(alpha: 0.34);
+      cardBorderWidth = 1.0;
+    } else {
+      cardBg = MoserPalette.card2;
+      cardBorder = (slotIdx == 0 && !isQuietOffHours)
+          ? p.accent.withValues(alpha: 0.65)
+          : MoserPalette.border;
+      cardBorderWidth = 1.0;
+    }
 
     return AnimatedContainer(
+      key: Key('gmt-city-card-$slotIdx'),
       duration: const Duration(milliseconds: 220),
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: isSkyExpanded ? p.dial2.withValues(alpha: 0.52) : MoserPalette.card2,
+        color: cardBg,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isSkyExpanded
-              ? p.accent.withValues(alpha: 0.72)
-              : (slotIdx == 0 ? p.accent.withValues(alpha: 0.65) : MoserPalette.border),
-        ),
+        border: Border.all(color: cardBorder, width: cardBorderWidth),
+        boxShadow: isSweetSpotCity
+            ? [
+                BoxShadow(
+                  color: MoserPalette.emerald.withValues(alpha: 0.14),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : null,
       ),
       child: !_gmtEditMode
           ? InkWell(
@@ -3199,12 +3490,18 @@ class _HomeScreenState extends State<HomeScreen>
                                     child: Text(
                                       info.name,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: isQuietOffHours
+                                            ? MoserPalette.text.withValues(alpha: 0.66)
+                                            : MoserPalette.text,
+                                      ),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 5),
                               Row(
                                 children: [
                                   MoserIcon(
@@ -3226,17 +3523,42 @@ class _HomeScreenState extends State<HomeScreen>
                                   if (isBusinessHours) ...[
                                     const SizedBox(width: 8),
                                     Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: const BoxDecoration(
-                                        color: MoserPalette.emerald,
-                                        shape: BoxShape.circle,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: isSweetSpotCity ? 7 : 0,
+                                        vertical: isSweetSpotCity ? 1.5 : 0,
                                       ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      s.gmtBusinessHours,
-                                      style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: MoserPalette.emerald),
+                                      decoration: isSweetSpotCity
+                                          ? BoxDecoration(
+                                              color: MoserPalette.emerald.withValues(alpha: 0.16),
+                                              borderRadius: BorderRadius.circular(999),
+                                              border: Border.all(
+                                                color: MoserPalette.emerald.withValues(alpha: 0.38),
+                                                width: 0.8,
+                                              ),
+                                            )
+                                          : null,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            width: 6,
+                                            height: 6,
+                                            decoration: const BoxDecoration(
+                                              color: MoserPalette.emerald,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            s.gmtBusinessHours,
+                                            style: TextStyle(
+                                              fontSize: 10.5,
+                                              fontWeight: isSweetSpotCity ? FontWeight.w800 : FontWeight.w700,
+                                              color: MoserPalette.emerald,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ],
@@ -3253,7 +3575,11 @@ class _HomeScreenState extends State<HomeScreen>
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w800,
-                                color: p.accent,
+                                color: isSweetSpotCity
+                                    ? Colors.white
+                                    : (isQuietOffHours
+                                        ? MoserPalette.text.withValues(alpha: 0.50)
+                                        : p.accent),
                                 fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
@@ -3261,7 +3587,11 @@ class _HomeScreenState extends State<HomeScreen>
                             Icon(
                               isSkyExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
                               size: 18,
-                              color: isSkyExpanded ? p.accent : MoserPalette.muted.withValues(alpha: 0.7),
+                              color: isSkyExpanded
+                                  ? p.accent
+                                  : (isSweetSpotCity
+                                      ? MoserPalette.emerald.withValues(alpha: 0.85)
+                                      : MoserPalette.muted.withValues(alpha: 0.7)),
                             ),
                           ],
                         ),
@@ -3746,13 +4076,15 @@ class _HomeScreenState extends State<HomeScreen>
           strings: s,
           palette: p,
           onSelectTier: (tier) => _handleTipTap(tier, s),
+          showGitHubSponsors: !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+          onOpenGitHubSponsors: () => vm.openGitHubSponsors(),
         ),
         const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Off-Grid+ (Mobile) · v1.2.0',
+              'Off-Grid+ (Mobile) · v1.2.1',
               style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
             ),
             const Text(' · ', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),

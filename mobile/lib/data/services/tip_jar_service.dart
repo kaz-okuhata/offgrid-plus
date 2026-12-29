@@ -36,7 +36,7 @@ class TipJarService {
     TipTier(id: patronId, defaultUsdPrice: r'$14.99', storePrice: null),
   ];
 
-  // Enabled on iOS (StoreKit 2) only; Android Google Play edition stays 100% non-monetized (no BILLING permission).
+  // Enabled on iOS (StoreKit 2) only; Android GitHub Release APK uses GitHub Sponsors instead of Play Billing.
   bool get isSupportedPlatform =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 

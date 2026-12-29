@@ -118,6 +118,8 @@ class WatchViewModel extends ChangeNotifier {
   List<WatchTelemetrySample> _telemetry = const [];
   List<TravelJournalEntry> _travelJournal = const [];
   bool _useMiles = false;
+  String? _tideSpotId;
+  TideSpot? _autoNearestTideSpot;
   bool _isListening = false;
   String _liveTranscript = '';
   double _voiceLevel = 0.0;
@@ -346,6 +348,16 @@ class WatchViewModel extends ChangeNotifier {
   WatchTelemetrySummary get telemetrySummary => WatchTelemetrySummary.compute(_telemetry);
   List<TravelJournalEntry> get travelJournal => List.unmodifiable(_travelJournal);
   bool get useMiles => _useMiles;
+  String? get tideSpotId => _tideSpotId;
+  bool get isUsingGpsTideSpot => _tideSpotId == null && _autoNearestTideSpot != null;
+  TideSpot? get activeTideSpot => TideInfo.spotById(_tideSpotId) ?? _autoNearestTideSpot;
+  DateTime get tideLocalTime {
+    final spot = activeTideSpot;
+    if (spot != null) {
+      return nowInTimezone(spot.tzName, baseUtc: _now.toUtc());
+    }
+    return currentWatchTime;
+  }
 
   List<int> get travelJournalYears {
     final years = _travelJournal.map((e) => e.year).toSet().toList()..sort((a, b) => b.compareTo(a));
@@ -361,6 +373,34 @@ class WatchViewModel extends ChangeNotifier {
     _useMiles = value;
     await _prefs.setUseMiles(value);
     notifyListeners();
+  }
+
+  Future<bool> openGitHubSponsors() =>
+      _widgetBridge.openExternalUrl('https://github.com/sponsors/kaz-okuhata');
+
+  Future<void> setTideSpotId(String? spotId) async {
+    _tideSpotId = TideInfo.spotById(spotId)?.id;
+    await _prefs.setTideSpotId(_tideSpotId);
+    notifyListeners();
+    if (_tideSpotId == null) {
+      await refreshAutoTideSpot(requestPermission: true);
+    }
+  }
+
+  /// Resolves the nearest offline coastal tide station in memory when Location is
+  /// authorized (or requested via explicit Auto tap) and Tide Spot is Auto (`_tideSpotId == null`).
+  Future<void> refreshAutoTideSpot({bool requestPermission = false}) async {
+    if (_tideSpotId != null) return;
+    final loc = await _widgetBridge.getCoarseLocationIfAuthorized(
+      requestIfNeeded: requestPermission,
+    );
+    final matched = loc != null
+        ? TideInfo.nearestCoastalSpot(lat: loc.lat, lon: loc.lon)
+        : null;
+    if (matched?.id != _autoNearestTideSpot?.id) {
+      _autoNearestTideSpot = matched;
+      notifyListeners();
+    }
   }
 
   static List<TravelJournalEntry> applyTravelTransition({
@@ -542,6 +582,10 @@ class WatchViewModel extends ChangeNotifier {
         .whereType<TravelJournalEntry>()
         .toList();
     _useMiles = await _prefs.getUseMiles();
+    _tideSpotId = TideInfo.spotById(await _prefs.getTideSpotId())?.id;
+    if (_tideSpotId == null) {
+      unawaited(refreshAutoTideSpot());
+    }
     final savedLang = await _prefs.getLang();
     if (savedLang != null && AppStrings.supportedCodes.contains(savedLang)) {
       _langCode = savedLang;
@@ -695,6 +739,7 @@ class WatchViewModel extends ChangeNotifier {
       await _prefs.setTravelNotify(false);
     }
     await _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
+    unawaited(refreshAutoTideSpot());
     notifyListeners();
   }
 

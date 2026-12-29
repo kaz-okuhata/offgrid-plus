@@ -97,6 +97,41 @@ class WidgetBridgeService {
     return null;
   }
 
+  Future<bool> openExternalUrl(String url) async {
+    if (!_isAndroid || !url.startsWith('https://')) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>('openExternalUrl', {'url': url});
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Returns an in-memory coarse coordinate on iOS / Android when Location permission
+  /// is granted (never stores coordinates; only prompts when [requestIfNeeded] is true).
+  Future<({double lat, double lon})?> getCoarseLocationIfAuthorized({
+    bool requestIfNeeded = false,
+  }) async {
+    if (!_canNotify) return null;
+    try {
+      final res = await _channel.invokeMapMethod<String, dynamic>(
+        'getCoarseLocation',
+        {'requestIfNeeded': requestIfNeeded},
+      );
+      if (res == null) return null;
+      final lat = (res['lat'] as num?)?.toDouble();
+      final lon = (res['lon'] as num?)?.toDouble();
+      if (lat == null || lon == null) return null;
+      return (lat: lat, lon: lon);
+    } on MissingPluginException {
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> syncSnapshot({
     required MoserFumeTheme theme,
     required GmtCity activeCity,

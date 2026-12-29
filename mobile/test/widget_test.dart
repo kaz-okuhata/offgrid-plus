@@ -55,7 +55,7 @@ void main() {
       expect(AppStrings.of('ja').errBluetoothOff, 'Bluetooth をオンにしてください');
     });
 
-    test('TipJarService is enabled on iPhone only (Android stays non-monetized)', () {
+    test('TipJarService is enabled on iPhone only (Android uses GitHub Sponsors)', () {
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       final tipJar = TipJarService();
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
@@ -871,8 +871,9 @@ void main() {
     );
     expect(footer, findsOneWidget);
     expect(find.text('Off-Grid+ (Mobile) · v1.1.0'), findsNothing);
-    expect(find.text('開発者を応援する（Tip Jar）'), findsNothing);
-    expect(find.text('Support Off-Grid+ (Tip Jar)'), findsNothing);
+    // On Android (GitHub Release APK), GitHub Sponsors link is shown instead of StoreKit price tiers.
+    expect(find.byKey(const Key('android-sponsors-btn')), findsOneWidget);
+    expect(find.text(r'$2.99'), findsNothing);
   });
 
   testWidgets('Settings shows Tip Jar after store prices load', (tester) async {
@@ -1158,6 +1159,17 @@ void main() {
     } else if (demoJa.evaluate().isNotEmpty) {
       await tester.tap(demoJa);
       await tester.pumpAndSettle();
+    } else {
+      final settingsJa = find.text('設定');
+      final settingsEn = find.text('Settings');
+      await tester.tap(settingsJa.evaluate().isNotEmpty ? settingsJa : settingsEn);
+      await tester.pumpAndSettle();
+      final btnEn = find.text('Try Demo Mode');
+      final btnJa = find.text('デモモードで試す');
+      final target = btnEn.evaluate().isNotEmpty ? btnEn : btnJa;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
     }
 
     final gmtJa = find.text('GMT都市');
@@ -1168,14 +1180,40 @@ void main() {
     expect(find.byKey(const Key('world-time-scrubber-track')), findsOneWidget);
     expect(find.byKey(const Key('gmt-city-sky-0')), findsNothing);
 
+    await tester.ensureVisible(find.byKey(const Key('gmt-city-row-0')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('gmt-city-row-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('gmt-city-sky-0')), findsOneWidget);
 
     // Tap again collapses cleanly
+    await tester.ensureVisible(find.byKey(const Key('gmt-city-row-0')));
     await tester.tap(find.byKey(const Key('gmt-city-row-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('gmt-city-sky-0')), findsNothing);
+
+    // Jump to Sweet Spot and verify participating city cards highlight in emerald surface
+    final sweetBtn = find.byKey(const Key('world-scrubber-sweetspot-btn'));
+    expect(sweetBtn, findsOneWidget);
+    await tester.ensureVisible(sweetBtn);
+    await tester.tap(sweetBtn);
+    await tester.pumpAndSettle();
+
+    var highlightedCount = 0;
+    var quietCount = 0;
+    for (var i = 0; i < 6; i++) {
+      final f = find.byKey(Key('gmt-city-card-$i'));
+      if (f.evaluate().isEmpty) break;
+      final c = tester.widget<AnimatedContainer>(f);
+      final dec = c.decoration as BoxDecoration?;
+      if (dec?.color == const Color(0xFF0A241E)) {
+        highlightedCount++;
+      } else {
+        quietCount++;
+      }
+    }
+    expect(highlightedCount, greaterThanOrEqualTo(3));
+    expect(quietCount, greaterThanOrEqualTo(1));
   });
 
   test('TideInfo computes coastal high/low tides, spring/neap cycles, and inland fallback', () {
@@ -1188,6 +1226,8 @@ void main() {
     expect(fullMoonCoastal.cycleKind, TideCycleKind.spring);
     expect(fullMoonCoastal.tidalForcePercent, greaterThanOrEqualTo(95));
     expect(fullMoonCoastal.curve24h.length, 49);
+    expect(fullMoonCoastal.curve12h.length, 73);
+    expect(fullMoonCoastal.curve12h[36], closeTo(fullMoonCoastal.normalizedLevel, 0.001));
     expect(fullMoonCoastal.nextHighText, matches(RegExp(r'^\d{2}:\d{2}$')));
     expect(fullMoonCoastal.nextLowText, matches(RegExp(r'^\d{2}:\d{2}$')));
 
@@ -1224,5 +1264,126 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hero-tide-face')), findsOneWidget);
     expect(find.byKey(const ValueKey('hero-solar-face')), findsNothing);
+  });
+
+  test('TideInfo longitude-corrected phase aligns with real tides (London, Tokyo, Singapore, Phuket vs Bangkok)', () {
+    // 2026-12-28 02:35 UTC (= 02:35 GMT London, 09:35 ICT Bangkok/Phuket, 10:35 SGT Singapore, 11:35 JST Tokyo)
+    final utcInstant = DateTime.utc(2026, 12, 28, 2, 35);
+
+    // London: Official High ~04:37, Low ~11:32 -> must be RISING at 02:35 UTC (NOT inverted!)
+    final londonDt = nowInTimezone('Europe/London', baseUtc: utcInstant);
+    final london = TideInfo.compute(cityName: 'LONDON', cityLocalTime: londonDt, moonPhase: 0.62);
+    expect(london.isRising, isTrue);
+    expect(london.seaLabel, 'Thames Estuary');
+
+    // Tokyo: Official Low ~13:57, High ~19:26 -> must be FALLING at 11:35 JST
+    final tokyoDt = nowInTimezone('Asia/Tokyo', baseUtc: utcInstant);
+    final tokyo = TideInfo.compute(cityName: 'TOKYO', cityLocalTime: tokyoDt, moonPhase: 0.62);
+    expect(tokyo.isRising, isFalse);
+    expect(tokyo.seaLabel, 'Tokyo Bay');
+
+    // Singapore: Official High ~13:55, Low ~20:54 -> must be RISING at 10:35 SGT
+    final sgDt = nowInTimezone('Asia/Singapore', baseUtc: utcInstant);
+    final sg = TideInfo.compute(cityName: 'SINGAPORE', cityLocalTime: sgDt, moonPhase: 0.62);
+    expect(sg.isRising, isTrue);
+    expect(sg.seaLabel, 'Singapore Strait');
+
+    // Bangkok (Gulf of Thailand) vs Phuket (Andaman Sea) at the exact same 09:35 UTC+7:
+    // Physically opposite basins (~6h apart): Bangkok is past High (falling), Phuket is rising to ~13:50 High.
+    final ictDt = nowInTimezone('Asia/Bangkok', baseUtc: utcInstant);
+    final bangkok = TideInfo.compute(cityName: 'BANGKOK', cityLocalTime: ictDt, moonPhase: 0.62);
+    final phuketSpot = TideInfo.spotById('phuket')!;
+    final phuket = TideInfo.compute(
+      cityName: 'BANGKOK',
+      cityLocalTime: ictDt,
+      moonPhase: 0.62,
+      spotOverride: phuketSpot,
+    );
+    expect(bangkok.isRising, isFalse);
+    expect(phuket.isRising, isTrue);
+    expect(phuket.locationName, 'PHUKET');
+    expect(phuket.seaLabel, 'Andaman Sea');
+    expect(phuket.isCustomSpot, isTrue);
+  });
+
+  testWidgets('Tide Spot picker overrides Tide location to Phuket without changing watch city', (tester) async {
+    SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+    await tester.pumpWidget(const MoserOffGridApp());
+    await tester.pumpAndSettle();
+
+    final demoEn = find.text('Try Demo Mode');
+    if (demoEn.evaluate().isNotEmpty) {
+      await tester.tap(demoEn);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byKey(const Key('hero-solar-tide-flip-btn')));
+    await tester.pumpAndSettle();
+
+    // Tap Tide Spot pill -> opens modal bottom sheet without flipping back to Solar
+    await tester.tap(find.byKey(const ValueKey('tide-spot-picker-btn')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hero-tide-face')), findsOneWidget);
+    expect(find.byKey(const ValueKey('tide-spot-phuket')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('tide-spot-phuket')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('PHUKET'), findsWidgets);
+    expect(find.textContaining('Andaman Sea'), findsOneWidget);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('moser_tide_spot_v1'), 'phuket');
+  });
+
+  test('TideInfo.nearestCoastalSpot matches Khao Lak, Phuket, Tokyo and returns null inland', () {
+    // 27 resorts across all 4 regions
+    expect(TideInfo.resortSpots.length, 27);
+    for (final r in TideRegion.values) {
+      expect(TideInfo.spotsForRegion(r), isNotEmpty);
+    }
+    expect(TideInfo.nearestCoastalSpot(lat: 8.65, lon: 98.25)?.id, 'khao_lak');
+    expect(TideInfo.nearestCoastalSpot(lat: 7.88, lon: 98.39)?.id, 'phuket');
+    expect(TideInfo.nearestCoastalSpot(lat: 35.68, lon: 139.65)?.name, 'TOKYO');
+    expect(TideInfo.nearestCoastalSpot(lat: 47.70, lon: 8.64), isNull); // Schaffhausen (inland)
+  });
+
+  testWidgets('Auto Tide Spot selects nearest coast (Khao Lak) when iOS coarse location is authorized', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    var coarseCalled = 0;
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'getCoarseLocation') {
+          coarseCalled++;
+          return {'lat': 8.65, 'lon': 98.25}; // Khao Lak, Thailand
+        }
+        return null;
+      },
+    );
+    try {
+      SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+      await tester.pumpWidget(const MoserOffGridApp());
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      final demoEn = find.text('Try Demo Mode');
+      if (demoEn.evaluate().isNotEmpty) {
+        await tester.tap(demoEn);
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tap(find.byKey(const Key('hero-solar-tide-flip-btn')));
+      await tester.pumpAndSettle();
+
+      expect(coarseCalled, greaterThan(0));
+      expect(find.textContaining('KHAO LAK'), findsWidgets);
+      expect(find.textContaining('Andaman Sea · GPS'), findsOneWidget);
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 }

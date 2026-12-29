@@ -185,15 +185,15 @@ class _TideHorizonPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     const padX = 14.0;
-    const topY = 10.0;
-    final botY = h - 10.0;
+    const topY = 8.0;
+    final botY = h - 7.0;
     final midY = (topY + botY) * 0.5;
     final spanX = math.max(1.0, w - padX * 2);
-    final ampY = (botY - topY) * 0.5;
+    final ampSpan = botY - topY;
 
     // Mean sea-level dashed hairline (aligns visually with Solar horizon line)
     final dashPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.14)
+      ..color = Colors.white.withValues(alpha: 0.13)
       ..strokeWidth = 1.0
       ..strokeCap = StrokeCap.round;
     var dx = 0.0;
@@ -206,101 +206,142 @@ class _TideHorizonPainter extends CustomPainter {
       dx += 7.0;
     }
 
-    final samples = tide.curve24h;
-    if (samples.length < 2) return;
+    // Subtle 06 / 12 / 18 hour reference ticks on the mean sea-level hairline
+    final tickPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.18)
+      ..strokeWidth = 1.0;
+    for (final frac in const [0.25, 0.5, 0.75]) {
+      final tx = padX + spanX * frac;
+      canvas.drawLine(Offset(tx, midY - 3.0), Offset(tx, midY + 3.0), tickPaint);
+    }
 
-    Offset samplePt(int i) {
+    final samples = tide.curve24h;
+    if (samples.length < 3) return;
+
+    final pts = List<Offset>.generate(samples.length, (i) {
       final frac = i / (samples.length - 1);
       final x = padX + spanX * frac;
-      final y = botY - samples[i] * (ampY * 2.0);
+      final y = botY - samples[i] * ampSpan;
       return Offset(x, y);
-    }
+    });
 
-    // Build smooth cubic path across 24h tide curve
-    final wavePath = Path();
-    final fillPath = Path();
-    final p0 = samplePt(0);
-    wavePath.moveTo(p0.dx, p0.dy);
-    fillPath.moveTo(p0.dx, h);
-    fillPath.lineTo(p0.dx, p0.dy);
-
-    for (var i = 0; i < samples.length - 1; i++) {
-      final a = samplePt(i);
-      final b = samplePt(i + 1);
-      final cx = (a.dx + b.dx) * 0.5;
-      wavePath.cubicTo(cx, a.dy, cx, b.dy, b.dx, b.dy);
-      fillPath.cubicTo(cx, a.dy, cx, b.dy, b.dx, b.dy);
+    // Build a silky C1-continuous quadratic midpoint curve across full 24h (zero staircase stepping)
+    final fullWave = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (var i = 1; i < pts.length - 1; i++) {
+      final mid = Offset(
+        (pts[i].dx + pts[i + 1].dx) * 0.5,
+        (pts[i].dy + pts[i + 1].dy) * 0.5,
+      );
+      fullWave.quadraticBezierTo(pts[i].dx, pts[i].dy, mid.dx, mid.dy);
     }
-    fillPath
-      ..lineTo(samplePt(samples.length - 1).dx, h)
+    fullWave.lineTo(pts.last.dx, pts.last.dy);
+
+    final fullFill = Path.from(fullWave)
+      ..lineTo(pts.last.dx, h)
+      ..lineTo(pts.first.dx, h)
       ..close();
 
-    // Deep marine Fumé gradient under wave
+    final curX = padX + spanX * tide.currentDayProgress;
+    final curY = botY - tide.normalizedLevel * ampSpan;
+    final curPt = Offset(curX, curY);
+
+    // 1) Past portion (left of NOW): calm subdued tide curve & faint tint
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(0, 0, curX, h));
     canvas.drawPath(
-      fillPath,
+      fullFill,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            accent.withValues(alpha: tide.isCoastal ? 0.24 : 0.12),
+            accent.withValues(alpha: tide.isCoastal ? 0.10 : 0.05),
             accent.withValues(alpha: 0.0),
           ],
         ).createShader(Rect.fromLTRB(padX, topY, w - padX, h)),
     );
-
-    // Subtle ambient glow + crisp wave stroke
     canvas.drawPath(
-      wavePath,
+      fullWave,
       Paint()
-        ..color = accent.withValues(alpha: 0.24)
-        ..strokeWidth = 6.0
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.36 : 0.24)
+        ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
+    canvas.restore();
+
+    // 2) Upcoming portion (right of NOW): luminous marine glow & crisp full-contrast curve
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(curX, 0, w, h));
+    canvas.drawPath(
+      fullFill,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            accent.withValues(alpha: tide.isCoastal ? 0.30 : 0.14),
+            accent.withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromLTRB(padX, topY, w - padX, h)),
+    );
+    canvas.drawPath(
+      fullWave,
+      Paint()
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.26 : 0.12)
+        ..strokeWidth = 6.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
     );
     canvas.drawPath(
-      wavePath,
+      fullWave,
       Paint()
-        ..color = accent.withValues(alpha: tide.isCoastal ? 0.92 : 0.55)
-        ..strokeWidth = 2.4
+        ..color = accent.withValues(alpha: tide.isCoastal ? 0.96 : 0.62)
+        ..strokeWidth = 2.5
         ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
     );
+    canvas.restore();
 
-    // Mark local peaks & troughs with subtle watchmaker dots
-    for (var i = 1; i < samples.length - 1; i++) {
-      final isPeak = samples[i] > samples[i - 1] && samples[i] >= samples[i + 1];
-      final isTrough = samples[i] < samples[i - 1] && samples[i] <= samples[i + 1];
-      if (isPeak || isTrough) {
-        final pt = samplePt(i);
+    // Mark High (peaks) and Low (troughs) turning points across the 24h tide drama
+    if (tide.isCoastal) {
+      for (var i = 1; i < samples.length - 1; i++) {
+        final isPeak = samples[i] > samples[i - 1] && samples[i] >= samples[i + 1];
+        final isTrough = samples[i] < samples[i - 1] && samples[i] <= samples[i + 1];
+        if (!isPeak && !isTrough) continue;
+        final pt = pts[i];
+        if ((pt.dx - curX).abs() < 14.0) continue;
+        final isFuture = pt.dx >= curX;
         canvas.drawCircle(
           pt,
           2.6,
-          Paint()..color = isPeak ? MoserPalette.text.withValues(alpha: 0.85) : accent.withValues(alpha: 0.65),
+          Paint()
+            ..color = isPeak
+                ? MoserPalette.text.withValues(alpha: isFuture ? 0.92 : 0.42)
+                : accent.withValues(alpha: isFuture ? 0.85 : 0.40),
         );
       }
     }
 
-    // Current-time luminous marine pearl on the wave
-    final curX = padX + spanX * tide.currentDayProgress;
-    final curY = botY - tide.normalizedLevel * (ampY * 2.0);
-    final curPt = Offset(curX, curY);
-
+    // Current-time luminous marine pearl on the 24h wave
     canvas.drawCircle(
       curPt,
-      16.0,
+      15.0,
       Paint()
         ..shader = RadialGradient(
-          colors: [accent.withValues(alpha: 0.54), accent.withValues(alpha: 0.0)],
-        ).createShader(Rect.fromCircle(center: curPt, radius: 16.0)),
+          colors: [accent.withValues(alpha: 0.56), accent.withValues(alpha: 0.0)],
+        ).createShader(Rect.fromCircle(center: curPt, radius: 15.0)),
     );
-    canvas.drawCircle(curPt, 5.5, Paint()..color = MoserPalette.text);
+    canvas.drawCircle(curPt, 5.2, Paint()..color = MoserPalette.text);
     canvas.drawCircle(
       curPt,
-      5.5,
+      5.2,
       Paint()
         ..color = accent
-        ..strokeWidth = 1.6
+        ..strokeWidth = 1.8
         ..style = PaintingStyle.stroke,
     );
   }
@@ -309,5 +350,7 @@ class _TideHorizonPainter extends CustomPainter {
   bool shouldRepaint(covariant _TideHorizonPainter oldDelegate) =>
       oldDelegate.tide.currentDayProgress != tide.currentDayProgress ||
       oldDelegate.tide.normalizedLevel != tide.normalizedLevel ||
+      oldDelegate.tide.locationName != tide.locationName ||
+      oldDelegate.tide.isCoastal != tide.isCoastal ||
       oldDelegate.accent != accent;
 }

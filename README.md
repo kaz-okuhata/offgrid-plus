@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.2.0`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.1`)
 
 > [!WARNING]
 > **ご注意（非公式アプリ・自己責任でのご利用について）**
@@ -8,13 +8,13 @@
 
 > **Language / 言語**: **日本語** | [English](./README.en.md)
 > **アプリ名**: `Off-Grid+`（Calibre D10 Companion）
-> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.0+1`）
-> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`v1.2.0` 公開中）
+> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.1+1`）
+> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`v1.2.1` 公開中）
 
 <!-- Quick Navigation Menu -->
 | ドキュメント | ページ内メニュー | リソース & リリース |
 | :--- | :--- | :--- |
-| [日本語 README](./README.md) · [English](./README.en.md) | [v1.2.0 新機能ハイライト](#whats-new-in-v120--world-time-observatory--天文潮汐コンプリケーション) · [v1.1.1 ハイライト](#whats-new-in-v111--開くだけで繋がり旅と精度を見守るスマートコンパニオン) | [紹介ページ & 26秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
+| [日本語 README](./README.md) · [English](./README.en.md) | [v1.2.1 新機能ハイライト](#whats-new-in-v121--三重調和潮汐エンジン世界27リゾート--最寄り海岸gps) · [v1.2.0 ハイライト](#whats-new-in-v120--world-time-observatory--天文潮汐コンプリケーション) | [紹介ページ & 34秒デモ動画 (LP)](https://kaz-okuhata.github.io/offgrid-plus/) · [App Store](https://apps.apple.com/app/id6850928474) |
 | [サポート / FAQ](./SUPPORT.md) · [プライバシー](./PRIVACY.md) | [オンデバイス自然語](#オンデバイス自然語コマンドガイドaiapiキー不要完全オフライン) · [使い方 & ゲストモード](#使い方エンドユーザー向け) | [Web 版 (`web/`)](./web) · [モバイル版 (`mobile/`)](./mobile) |
 | [ライセンス (AGPL-3.0)](./LICENSE) | [システム構成](#システム構成図) · [ファイルマップ](#リポジトリ構成全ファイルマップ) · [引き継ぎ仕様](#ai-エージェント開発者向け-100-引き継ぎ技術仕様) | [図解 (`docs/`)](./docs) · [Releases (APK)](https://github.com/kaz-okuhata/offgrid-plus/releases) |
 
@@ -25,12 +25,35 @@
 <p align="center">
   <a href="https://apps.apple.com/app/id6850928474"><strong> App Store でダウンロード</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>紹介ページ &amp; 26秒デモ動画を見る</strong></a>
+  <a href="https://kaz-okuhata.github.io/offgrid-plus/"><strong>紹介ページ &amp; 34秒デモ動画を見る</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest"><strong>Android 版 APK</strong></a>
 </p>
 
 **H. Moser & Cie. Streamliner Off-Grid（Calibre D10 / Sequent 基盤）** を、公式アプリなし・バックエンド不要・完全オフラインで操作できる **ネイティブ iOS / Android アプリ（Flutter）＋ セルフホスト Web Bluetooth PWA** スイートです。
+
+---
+
+## What's New in `v1.2.1` — 三重調和潮汐エンジン・世界 27 リゾート & 最寄り海岸 GPS
+
+<p align="center">
+  <img src="./docs/v1.2.1-mareographe-resorts.svg" alt="Off-Grid+ v1.2.1 — M2+S2+K1 Diurnal-Inequality Tides, 27 Curated Coastal Resorts Across 4 Regions & Opt-In Zero-Storage Nearest-Coast GPS" width="100%" />
+</p>
+
+> **海辺のリゾートで本当に使える潮汐計へ。経度補正と日潮不等、世界 27 リゾート、そして座標を一切残さない最寄り海岸オートセレクト。**  
+> `v1.2.1+1` では、Maréographe（潮汐コンプリケーション）を物理モデル・スポット数・波形美・プライバシー設計のすべてにわたって徹底的に磨き上げました。
+
+| | 新機能・改善点 | 体験のポイント |
+| :--- | :--- | :--- |
+| **01** | **経度補正・三重調和潮汐エンジン（`M2+S2+K1` 日潮不等）** | 各地の経度（`lon / 15°`）を厳密に反映したローカル月南中計算と **`0.62·M2 + 0.24·S2 + 0.14·K1`** の三重調和モデルへ刷新。満潮・干潮の位相ズレを解消し、1 日 2 回の満潮・干潮の高さが異なるリアルな **日潮不等（Diurnal Inequality）** まで 100% オフラインで再現します。 |
+| **02** | **世界 27 沿岸リゾート & 23 沿岸ウォッチ都市（4 地域別ピッカー）** | **Off-Grid 本体に登録されている 37 都市は主要都市・内陸都市が中心で、海辺のリゾートの潮汐まではカバーできないため**、時計の GMT 都市設定を変えずに選べる専用リゾート 27 カ所を新設。潮汐カードのピルから **アジア・日本（9：プーケット・カオラック・サムイ島・バリ・ダナン・セブ/ボラカイ・沖縄・湘南・グアム）**、**太平洋・インド洋（6：ワイキキ・ボラボラ・フィジー・ゴールドコースト・モルディブ・セーシェル）**、**欧州・地中海（6：ニース・アマルフィ・イビサ・サントリーニ・ビアリッツ・アルガルヴェ）**、**米州・カリブ海（6：マイアミ・バハマ・セントバーツ・カンクン・カボ・マリブ）** を 6 言語で即座に選択・保存（`moser_tide_spot_v1`）。23 の沿岸ウォッチ都市にも海域・港湾名と局地潮汐補正を内蔵しています。 |
+| **03** | **オプトイン最寄り海岸 GPS オートセレクト（座標非保存・iOS / Android）** | デフォルトの **`Auto`** モードでは、位置情報が許可済みの場合に低消費電力の粗位置（`1–3km` 精度・**座標は一切保存・送信しない**）で 250 km 圏内の最寄り海岸（全 50 スポット）を自動選択。GPS 照準アイコン＋`· GPS` バッジで現在地の海を表示し、内陸にいる場合は誠実に「月の潮汐力（%）」へフォールバックします。 |
+| **04** | **シルク品質 C1 連続 24 時間潮汐波 & GMT Sweet Spot 都市カード強調** | 2 次ベジェ中点補間による滑らかな 24 時間潮汐波形へ刷新（`NOW` 左は過去・右はマリン発光、`06/12/18` 目盛り）。さらに GMT タブの **Sweet Spot 到達時** に該当する営業時間都市のカード全体がエメラルド・ダークグラス＋発光枠＋白文字時刻で鮮明に浮かび上がり、非営業時間都市との対比がひと目で分かるようになりました。 |
+
+> [!NOTE]
+> **なぜ Off-Grid 登録の 37 都市とは別に「27 の海辺リゾート」を追加したのか？**
+> - Calibre D10 / Off-Grid 本体に内蔵されている 37 の GMT 都市は、東京・バンコク・ロンドン・シャフハウゼンといった **世界の主要都市・内陸都市が中心** であり、プーケット・カオラック・沖縄・湘南・バリ・ボラボラ・モルディブ・イビサといった **海辺のリゾートの潮汐には対応できません**。
+> - そのため `v1.2.1` では、**時計本体の GMT 都市設定を一切変更せずに** 潮汐計（Maréographe）だけで選べる **27 の専用リゾート（4 地域）** を独立収録しました。たとえば時計の Home は `BANGKOK` のまま、潮汐だけ `Phuket` や `Khao Lak` を表示でき、iOS で位置情報が許可済みならデフォルトの `Auto` が 250 km 圏内の最寄り海岸へ自動で合わせます。
 
 ---
 
@@ -78,13 +101,13 @@
 
 ### プラットフォーム別バージョン・機能対応表（iOS / Android / Web）
 
-iOS・Android は同じ Flutter コードベース（`1.2.0+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 通知トリガー）の違いは以下のとおりです。
+iOS・Android は同じ Flutter コードベース（`1.2.1+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 位置情報トリガー）の違いは以下のとおりです。
 
-| 機能カテゴリ | iOS (`v1.2.0+1`) | Android (`v1.2.0+1`) | Web (`v1.1.0`) | 違い・補足 |
+| 機能カテゴリ | iOS (`v1.2.1+1`) | Android (`v1.2.1+1`) | Web (`v1.1.0`) | 違い・補足 |
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory（24h スクラバー & Sweet Spot）** | ✅ | ✅ | — | 24 時間同時プレビュー・ビジネス重複ハイライト・Destination Sky 展開 |
 | **Travel Photographer's Sky（Golden/Blue Hour & `-15m`）** | ✅ | ✅ | — | 色温度太陽弧・太陽高度/方位角・ワンタップ `-15m` 時計アラーム |
-| **Maréographe（3D フリップ月齢潮汐計）** | ✅ | ✅ | — | 完全オフライン M2/S2 潮汐モデル（沿岸は潮汐波、内陸は月の潮汐力 %） |
+| **Maréographe（3D フリップ潮汐計・27 リゾート & `M2+S2+K1`）** | ✅ | ✅ | — | 経度補正・日潮不等 24h シルク潮汐波・4 地域 27 リゾート＋23 沿岸都市・オプトイン最寄り海岸粗位置 GPS 自動選択（iOS / Android 両対応） |
 | **BLE 接続・ハンドシェイク・自動再接続** | ✅ | ✅ | ✅ *(手動)* | iOS/Android とも起動時サイレント自動接続対応。Android は切断後の BLE クールダウン待機も内蔵 |
 | **クイックアラーム 2（1回だけ鳴動・±30秒丸め）** | ✅ | ✅ | ✅ | 36目盛りホロジカルゲージ・次回接続時自動 OFF |
 | **クイックアラーム端末通知（任意・デフォルト OFF）** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` / Android: `AlarmManager` 正確アラーム（`QuickAlarmNotify.kt`） |
@@ -97,7 +120,7 @@ iOS・Android は同じ Flutter コードベース（`1.2.0+1`）で **アプリ
 | **NOAA 太陽軌道・季節星座 & アンティーク・ムーンフェイス** | ✅ | ✅ | — | 全 37 都市完全オフライン計算（アプリ本体は iOS/Android 完全同一） |
 | **Dynamic Island & ロック画面 Live Activity** | ✅ | — | — | iOS `ActivityKit` 固有機能（Android はアプリ内ライブカウントダウン＋端末通知で対応） |
 | **Home / Lock Screen ウィジェット（`↻` 即時同期）** | ✅ | — | — | iOS `WidgetKit` 固有機能（Android ウィジェットは未実装） |
-| **アプリ内 Tip Jar（ドネーション）** | ✅ | — | — | iOS は StoreKit 2 消耗型 IAP。Android は Google Play Non-Trader プライバシー保護のため完全非課金（Billing SDK 非搭載）。Web は GitHub Sponsors |
+| **アプリ内 Tip Jar / 応援導線** | ✅ *(StoreKit 2)* | ✅ *(GitHub Sponsors)* | ✅ *(GitHub Sponsors)* | iOS は StoreKit 2 消耗型 IAP（外部課金リンクなし）。Android（`com.offgridplus.companion`）は Billing SDK 非搭載＋設定画面に GitHub Sponsors リンク |
 
 ---
 
@@ -354,7 +377,7 @@ flowchart LR
 | `mobile/lib/data/services/moser_ble_service.dart` | `flutter_blue_plus` ドライバ（`BluetoothAdapterState.on` 待機、`systemDevices` 確認、名前/Manufacturer ID `0x61C2`/Service UUID 3重マッチ、再接続時 Char バインド保証、正秒境界 RTC 同期、`0x180A` 端末情報読み取り） |
 | `mobile/lib/data/services/ai_watch_parser_service.dart` | BYOK マルチプロバイダー AI パーサー（OpenAI / Gemini / Claude / Custom、`AiModelOption` プルダウン定義、`temperature` 非送信） |
 | `mobile/lib/data/services/voice_input_service.dart` | 依存ゼロのネイティブ音声認識ブリッジ（`MethodChannel('moser/voice')`、`onPartial` リアルタイム文字起こし＋`onLevel` 音量 RMS 配信） |
-| `mobile/lib/data/services/tip_jar_service.dart` | 依存ゼロの消耗型 Tip Jar ブリッジ（`MethodChannel('offgrid/tipjar')`、iOS StoreKit 2 / Android Play Billing、USD `$2.99` / `$7.99` / `$14.99` 基準） |
+| `mobile/lib/data/services/tip_jar_service.dart` | 依存ゼロの消耗型 Tip Jar ブリッジ（`MethodChannel('offgrid/tipjar')`、iOS StoreKit 2 専用、USD `$2.99` / `$7.99` / `$14.99` 基準。Android は完全非課金） |
 | `mobile/lib/data/services/local_prefs_service.dart` | `SharedPreferences`（設定・履歴・1回だけアラーム自動OFFメタ）＋ `flutter_secure_storage: ^11.2.0`（Keychain/Keystore 暗号化 API キー保存） |
 | `mobile/lib/ui/features/home/view_models/watch_view_model.dart` | 全状態管理（未接続時自動接続＋全状態ハイドレーション、即時反映トグル＋失敗時ロールバック、1回だけ Alarm 2 次回接続自動 OFF、音声・AI 履歴） |
 | `mobile/lib/ui/features/home/views/home_screen.dart` | 5タブ画面本体（`PageView.builder` 左右スワイプ＋タブタップ即時 `jumpToPage`、各タブ独立 `ScrollController`、カスタムダークグラス・モーザートグル、ロック表示/編集モードの API キー & `m1_user_id`、手動時刻同期は設定タブへ集約） |
@@ -364,8 +387,8 @@ flowchart LR
 | `mobile/lib/ui/core/voice_wave.dart` | **(`v1.1.0` 刷新)** 60fps 高感度 RMS 連動・純粋音波リップル（極細5重同心円）＋2重即時 RMS 振動ハロー＋24目盛り極細コンパスリング（中央マイクアイコンなし・ボイスステージ高さ `110px` / デフォルト `92px`・感度ブースト `((raw - 0.07) / 0.52)^0.72`） |
 | `mobile/lib/ui/core/chime_player.dart` | 完全オフライン 16-bit PCM WAV 2音チャイム（`C6 → G6`、`audioplayers` + iOS `playback / mixWithOthers`） |
 | `mobile/lib/ui/core/i18n.dart` / `moser_icons.dart` / `theme.dart` | 6言語完全辞書・案CカスタムSVG・3種フュメテーマ |
-| `mobile/lib/domain/models/astronomy.dart` | **(`v1.1.0`)** GPS・通信不要のオフライン NOAA 太陽位置（日の出・日の入り・太陽高度進捗）＆月齢計算モデル（全37都市座標内蔵） |
-| `mobile/lib/data/services/widget_bridge_service.dart` | **(`v1.1.0`)** 依存ゼロの iOS WidgetKit / Live Activity ネイティブブリッジ（`MethodChannel('offgrid/widget')`、`offgridplus://` Deep Link パーサー、`forceReload` テーマ即時同期） |
+| `mobile/lib/domain/models/astronomy.dart` | **(`v1.2.1` 刷新)** GPS・通信不要のオフライン NOAA 太陽位置（日の出・日の入り・太陽高度/方位角・Golden/Blue Hour）＆月齢計算、経度補正 **三重調和 `M2+S2+K1` 潮汐エンジン（`TideInfo`）**、4 地域 27 沿岸リゾート（`TideSpot` / `TideRegion`）＋23 沿岸ウォッチ都市の海域/港湾名＆局地補正（`_coastalLunitidalHours`）、250km 圏内最寄り海岸 Haversine 検索（`TideInfo.nearestCoastalSpot`） |
+| `mobile/lib/data/services/widget_bridge_service.dart` | **(`v1.2.1` 拡張)** 依存ゼロの iOS WidgetKit / Live Activity / 通知 / 共有 / 粗位置ネイティブブリッジ（`MethodChannel('offgrid/widget')`、`offgridplus://` Deep Link、`forceReload` テーマ同期、`getCoarseLocationIfAuthorized()`） |
 | `mobile/lib/ui/core/solar_horizon.dart` | **(`v1.1.0`)** アプリ本体向けの大型 64px Solar Horizon Arc（12条太陽オーブ／漆黒夜空＋季節・南北半球6星座）＆ 34px アンティーク・ムーンフェイス（月齢連動4表情） |
 | `mobile/ios/Shared/OffGridSharedState.swift` | **(`v1.1.0`)** Runner と Widget Extension 間で共有する App Group スナップショット（`UserDefaults`＋`Library/Application Support/*.json` アトミック二重保存＋旧 Cache フォールバック、`widgetVisibleEquals`）・3フュメパレット・ミニ文字盤・NOAA 天文計算＆Solar Horizon View |
 | `mobile/ios/Shared/OffGridAlarmAttributes.swift` | **(`v1.1.0`)** ActivityKit `ActivityAttributes` 定義（`startedAt` / `targetDate` / `themeId` / `cityLabel` / `alarmTimeText` / `minutesSet` / `presetLabel`） |
@@ -375,10 +398,9 @@ flowchart LR
 | `mobile/ios/Runner/SceneDelegate.swift` | **(`v1.1.0`)** Deep Link（`offgridplus://`）受信、フォアグラウンド復帰時の期限切れ Live Activity 清掃、`sceneWillResignActive` での遅延ウィジェット同期フラッシュ |
 | `mobile/ios/Runner/AppDelegate.swift` | iOS `SFSpeechRecognizer` + `AVAudioEngine` リアルタイム RMS 計測、StoreKit 2 消耗型 Tip Jar（`offgrid/tipjar`）、**WidgetKit 省予算同期＆ActivityKit 制御（`offgrid/widget`）** ネイティブ実装 |
 | `mobile/ios/Runner/OffGridTipJar.storekit` | Xcode ローカル課金テスト用 StoreKit Configuration（USD `$2.99` / `$7.99` / `$14.99`） |
-| `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer` による `moser/voice` 実装。認識はアプリ内で行い、途中経過と音量を `onPartial` / `onLevel` で返す。Watch Passport の PNG は `FileProvider` 経由でシステムの共有シートへ渡す。Tip Jar は `offgrid/tipjar` |
-| `mobile/android/app/src/main/kotlin/.../TipJarBilling.kt` | Google Play Billing の消耗型 Tip Jar（`offgrid_tip_coffee` / `offgrid_tip_lunch` / `offgrid_tip_patron`）。購入後に consume して再購入できるようにする |
-| `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.0`)** 色温度グラデーション太陽弧・Blue Hour・太陽高度/方位角、オフライン M2/S2 潮汐波（Maréographe）、24時間ホロジカル・タイムスクラバー（Sweet Spot ハイライト＋稼働都市カウンター） |
-| `mobile/test/widget_test.dart` | プロトコル・BYOK AI・6言語・`#XXXX` 抽出・Deep Link・`:00`秒＆RTCズレ補正・四捨五入・天文計算・端末タイムゾーン初期都市・自動時刻同期（±2秒以上）・テーマ連動＆ライブカウントダウン・Watch Passport・Smart Auto-Connect・Golden/Blue Hour・Sweet Spot・Lunar Tide・3D フリップ・デモモード回帰テスト（**全37テスト**） |
+| `mobile/android/app/src/main/kotlin/.../MainActivity.kt` | Android `SpeechRecognizer`（`VoiceInput.kt`）、正確アラーム（`QuickAlarmNotify.kt`）、タイムゾーン変更通知（`TravelNotify.kt`）、Watch Passport PNG 共有（`FileProvider`）。Google Play Non-Trader プライバシー保護のため完全非課金（Billing SDK 非搭載） |
+| `mobile/lib/ui/core/solar_horizon.dart` / `tide_horizon.dart` / `world_time_scrubber.dart` | **(`v1.2.1` 拡張)** 色温度グラデーション太陽弧・Blue Hour・太陽高度/方位角、シルク品質 C1 連続 24 時間 `M2+S2+K1` 潮汐波（Past/Future スプリット・`06/12/18` 目盛り・スポットピル＆GPS バッジ）、24 時間ホロジカル・タイムスクラバー（Sweet Spot ハイライト＋稼働都市カウンター） |
+| `mobile/test/widget_test.dart` | プロトコル・BYOK AI・6言語・`#XXXX` 抽出・Deep Link・`:00`秒＆RTCズレ補正・四捨五入・天文計算（`TZ=UTC` 独立）・端末タイムゾーン初期都市・自動時刻同期（±2秒以上）・テーマ連動＆ライブカウントダウン・Watch Passport・Smart Auto-Connect・Golden/Blue Hour・Sweet Spot・経度補正 `M2+S2+K1` 日潮不等・27 リゾート＆最寄り海岸 GPS 自動選択・3D フリップ・デモモード回帰テスト（**全41テスト**） |
 | `mobile/ios/Flutter/Debug.xcconfig` / `Release.xcconfig` | `TARGETED_DEVICE_FAMILY = 1`・デフォルト Bundle ID 設定＋`#include? "LocalSigning.xcconfig"`（個人署名は `.gitignore` 済みローカルファイルへ完全分離） |
 | `mobile/ios/Runner/PrivacyInfo.xcprivacy` | iOS 17+ 必須の Privacy Manifest（トラッキングなし・`UserDefaults` `CA92.1` 宣言、`project.pbxproj` で `Runner.app` へバンドル済み） |
 | `mobile/ios/Runner/{en,ja,fr,de,it,es}.lproj/InfoPlist.strings` | Bluetooth / マイク / 音声認識の iOS 権限ダイアログ 6言語ローカライズ（`project.pbxproj` の `PBXVariantGroup` で `Runner.app` へバンドル済み） |
@@ -392,9 +414,9 @@ flowchart LR
 | `.github/workflows/auto-close-prs.yml` / `.github/PULL_REQUEST_TEMPLATE.md` | オーナー＆`dependabot[bot]` 以外の外部 PR を案内コメント付きで自動クローズ |
 | `.github/dependabot.yml` / `.github/FUNDING.yml` | 週次依存脆弱性チェック（GitHub Actions / Flutter pub）および GitHub Sponsors 設定 |
 | `SECURITY.md` | Public リポジトリ向け脆弱性報告ポリシー・セキュリティ設計要約 |
-| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD / `robots.txt` / `sitemap.xml` / 26秒動画 / `v1.2.0` 8枚ギャラリー / インタラクティブ 3D 潮汐フリップ・24h スクラバー・Watch Passport・天文図解付き） |
+| `docs/index.html` / `docs/demo.mp4` / `docs/og-card.png` / `docs/icon.svg` | 日英切替対応ランディングページ（JSON-LD `1.2.1` / `robots.txt` / `sitemap.xml` / 34秒動画 / `v1.2.1` 8枚ギャラリー / `v1.2.1` インタラクティブ 3D 潮汐フリップ（`Phuket (GPS)` / `Honolulu` / `Schaffhausen`）・24h スクラバー・Watch Passport・全 3 Fumé テーマ同期付き） |
 | `docs/appstore-screenshots-v1.2.0/01..08.png` / `docs/APP_STORE_LAUNCH_KIT.md` | App Store Connect 提出用 6.9インチ PNG 8枚（1320×2868・Dynamic Island / Golden & Blue Hour / 3D Lunar Tide / 24h Observatory / 3D Watch Passport / 1:1 Fumé Widgets / Voice & AI / 3 Themes）＆申請メタデータ・SNS ローンチキット |
-| `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解**、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
+| `docs/v1.2.1-mareographe-resorts.svg` / `docs/v1.2-world-observatory.svg` / `docs/v1.1.1-watch-passport.svg` / `docs/v1.1.1-smart-companion.svg` / `docs/v1.1-widget-live-activity.svg` / `docs/v1.1-antique-moon-face.svg` / `docs/architecture.svg` / `docs/ui-overview.svg` / `docs/onboarding-demo-flow.svg` | **`v1.2.1` Maréographe 27 リゾート＆日潮不等図解**、`v1.2.0` World Time Observatory・Golden/Blue Hour・3D 潮汐フリップ図解、`v1.1.1` 3D Watch Passport＆Smart Companion 図解、`v1.1.0` WidgetKit / Dynamic Island / Solar Horizon・アンティーク月齢 4 表情図解、システム構成図・UI/UX デザインシステム・BLE オンボーディング図解 |
 | `README.md` / `README.en.md` | 日本語 / 英語 100% 引き継ぎドキュメント |
 
 > **プライバシー厳守ルール**: `config.json`, `ble_scan.json`, `gatt_dump.json`, `*.py`, **`mobile/ios/Flutter/LocalSigning.xcconfig`** は `.gitignore` 済み。**個人の `m1_user_id`、時計 MAC アドレス／末尾4桁、個人 Railway URL、および個人 Apple Team ID / Bundle ID は絶対に Git にコミットしないこと**（iOS 実機署名は必ず `LocalSigning.xcconfig` に記載し、`project.pbxproj` を汚さないこと）。
@@ -547,15 +569,23 @@ sequenceDiagram
      - **GMT 昼夜＆営業時間インジケーター＆3D 天球儀 Watch Passport（`v1.1.1`）**: GMT タブの各都市行を NOAA `AstronomyInfo.compute` に基づく正確な昼夜判定＋現地 9:00–18:00 の営業中インジケーターへ刷新。Home 都市切替時に端末内 `SharedPreferences`（`moser_travel_journal_v1`・最大 2,000 件・10分以内の戻し誤操作を自動取消・`moser_distance_miles` で `km / mi` 切替・削除確認ダイアログ付き・手動追加の到着都市デフォルトは `SCHAFFHAUSEN`）へ大圏距離（Haversine 公式）付きで自動記録。`TravelJournalSheet` では **1本指慣性回転＋2本指ピンチズーム（地図タッチ時スクロール完全ロック）＋`3D/2D` 切替＋ソフト・トワイライト昼夜半影＋季節星座＋左リアルタイム文字盤＆右アンティーク・ムーンフェイス＋`Fumé / Noir` 装丁切替＋地球周回サブタイトル＋各旅の過去月齢** を備え、好きな 3D 角度のまま `RepaintBoundary` 3× PNG として共有可能。iOS は `UIActivityViewController`、Android はシステムの共有シートを使う（外部パッケージゼロ）。
      - **完全ボイス主役 UI（案B）**: テキスト入力欄とタップ実行チップを廃止し、中央の「タップして話す」ボイスステージ＋非タップ型の静かな 2×2 話しかけガイド（タイマー／アラーム／GMT 都市／時計設定）＋最近の操作履歴に統一。下部タブはオンデバイス時 `音声 / Voice`（マイクアイコン）、BYOK AI 設定時のみ `AI`（✨アイコン）に動的切替し、音声認識言語（`🎤 JA ▾`）は `setLang` 時にアプリ設定言語へ自動追従リセットされる（個別上書きも可）。
    - **iOS / Android 実装パリティ＆リリース引き継ぎマトリクス（AI エージェント向け 100% 引き継ぎ）**:
-     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.0+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）・設定画面フッター（動的表示）の唯一の正。
+     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.1+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）の唯一の正。設定画面フッター文字列（`home_screen.dart`）も同期更新すること（テストで検証済み）。
+     - **`v1.2.1` 必須不変条件（三重調和潮汐・27 リゾート・オプトイン最寄り海岸 GPS・シルク 24h 波形）**:
+       - **経度補正＆三重調和（`astronomy.dart`）**: `baseCycles = (6.233333 + lon / 15.0) / 12.0`（2000-01-06 18:14 UTC 新月基準のローカル月南中）に `0.62 * cos(2π * m2) + 0.24 * cos(2π * s2) + 0.14 * cos(2π * k1)` を合成して日潮不等（Diurnal Inequality）を再現する。`lon` を落とすと東京・ハワイ・ロンドン・シドニーの満干潮位相が反転するため絶対に省略しないこと。
+       - **27 沿岸リゾート（4 地域）＋23 沿岸ウォッチ都市 & 永続化**: `kTideSpots`（`TideRegion`: `asia` 9 / `pacificIndian` 6 / `europe` 6 / `americas` 6、カオラック含む）＋`_coastalSeaNames` 23 都市＋`_coastalLunitidalHours` 局地補正を保持し、手動選択 ID は `SharedPreferences: moser_tide_spot_v1`（`null` = Auto）へ永続化する。
+       - **オプトイン最寄り海岸 GPS（プライバシー厳守・ブリッジ型注意）**:
+         - `AppDelegate.swift` の `getCoarseLocation` は現在の `authorizationStatus` を確認し、**未許可なら即 `nil` を返して絶対に許可ダイアログを出さない**。許可済みのみ 2 時間以内のキャッシュ位置または `kCLLocationAccuracyThreeKilometers` の単発 `requestLocation()`（4 秒タイムアウト）を返し、座標は永続化・送信しない。
+         - Dart 側 `WidgetBridgeService.getCoarseLocationIfAuthorized()` は必ず **`_channel.invokeMapMethod<String, dynamic>('getCoarseLocation')`** を使用すること（`invokeMethod<Map<Object?, Object?>>` はジェネリック型キャスト例外で黙殺されるため禁止）。
+         - `TideInfo.nearestCoastalSpot(lat:, lon:, maxDistanceKm: 250.0)` で全 50 スポット（27 リゾート＋23 沿岸都市）から最寄りを判定し、250km 超の内陸では `null` を返して月の潮汐力 % 表示へフォールバックする。`WatchViewModel.refreshAutoTideSpot()` は `init()`・`setTravelNotify()`・`setTideSpotId(null)`・アプリ復帰（`resumed`）で呼ぶ。
+       - **シルク C1 連続 24 時間潮汐波（`tide_horizon.dart`）**: 描画は 2 次ベジェ中点補間（`quadraticBezierTo`）による C1 連続曲線＋`topY=8..botY=h-7` のダイナミックレンジ＋`NOW` パール基準の Past（控えめ）/ Future（マリン発光）スプリット＋`06/12/18` 目盛りを維持すること。**水平接線 `cubicTo(cx, a.dy, cx, b.dy, ...)` は 48 段の階段状うねりを生むため絶対禁止**。`_TideCurvePainter.shouldRepaint` は `locationName` と `isCoastal` の変化も必ず比較すること。
+       - **CI タイムゾーン独立性（`TZ=UTC`）**: `AstronomyInfo` や `TideInfo` のテストでは plain `DateTime(...)` を使わず `city.nowInCity(...)` を使い、`TZ=UTC flutter test` が Linux CI と Mac ローカルの両方で 100% 再現すること。
      - **`v1.2.0` 必須不変条件（Observatory・Photographer's Sky・Maréographe・1:1 Widget・AI 時刻精度）**:
        - `WorldTimeScrubber`（`world_time_scrubber.dart`）は 96 スロット（15 分刻み）でビジネス重複 Sweet Spot を算出し、3 段階コントラスト＋稼働都市カウンター＋2 項目凡例を維持する。
        - `SolarHorizonWidget`（`solar_horizon.dart`）は色温度グラデーション太陽弧・Blue Hour トワイライト・NOAA 太陽高度/方位角・Golden Hour `-15m` ワンタップアラーム（`setGoldenHourAlarm` → `QuickRepeatMode.once` + `setAlarm2InMinutes`）を Quick & GMT 双方で提供する。
-       - Quick Hero カードは 3D Y 軸フリップで `TideHorizonWidget`（`tide_horizon.dart`・M2/S2 二重調和オフライン潮汐モデル）へ裏返り、内陸都市では架空の海潮を描かず誠実に月の潮汐力 % を表示する。
+       - Quick Hero カードは 3D Y 軸フリップで `TideHorizonWidget`（`tide_horizon.dart`）へ裏返り、内陸都市では架空の海潮を描かず誠実に月の潮汐力 % を表示する。
        - iOS ホーム画面ウィジェット（`OffGridHomeWidget.swift` / `OffGridSharedState.swift`）は `FumeDial` と 1:1 の段差シリンジ白針・3 層センターハブ・Golden/Blue Hour アークを維持する。
        - `AiWatchParserService` および `_executeAiAction` は `repeat_mask: 0`（`ONCE`）を保持し、現在時刻として接続時スナップショットではなく `_liveWatchUtc` と現地時刻を渡す。
-       - **注意（App Store 提出前チェック）**: `mobile/ios/Runner.xcodeproj/project.pbxproj` の `OffGridWidgetExtension` ターゲットは現在 `MARKETING_VERSION = 1.0` / `CURRENT_PROJECT_VERSION = 1` になっているため、App Store Connect へアーカイブ提出する前にメインアプリ（`1.1.1` / `1`）と一致させること。
-       - **Web 版（`web/`）**: `v1.1.0` 維持（`web/index.html`・`web/sw.js`）。モバイル専用の `v1.1.1` 機能（自動接続・通知・テレメトリ・Watch Passport）は Web 版には含まない。
+       - **Web 版（`web/`）**: `v1.1.0` 維持（`web/index.html`・`web/sw.js`）。モバイル専用の `v1.1.1`–`v1.2.1` 機能（自動接続・通知・テレメトリ・Watch Passport・Observatory・潮汐）は Web 版には含まない。
      - **ネイティブブリッジ（`MethodChannel('offgrid/widget')` / `MethodChannel('offgrid/voice')`）の OS 別実装対応表**:
 
        | 機能 / メソッド | Dart 側ガード (`widget_bridge_service.dart` / `voice_input_service.dart`) | iOS ネイティブ実装 (`mobile/ios/Runner/`) | Android ネイティブ実装 (`mobile/android/.../moser_offgrid_mobile/`) |
@@ -564,11 +594,13 @@ sequenceDiagram
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, 座標非保存) | `TravelNotify.kt` (`TravelTimezoneReceiver` で `ACTION_TIMEZONE_CHANGED` 監視、位置情報権限ゼロ) |
+       | `getCoarseLocation` (Auto 最寄り海岸) | `_canNotify` (`_isIos \|\| _isAndroid`, `invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (既存許可時のみ `3km` 精度・2時間キャッシュ／4秒単発、未許可は即 `nil`、座標非保存) | `MainActivity.kt` (`ACCESS_COARSE_LOCATION` 粗位置をメモリ上で 1 回照合、座標非保存) |
+       | `openExternalUrl` (Android Sponsors) | `_isAndroid` のみ | 未実装（iOS は StoreKit 2 厳守・外部課金リンク非設置） | `MainActivity.kt` (`Intent.ACTION_VIEW` で GitHub Sponsors を開く) |
        | `syncSnapshot` | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`OffGridSharedSnapshot` + WidgetKit 即時更新) | `MainActivity.kt` (`TravelNotify` 用の保存済み Home 都市タイムゾーン同期のみ) |
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` のみ | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | 未実装（no-op） |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android 両対応 | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |
        | BLE ハンドシェイク・再接続 | `moser_ble_service.dart` 共通 | CoreBluetooth 直接再接続 | Android 固有の切断後クールダウン待機（`androidReconnectSettleRemaining`）＆ `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` 対応 |
-     - **テストカバレッジ**: `flutter test` **30/30 パス**（Android 通知権限拒否時ガード・Android Watch Passport 共有・Android 再接続クールダウン・Bluetooth OFF 検知・pubspec バージョン表示テストまで網羅済み）。
+     - **テストカバレッジ**: `TZ=UTC flutter test` **41/41 パス**（経度補正 `M2+S2+K1` 日潮不等・27 リゾートカタログ・最寄り海岸 GPS 自動選択・`TZ=UTC` 天文計算・Android 通知権限拒否時ガード・Android Watch Passport 共有・Android 再接続クールダウン・Bluetooth OFF 検知・バージョン表示テストまで網羅済み）。
 
 ---
 
@@ -608,7 +640,7 @@ Off-Grid+ は**全機能完全無料・広告なし・サブスクリプショ�
   - `offgrid_tip_coffee` — `$2.99 USD`（Coffee）
   - `offgrid_tip_lunch` — `$7.99 USD`（Lunch）
   - `offgrid_tip_patron` — `$14.99 USD`（Watchmaker Patron）
-- **Android アプリ内（Google Play Billing 消耗型）**：同じ 3 つの Product ID を Play Console の one-time product として登録します。価格が取れたときだけ設定画面に Tip Jar を出します。アプリ内に外部決済リンクは置きません。
+- **Android 版**：Google Play Non-Trader プライバシー保護のため、アプリ内課金（Google Play Billing）を一切搭載しない **100% 完全非課金版** として提供しています。
 - **GitHub / LP**：[`.github/FUNDING.yml`](./.github/FUNDING.yml) および [docs/index.html](./docs/index.html) にて GitHub Sponsors（および任意の Buy Me a Coffee / Ko-fi）へ対応。
 
 ---

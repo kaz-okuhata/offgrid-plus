@@ -81,6 +81,16 @@ class GmtCity {
   }
 }
 
+/// Converts a UTC instant (defaulting to now) into the given IANA timezone.
+DateTime nowInTimezone(String tzName, {DateTime? baseUtc}) {
+  final utc = (baseUtc ?? DateTime.now().toUtc()).toUtc();
+  try {
+    return tz.TZDateTime.from(utc, tz.getLocation(tzName));
+  } catch (_) {
+    return utc.toLocal();
+  }
+}
+
 const List<GmtCity> kGmtCities = [
   GmtCity(index: 0, name: 'HAWAII', tzName: 'Pacific/Honolulu'),
   GmtCity(index: 1, name: 'ANCHORAGE', tzName: 'America/Anchorage'),

@@ -1,11 +1,20 @@
 package com.moseroffgrid.moser_offgrid_mobile
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationManager
+import android.net.Uri
 import android.os.Build
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -16,7 +25,9 @@ class MainActivity : FlutterActivity() {
     private val voiceChannelName = "moser/voice"
     private val widgetChannelName = "offgrid/widget"
     private val notificationPermissionCode = 7413
+    private val coarseLocationPermissionCode = 7414
     private var pendingPermissionResult: MethodChannel.Result? = null
+    private var pendingLocationResult: MethodChannel.Result? = null
     private var voiceInput: VoiceInput? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -67,9 +78,30 @@ class MainActivity : FlutterActivity() {
                         val filename = call.argument<String>("filename") ?: "offgrid-journey.png"
                         result.success(shareImage(bytes, filename))
                     }
+                    "getCoarseLocation" -> {
+                        val requestIfNeeded = call.argument<Boolean>("requestIfNeeded") ?: false
+                        getCoarseLocation(requestIfNeeded, result)
+                    }
+                    "openExternalUrl" -> {
+                        val url = call.argument<String>("url").orEmpty()
+                        result.success(openExternalUrl(url))
+                    }
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun openExternalUrl(url: String): Boolean {
+        if (!url.startsWith("https://")) return false
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun shareImage(bytes: ByteArray?, filename: String): Boolean {
@@ -114,6 +146,116 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    private fun hasCoarseLocationPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun getCoarseLocation(requestIfNeeded: Boolean, result: MethodChannel.Result) {
+        if (!hasCoarseLocationPermission()) {
+            if (!requestIfNeeded) {
+                result.success(null)
+                return
+            }
+            pendingLocationResult?.success(null)
+            pendingLocationResult = result
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION),
+                coarseLocationPermissionCode,
+            )
+            return
+        }
+        fetchCoarseLocationOnce(result)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun fetchCoarseLocationOnce(result: MethodChannel.Result) {
+        try {
+            val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+            if (lm == null) {
+                result.success(null)
+                return
+            }
+            // Prefer freshest cached coarse location (< 2 hours old) for instant zero-battery response.
+            val providers = mutableListOf<String>()
+            if (Build.VERSION.SDK_INT >= 31 && lm.allProviders.contains(LocationManager.FUSED_PROVIDER)) {
+                providers.add(LocationManager.FUSED_PROVIDER)
+            }
+            providers.add(LocationManager.NETWORK_PROVIDER)
+            providers.add(LocationManager.PASSIVE_PROVIDER)
+            providers.add(LocationManager.GPS_PROVIDER)
+
+            var best: Location? = null
+            for (p in providers) {
+                val loc = try {
+                    lm.getLastKnownLocation(p)
+                } catch (_: Exception) {
+                    null
+                }
+                if (loc != null && (best == null || loc.time > best.time)) {
+                    best = loc
+                }
+            }
+            val nowMs = System.currentTimeMillis()
+            if (best != null && (nowMs - best.time) < 2L * 60L * 60L * 1000L) {
+                result.success(mapOf("lat" to best.latitude, "lon" to best.longitude))
+                return
+            }
+            if (Build.VERSION.SDK_INT >= 30) {
+                val activeProvider = when {
+                    Build.VERSION.SDK_INT >= 31 && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) ->
+                        LocationManager.FUSED_PROVIDER
+                    lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ->
+                        LocationManager.NETWORK_PROVIDER
+                    lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ->
+                        LocationManager.GPS_PROVIDER
+                    else -> null
+                }
+                if (activeProvider != null) {
+                    var replied = false
+                    val cancelSignal = CancellationSignal()
+                    val handler = Handler(Looper.getMainLooper())
+                    val fallback = best
+                    val timeout = Runnable {
+                        if (!replied) {
+                            replied = true
+                            cancelSignal.cancel()
+                            if (fallback != null) {
+                                result.success(mapOf("lat" to fallback.latitude, "lon" to fallback.longitude))
+                            } else {
+                                result.success(null)
+                            }
+                        }
+                    }
+                    handler.postDelayed(timeout, 4000L)
+                    lm.getCurrentLocation(activeProvider, cancelSignal, mainExecutor) { loc ->
+                        if (!replied) {
+                            replied = true
+                            handler.removeCallbacks(timeout)
+                            val chosen = loc ?: fallback
+                            if (chosen != null) {
+                                result.success(mapOf("lat" to chosen.latitude, "lon" to chosen.longitude))
+                            } else {
+                                result.success(null)
+                            }
+                        }
+                    }
+                    return
+                }
+            }
+            if (best != null) {
+                result.success(mapOf("lat" to best.latitude, "lon" to best.longitude))
+            } else {
+                result.success(null)
+            }
+        } catch (_: Exception) {
+            result.success(null)
+        }
+    }
+
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
@@ -126,6 +268,17 @@ class MainActivity : FlutterActivity() {
             notificationPermissionCode -> {
                 pendingPermissionResult?.success(granted)
                 pendingPermissionResult = null
+            }
+            coarseLocationPermissionCode -> {
+                val cb = pendingLocationResult
+                pendingLocationResult = null
+                if (cb != null) {
+                    if (granted) {
+                        fetchCoarseLocationOnce(cb)
+                    } else {
+                        cb.success(null)
+                    }
+                }
             }
         }
     }

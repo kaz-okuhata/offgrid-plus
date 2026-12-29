@@ -31,7 +31,7 @@
   <rect width="1120" height="660" rx="22" fill="url(#bg)"/>
   <rect x="1" y="1" width="1118" height="658" rx="21" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
 
-  <text x="36" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="800" letter-spacing="1.2">OFF-GRID+ · UI / UX DESIGN SYSTEM (v1.1.0)</text>
+  <text x="36" y="42" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="20" font-weight="800" letter-spacing="1.2">OFF-GRID+ · UI / UX DESIGN SYSTEM</text>
   <text x="36" y="64" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="12.5">Authentic Fumé Dial · Solar Horizon &amp; Antique Moon Face · Linear Power Reserve · Pure Voice-First Stage · 5-Tab Swipe Nav</text>
 
   <!-- ========================================================= -->
@@ -291,7 +291,7 @@
   <!-- ========================================================= -->
   <g transform="translate(734, 84)">
     <rect width="350" height="546" rx="22" fill="#101623" stroke="rgba(255,255,255,0.08)"/>
-    <text x="22" y="34" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">DESIGN LANGUAGE &amp; v1.1.0 UX</text>
+    <text x="22" y="34" fill="#38bdf8" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">DESIGN LANGUAGE &amp; HOROLOGICAL UX</text>
 
     <!-- 3 Signature Fume Themes (Exact Names) -->
     <text x="22" y="62" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">3 Signature Fumé Themes (Settings-Only)</text>
@@ -337,7 +337,7 @@
     <text x="299" y="306" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700">Edit</text>
 
     <!-- v1.1.0 Key Engineering Invariants -->
-    <text x="22" y="350" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">v1.1.0 Key Engineering Invariants</text>
+    <text x="22" y="350" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">Key Engineering Invariants</text>
     <text x="22" y="374" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.8">• Dynamic Island &amp; 21-Tick Linear Power Reserve</text>
     <text x="22" y="395" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.8">• Home/Lock Widgets + ↻ AppIntent Instant Sync</text>
     <text x="22" y="416" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.8">• Offline NOAA Solar Arc, 6 Constellations &amp; Moon</text>
