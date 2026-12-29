@@ -4,6 +4,7 @@ import Flutter
 import Speech
 import StoreKit
 import UIKit
+import UniformTypeIdentifiers
 import UserNotifications
 import WidgetKit
 #if canImport(ActivityKit)
@@ -11,8 +12,9 @@ import ActivityKit
 #endif
 
 @main
-@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, CLLocationManagerDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, CLLocationManagerDelegate, UIDocumentPickerDelegate {
   private static weak var sharedInstance: AppDelegate?
+  private static let travelJournalKvsKey = "offgrid_travel_journal_v1"
   private static var pendingDeepLinkURL: String?
   private static var isFlutterWidgetBridgeReady = false
   private static var hasPendingWidgetReload = false
@@ -36,6 +38,7 @@ import ActivityKit
   private var travelLocationManager: CLLocationManager?
   private var pendingCoarseLocationResult: FlutterResult?
   private var coarseLocationTimeoutWork: DispatchWorkItem?
+  private var pendingImportDocumentResult: FlutterResult?
 
   override func application(
     _ application: UIApplication,
@@ -49,6 +52,13 @@ import ActivityKit
       name: NSNotification.Name.NSSystemTimeZoneDidChange,
       object: nil
     )
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(handleUbiquitousStoreDidChange(_:)),
+      name: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+      object: NSUbiquitousKeyValueStore.default
+    )
+    NSUbiquitousKeyValueStore.default.synchronize()
     if let defaults = OffGridAppGroup.userDefaults,
        defaults.bool(forKey: AppDelegate.travelNotifyEnabledKey) {
       self.startTravelLocationMonitoringIfAuthorized()
@@ -184,6 +194,32 @@ import ActivityKit
         self.presentImageShareSheet(data: typed.data, filename: filename, result: result)
       case "getCoarseLocation":
         self.getCoarseLocationIfAuthorized(result: result)
+      case "loadTravelJournalCloudBackup":
+        NSUbiquitousKeyValueStore.default.synchronize()
+        result(NSUbiquitousKeyValueStore.default.string(forKey: AppDelegate.travelJournalKvsKey))
+      case "saveTravelJournalCloudBackup":
+        let args = (call.arguments as? [String: Any]) ?? [:]
+        guard let payload = args["payload"] as? String else {
+          result(false)
+          return
+        }
+        // iCloud KVS has a 1 MB per-app quota; guard against oversized payloads.
+        if payload.utf8.count > 950_000 {
+          result(false)
+          return
+        }
+        NSUbiquitousKeyValueStore.default.set(payload, forKey: AppDelegate.travelJournalKvsKey)
+        result(NSUbiquitousKeyValueStore.default.synchronize())
+      case "exportTravelJournalFile":
+        let args = (call.arguments as? [String: Any]) ?? [:]
+        guard let payload = args["payload"] as? String else {
+          result(false)
+          return
+        }
+        let filename = (args["filename"] as? String) ?? "offgrid-watch-passport.json"
+        self.presentJsonExportSheet(payload: payload, filename: filename, result: result)
+      case "importTravelJournalFile":
+        self.presentJsonImportPicker(result: result)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -920,13 +956,9 @@ import ActivityKit
         result(false)
         return
       }
-      guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
-            var topVC = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+      guard let topVC = self.topMostViewController() else {
         result(false)
         return
-      }
-      while let presented = topVC.presentedViewController {
-        topVC = presented
       }
       let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
       if let popover = activityVC.popoverPresentationController {
@@ -938,6 +970,103 @@ import ActivityKit
         result(true)
       }
     }
+  }
+
+  private func topMostViewController() -> UIViewController? {
+    guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
+          var topVC = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+      return nil
+    }
+    while let presented = topVC.presentedViewController {
+      topVC = presented
+    }
+    return topVC
+  }
+
+  @objc private func handleUbiquitousStoreDidChange(_ notification: Notification) {
+    guard let payload = NSUbiquitousKeyValueStore.default.string(forKey: AppDelegate.travelJournalKvsKey),
+          !payload.isEmpty else { return }
+    DispatchQueue.main.async { [weak self] in
+      self?.widgetChannel?.invokeMethod("onTravelJournalCloudUpdated", arguments: payload)
+    }
+  }
+
+  private func presentJsonExportSheet(payload: String, filename: String, result: @escaping FlutterResult) {
+    DispatchQueue.main.async {
+      let safeName = filename.replacingOccurrences(of: "/", with: "_")
+      let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+      do {
+        try Data(payload.utf8).write(to: fileURL, options: .atomic)
+      } catch {
+        result(false)
+        return
+      }
+      guard let topVC = self.topMostViewController() else {
+        result(false)
+        return
+      }
+      var replied = false
+      let activityVC = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
+      activityVC.completionWithItemsHandler = { _, completed, _, _ in
+        if !replied {
+          replied = true
+          result(completed)
+        }
+      }
+      if let popover = activityVC.popoverPresentationController {
+        popover.sourceView = topVC.view
+        popover.sourceRect = CGRect(x: topVC.view.bounds.midX, y: topVC.view.bounds.midY, width: 1, height: 1)
+        popover.permittedArrowDirections = []
+      }
+      topVC.present(activityVC, animated: true)
+    }
+  }
+
+  private func presentJsonImportPicker(result: @escaping FlutterResult) {
+    DispatchQueue.main.async {
+      if let prev = self.pendingImportDocumentResult {
+        self.pendingImportDocumentResult = nil
+        prev(nil)
+      }
+      guard let topVC = self.topMostViewController() else {
+        result(nil)
+        return
+      }
+      self.pendingImportDocumentResult = result
+      let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json, .plainText], asCopy: true)
+      picker.allowsMultipleSelection = false
+      picker.delegate = self
+      topVC.present(picker, animated: true)
+    }
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    let cb = pendingImportDocumentResult
+    pendingImportDocumentResult = nil
+    guard let url = urls.first else {
+      cb?(nil)
+      return
+    }
+    let accessed = url.startAccessingSecurityScopedResource()
+    defer {
+      if accessed { url.stopAccessingSecurityScopedResource() }
+    }
+    do {
+      let data = try Data(contentsOf: url)
+      if data.count > 5_000_000 {
+        cb?("")
+        return
+      }
+      cb?(String(data: data, encoding: .utf8) ?? "")
+    } catch {
+      cb?("")
+    }
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    let cb = pendingImportDocumentResult
+    pendingImportDocumentResult = nil
+    cb?(nil)
   }
 
   private func finishListening() {

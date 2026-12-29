@@ -1,23 +1,22 @@
-# Off-Grid+ · App Store & Community Launch Kit (`v1.2.1`)
+# Off-Grid+ · App Store & Community Launch Kit (`v1.2.2`)
 
 Ready-to-use copy, 8-slide screenshot storyboard, 34-second product tour, and launch posts for App Store Connect and watch collector communities.
 
 ---
 
-## 1. App Store Connect Metadata (`v1.2.1`)
+## 1. App Store Connect Metadata (`v1.2.2`)
 
 ### English (`en-US` · Primary)
 - **App Name**: `Off-Grid+`
 - **Subtitle** (max 30 chars): `Calibre D10 Watch Companion`
 - **Category**: Utilities (Secondary: Lifestyle)
 - **Promotional Text** (164/170 chars):
-  > New in v1.2.1: Longitude-corrected M2+S2+K1 lunar tides with diurnal inequality, 27 global coastal resorts (Phuket to Bora Bora), and zero-tracking nearest-coast GPS.
+  > New in v1.2.2: Automatic iCloud & JSON Backup/Restore for Watch Passport (trips only, zero API keys), plus reliable trip logging even when saving from disconnected.
 - **What's New (`whatsNew`)**:
-  > Upgraded Maréographe (3D Lunar Tide):
-  > • Longitude-corrected M2+S2+K1 triple-harmonic tide engine with realistic diurnal inequality (distinct morning vs. evening tide heights), 100% offline.
-  > • 27 curated beach & island resorts across 4 regions added independently of the watch's 37 major GMT cities (since watch cities don't cover coastal resorts—Asia & Japan incl. Phuket, Khao Lak, Bali, Okinawa, Shonan; Pacific & Indian Ocean; Europe & Mediterranean; Americas & Caribbean), plus 23 coastal watch cities.
-  > • Opt-in nearest-coast Auto-Select (iOS): when location is already enabled, snaps to the nearest coast within 250 km using a single 3 km coarse check with zero stored coordinates and zero extra prompts.
-  > • Silky C1-continuous 24-hour tide wave with subdued Past vs. luminous Future split at NOW and crisp 06/12/18 horizon ticks.
+  > Watch Passport Reliability & Heirloom Backup (`v1.2.2`):
+  > • Fixed an issue where switching your Home city while disconnected could skip logging a Watch Passport leg or overwrite pending city changes during reconnect.
+  > • Automatic iCloud Key-Value Backup (Watch Passport trips only — never backs up API keys, m1_user_id, or location): your 10-year travel archive now survives app reinstalls and new iPhones automatically.
+  > • Manual Backup JSON & Merge-Restore JSON inside Watch Passport: export portable JSON archives to Files / iCloud Drive and merge-restore without overwriting existing trips (works cross-platform iOS <-> Android).
 - **Keywords** (100/100 chars):
   > watch,calibre,d10,offgrid,worldtime,goldenhour,tide,passport,widget,dynamicisland,moon,alarm,gmt,ble
 - **Marketing URL**: `https://kaz-okuhata.github.io/offgrid-plus/`
@@ -27,14 +26,13 @@ Ready-to-use copy, 8-slide screenshot storyboard, 34-second product tour, and la
 ### Japanese (`ja`)
 - **App Name**: `Off-Grid+`
 - **Subtitle** (30文字以内): `Calibre D10 互換時計コンパニオン`
-- **Promotional Text** (98/170 chars):
-  > v1.2.1新登場：経度補正M2+S2+K1日潮不等タイド、プーケット・沖縄・ワイキキ等世界27沿岸リゾート、座標非保存の最寄り海岸GPS自動選択＆滑らかな24h潮汐波。
+- **Promotional Text** (99/170 chars):
+  > v1.2.2新登場：Watch PassportのiCloud自動バックアップ＆手動JSON書き出し/マージ復元（旅の記録のみ・APIキー等は対象外）。未接続からのHome都市切替記録も修正。
 - **What's New (`whatsNew`)**:
-  > 3D フリップ潮汐計（Maréographe）を大幅アップデート：
-  > • 経度補正・三重調和（M2+S2+K1）モデルへ刷新し、1日2回の満潮・干潮の高さが異なるリアルな日潮不等まで100%オフラインで再現。
-  > • 時計本体に登録の37主要都市だけではカバーできない海辺のリゾートに対応するため、時計の都市設定を変えずに選べる世界27の沿岸リゾート（アジア・日本：プーケット/カオラック/サムイ島/バリ/ダナン/セブ/沖縄/湘南/グアム、太平洋・インド洋、欧州・地中海、米州・カリブ海の4地域）＋23沿岸ウォッチ都市を収録。
-  > • プライバシー厳守の最寄り海岸自動選択（Auto）：位置情報がすでに許可済みのときだけ3km粗位置で250km圏内の最寄り海岸を自動表示（未許可ならダイアログを出さず、座標は一切保存・送信しません）。
-  > • 滑らかな24時間潮汐波（NOWの左は過去・右は未来のマリン発光＆06/12/18目盛り）へ刷新。
+  > Watch Passport（3D 地球儀・旅の記録）の信頼性と長期バックアップを大幅強化しました：
+  > • 未接続状態から Home 都市を変更して保存した際に、再接続時の読み取りで設定が上書きされたり旅の記録が抜け落ちたりする不具合を修正しました。
+  > • iCloud 自動バックアップ対応（Watch Passport の旅の記録のみ保存し、API キーや m1_user_id、位置情報は一切含みません）：アプリの再インストールや機種変更後も、大切な旅の記録が自動で復元されます。
+  > • 手動 JSON 書き出し／復元（マージ対応）を追加：ファイルアプリや iCloud Drive へ JSON で書き出し、既存の記録を消さずに重複排除マージ復元できます（iOS ⇄ Android 間のデータ移行にも対応）。
 - **Keywords** (90/100 chars):
   > 腕時計,時計,ワールドタイム,ゴールデンアワー,潮汐,タイド,パスポート,ウィジェット,ライブアクティビティ,月齢,天文,タイマー,アラーム,GMT,Bluetooth,オフライン
 

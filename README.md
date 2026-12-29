@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.2.1`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.2`)
 
 > [!WARNING]
 > **ご注意（非公式アプリ・自己責任でのご利用について）**
@@ -8,8 +8,8 @@
 
 > **Language / 言語**: **日本語** | [English](./README.en.md)
 > **アプリ名**: `Off-Grid+`（Calibre D10 Companion）
-> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.1+1`）
-> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`v1.2.1` 公開中）
+> **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.2+1`）
+> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`v1.2.2` 準備中 / `v1.2.1` 公開中）
 
 <!-- Quick Navigation Menu -->
 | ドキュメント | ページ内メニュー | リソース & リリース |
@@ -31,6 +31,19 @@
 </p>
 
 **H. Moser & Cie. Streamliner Off-Grid（Calibre D10 / Sequent 基盤）** を、公式アプリなし・バックエンド不要・完全オフラインで操作できる **ネイティブ iOS / Android アプリ（Flutter）＋ セルフホスト Web Bluetooth PWA** スイートです。
+
+---
+
+## What's New in `v1.2.2` — Watch Passport 自動クラウド復元・手動 JSON 書き出し／マージ復元 & 記録バグ修正
+
+> **10 年分の旅の記録を、アプリ再インストールや機種変更でも二度と失わないために。**  
+> `v1.2.2+1` では、Watch Passport（3D 地球儀）の自動記録バグを根本修正し、iOS / Android 双方で「旅の記録だけ」を安全に守る二重バックアップ体制を追加しました（外部パッケージ追加ゼロ）。
+
+| | 新機能・修正点 | 体験・設計のポイント |
+| :--- | :--- | :--- |
+| **01** | **未接続時 Home 都市切替の記録バグ修正（`saveCities`）** | 未接続状態から Home 都市を変更して保存した際、再接続時の時計ステータス読み取りで変更前の都市へ上書きされたり、変更前の都市が `null` になって Watch Passport に記録されなかった不具合を修正。接続後に時計側の元の Home 都市を正しく取得し、変更先都市を確実に書き込んで旅を記録します。 |
+| **02** | **OS 自動クラウドバックアップ（旅の記録のみ・iOS / Android）** | アプリ再インストールや機種変更時に Watch Passport を自動復元。**iOS** は `NSUbiquitousKeyValueStore`（iCloud Key-Value Storage）、**Android** は専用ファイル `files/offgrid_travel_journal_backup.json` のみをホワイトリスト指定し `SharedPreferences` / `FlutterSecureStorage`（API キー・`m1_user_id`）を完全除外する **選択的 Google Auto Backup**（`data_extraction_rules.xml` / `backup_rules.xml`）を採用。 |
+| **03** | **手動 JSON 書き出し＆重複排除マージ復元（iOS ⇄ Android）** | Watch Passport 画面に **`JSON書き出し`** / **`JSON復元`** ボタン（6 言語対応）を追加。標準ファイルピッカー（iOS: `UIActivityViewController` / `UIDocumentPickerViewController`、Android: SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`）で `offgrid-watch-passport-YYYYMMDD.json` を書き出し、既存の記録を消さずに重複排除マージ復元できます。 |
 
 ---
 
@@ -101,9 +114,9 @@
 
 ### プラットフォーム別バージョン・機能対応表（iOS / Android / Web）
 
-iOS・Android は同じ Flutter コードベース（`1.2.1+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 位置情報トリガー）の違いは以下のとおりです。
+iOS・Android は同じ Flutter コードベース（`1.2.2+1`）で **アプリ内の全機能が 100% 揃っています**。OS 固有のシステム連携（Live Activity / ウィジェット / 位置情報トリガー）の違いは以下のとおりです。
 
-| 機能カテゴリ | iOS (`v1.2.1+1`) | Android (`v1.2.1+1`) | Web (`v1.1.0`) | 違い・補足 |
+| 機能カテゴリ | iOS (`v1.2.2+1`) | Android (`v1.2.2+1`) | Web (`v1.1.0`) | 違い・補足 |
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory（24h スクラバー & Sweet Spot）** | ✅ | ✅ | — | 24 時間同時プレビュー・ビジネス重複ハイライト・Destination Sky 展開 |
 | **Travel Photographer's Sky（Golden/Blue Hour & `-15m`）** | ✅ | ✅ | — | 色温度太陽弧・太陽高度/方位角・ワンタップ `-15m` 時計アラーム |
@@ -116,7 +129,7 @@ iOS・Android は同じ Flutter コードベース（`1.2.1+1`）で **アプリ
 | **着陸・タイムゾーン変更通知（任意・デフォルト OFF）** | ✅ | ✅ | — | iOS: 基地局切替（`SignificantLocationChanges`・座標非保存） / Android: OS `ACTION_TIMEZONE_CHANGED`（位置情報権限ゼロ・`TravelNotify.kt`） |
 | **クロノメーター精度 & バッテリー履歴** | ✅ | ✅ | — | 端末内自動記録（最大 90 件）・日差 `s/d`・推定残日数・2本スパークライン |
 | **GMT 昼夜＆営業時間表示 & 3D 天球儀 Watch Passport** | ✅ | ✅ | — | 3D 地球儀ピンチズーム・ソフト昼夜半影・季節星座・アンティーク月齢・`Fumé/Noir`・`km/mi`・2,000件保存 |
-| **Watch Passport 3× PNG 共有シート** | ✅ | ✅ | — | iOS: `UIActivityViewController` / Android: `Intent.ACTION_SEND` + `FileProvider`（外部パッケージゼロ） |
+| **Watch Passport 3× PNG 共有 & 自動/JSON バックアップ** | ✅ | ✅ | — | PNG 共有＋自動復元（iOS: iCloud KVS / Android: 選択的 Auto Backup）＋手動 JSON 書き出し＆マージ復元（外部パッケージゼロ） |
 | **NOAA 太陽軌道・季節星座 & アンティーク・ムーンフェイス** | ✅ | ✅ | — | 全 37 都市完全オフライン計算（アプリ本体は iOS/Android 完全同一） |
 | **Dynamic Island & ロック画面 Live Activity** | ✅ | — | — | iOS `ActivityKit` 固有機能（Android はアプリ内ライブカウントダウン＋端末通知で対応） |
 | **Home / Lock Screen ウィジェット（`↻` 即時同期）** | ✅ | — | — | iOS `WidgetKit` 固有機能（Android ウィジェットは未実装） |
@@ -569,7 +582,11 @@ sequenceDiagram
      - **GMT 昼夜＆営業時間インジケーター＆3D 天球儀 Watch Passport（`v1.1.1`）**: GMT タブの各都市行を NOAA `AstronomyInfo.compute` に基づく正確な昼夜判定＋現地 9:00–18:00 の営業中インジケーターへ刷新。Home 都市切替時に端末内 `SharedPreferences`（`moser_travel_journal_v1`・最大 2,000 件・10分以内の戻し誤操作を自動取消・`moser_distance_miles` で `km / mi` 切替・削除確認ダイアログ付き・手動追加の到着都市デフォルトは `SCHAFFHAUSEN`）へ大圏距離（Haversine 公式）付きで自動記録。`TravelJournalSheet` では **1本指慣性回転＋2本指ピンチズーム（地図タッチ時スクロール完全ロック）＋`3D/2D` 切替＋ソフト・トワイライト昼夜半影＋季節星座＋左リアルタイム文字盤＆右アンティーク・ムーンフェイス＋`Fumé / Noir` 装丁切替＋地球周回サブタイトル＋各旅の過去月齢** を備え、好きな 3D 角度のまま `RepaintBoundary` 3× PNG として共有可能。iOS は `UIActivityViewController`、Android はシステムの共有シートを使う（外部パッケージゼロ）。
      - **完全ボイス主役 UI（案B）**: テキスト入力欄とタップ実行チップを廃止し、中央の「タップして話す」ボイスステージ＋非タップ型の静かな 2×2 話しかけガイド（タイマー／アラーム／GMT 都市／時計設定）＋最近の操作履歴に統一。下部タブはオンデバイス時 `音声 / Voice`（マイクアイコン）、BYOK AI 設定時のみ `AI`（✨アイコン）に動的切替し、音声認識言語（`🎤 JA ▾`）は `setLang` 時にアプリ設定言語へ自動追従リセットされる（個別上書きも可）。
    - **iOS / Android 実装パリティ＆リリース引き継ぎマトリクス（AI エージェント向け 100% 引き継ぎ）**:
-     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.1+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）の唯一の正。設定画面フッター文字列（`home_screen.dart`）も同期更新すること（テストで検証済み）。
+     - **バージョン一元管理**: `mobile/pubspec.yaml` の `version: 1.2.2+1` が Android（`flutter.versionName` / `flutter.versionCode`）・iOS `Runner` & `OffGridWidgetExtension`（`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`）の唯一の正。設定画面フッター文字列（`home_screen.dart`）も同期更新すること（テストで検証済み）。
+     - **`v1.2.2` 必須不変条件（Watch Passport 記録修正・OS 自動復元・JSON 書き出し／マージ復元）**:
+       - **`saveCities()` の未接続時保護（`watch_view_model.dart`）**: `_ensureConnected(picker)` の前に `targetCities = List<int>.from(_cityIndices)` と `preConnectHome` を退避し、接続完了後に `_watchStatus`（または `_lastSyncedHomeCityIndex`）から元の Home 都市を確定した上で `_cityIndices = targetCities` を復元してから `_ble.writeCities` → `await _recordTravelTransition` を実行すること。
+       - **プライバシー境界（旅の記録のみバックアップ）**: iOS `Runner.entitlements` は `com.apple.developer.ubiquity-kvstore-identifier = $(TeamIdentifierPrefix)$(CFBundleIdentifier)`（個人 Team ID 禁止）で `NSUbiquitousKeyValueStore` に Watch Passport JSON のみ保存。Android `AndroidManifest.xml` は `android:allowBackup="true"`＋`res/xml/data_extraction_rules.xml`＋`res/xml/backup_rules.xml` で **`files/offgrid_travel_journal_backup.json` のみホワイトリスト指定**し、`sharedpref`（`m1_user_id` や `FlutterSecureStorage`）・`database` 等は必ず除外すること。
+       - **マージ復元の冪等性**: `WatchViewModel.mergeTravelJournalEntries` は `(epochSec, fromCityIndex, toCityIndex)` で重複排除し、非空メモを保持・時系列ソート・最新 2,000 件上限を守ること。`init()` 時と iOS `onTravelJournalCloudUpdated` 受信時に自動マージする。
      - **`v1.2.1` 必須不変条件（三重調和潮汐・27 リゾート・オプトイン最寄り海岸 GPS・シルク 24h 波形）**:
        - **経度補正＆三重調和（`astronomy.dart`）**: `baseCycles = (6.233333 + lon / 15.0) / 12.0`（2000-01-06 18:14 UTC 新月基準のローカル月南中）に `0.62 * cos(2π * m2) + 0.24 * cos(2π * s2) + 0.14 * cos(2π * k1)` を合成して日潮不等（Diurnal Inequality）を再現する。`lon` を落とすと東京・ハワイ・ロンドン・シドニーの満干潮位相が反転するため絶対に省略しないこと。
        - **27 沿岸リゾート（4 地域）＋23 沿岸ウォッチ都市 & 永続化**: `kTideSpots`（`TideRegion`: `asia` 9 / `pacificIndian` 6 / `europe` 6 / `americas` 6、カオラック含む）＋`_coastalSeaNames` 23 都市＋`_coastalLunitidalHours` 局地補正を保持し、手動選択 ID は `SharedPreferences: moser_tide_spot_v1`（`null` = Auto）へ永続化する。
@@ -591,6 +608,8 @@ sequenceDiagram
        | 機能 / メソッド | Dart 側ガード (`widget_bridge_service.dart` / `voice_input_service.dart`) | iOS ネイティブ実装 (`mobile/ios/Runner/`) | Android ネイティブ実装 (`mobile/android/.../moser_offgrid_mobile/`) |
        | :--- | :--- | :--- | :--- |
        | `shareImage` (Watch Passport PNG) | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`UIActivityViewController` + tmp PNG) | `MainActivity.kt` + `res/xml/file_paths.xml` (`FileProvider` + `Intent.ACTION_SEND`) |
+       | `load/saveTravelJournalCloudBackup` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`NSUbiquitousKeyValueStore` + `didChangeExternallyNotification` リアルタイム同期) | `MainActivity.kt` (`files/offgrid_travel_journal_backup.json` + 選択的 Auto Backup XML) |
+       | `export/importTravelJournalFile` (JSON) | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UIActivityViewController` / `UIDocumentPickerViewController`) | `MainActivity.kt` (SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) |
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, 座標非保存) | `TravelNotify.kt` (`TravelTimezoneReceiver` で `ACTION_TIMEZONE_CHANGED` 監視、位置情報権限ゼロ) |
@@ -600,7 +619,7 @@ sequenceDiagram
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` のみ | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | 未実装（no-op） |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android 両対応 | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |
        | BLE ハンドシェイク・再接続 | `moser_ble_service.dart` 共通 | CoreBluetooth 直接再接続 | Android 固有の切断後クールダウン待機（`androidReconnectSettleRemaining`）＆ `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` 対応 |
-     - **テストカバレッジ**: `TZ=UTC flutter test` **41/41 パス**（経度補正 `M2+S2+K1` 日潮不等・27 リゾートカタログ・最寄り海岸 GPS 自動選択・`TZ=UTC` 天文計算・Android 通知権限拒否時ガード・Android Watch Passport 共有・Android 再接続クールダウン・Bluetooth OFF 検知・バージョン表示テストまで網羅済み）。
+     - **テストカバレッジ**: `TZ=UTC flutter test` **45/45 パス**（Watch Passport 未接続時 `saveCities` 記録・JSON 書き出し／重複排除マージ復元・OS クラウド自動復元・経度補正 `M2+S2+K1` 日潮不等・27 リゾートカタログ・最寄り海岸 GPS 自動選択・`TZ=UTC` 天文計算・Android 通知権限拒否時ガード・Android Watch Passport 共有・Android 再接続クールダウン・Bluetooth OFF 検知・バージョン表示テストまで網羅済み）。
 
 ---
 

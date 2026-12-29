@@ -1,4 +1,4 @@
-# Off-Grid+ (`offgrid-plus` · `v1.2.1`)
+# Off-Grid+ (`offgrid-plus` · `v1.2.2`)
 
 > [!WARNING]
 > **Disclaimer (Unofficial Project — Use at Your Own Risk)**
@@ -8,8 +8,8 @@
 
 > **Language / 言語**: [日本語](./README.md) | **English**
 > **App Name**: `Off-Grid+` (Calibre D10 Companion)
-> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.1+1`)
-> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`v1.2.1` Live)
+> **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.2+1`)
+> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`v1.2.2` Staged / `v1.2.1` Live)
 
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
@@ -31,6 +31,19 @@
 </p>
 
 An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bluetooth PWA** suite for controlling the **H. Moser & Cie. Streamliner Off-Grid (Calibre D10 / Sequent platform)** directly from your phone or desktop—no official app and no backend required for BLE.
+
+---
+
+## What's New in `v1.2.2` — Watch Passport Auto Cloud Restore, JSON Backup/Merge-Restore & Logging Fix
+
+> **Never lose your 10-year timepiece travel chronicle across app reinstalls or new devices.**  
+> `v1.2.2+1` fixes the Watch Passport disconnected-save bug and adds dual-layer zero-dependency backup for both iOS and Android—strictly for Watch Passport trips only (zero API keys, zero `m1_user_id`, zero coordinates).
+
+| | Highlight | Experience & Architecture |
+| :--- | :--- | :--- |
+| **01** | **Disconnected Home City Save & Logging Fix (`saveCities`)** | Fixes an edge case where changing the Home city while disconnected could lose target city edits during connect hydration or skip logging the transition when prior status was `null`. Now preserves target cities, captures the watch's prior Home city after connecting, writes the new list, and reliably logs the journey. |
+| **02** | **Automatic OS Cloud Backup (Watch Passport Trips Only · iOS & Android)** | Restores Watch Passport automatically across reinstalls and new phones: **iOS** uses `NSUbiquitousKeyValueStore` (iCloud Key-Value Storage with live external-change merge), and **Android** uses **selective Google Auto Backup** (`data_extraction_rules.xml` & `backup_rules.xml`) whitelisting strictly `files/offgrid_travel_journal_backup.json` while excluding `SharedPreferences` and `Keystore` (`FlutterSecureStorage`). |
+| **03** | **Manual Backup JSON & Merge-Restore JSON (iOS ⇄ Android)** | Adds **`Backup JSON`** and **`Restore JSON`** controls in 6 languages inside Watch Passport using native file pickers (iOS `UIActivityViewController` / `UIDocumentPickerViewController`, Android SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) with deduplicating merge that never wipes existing entries. |
 
 ---
 
@@ -101,9 +114,9 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 
 ### Platform Version & Feature Parity Matrix (iOS / Android / Web)
 
-iOS and Android share the exact same Flutter codebase (`v1.2.1+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background location triggers) differ by platform:
+iOS and Android share the exact same Flutter codebase (`v1.2.2+1`), delivering **100% in-app feature parity**. Only OS-native system surfaces (Live Activity, WidgetKit, and background location triggers) differ by platform:
 
-| Feature Area | iOS (`v1.2.1+1`) | Android (`v1.2.1+1`) | Web (`v1.1.0`) | Platform Notes |
+| Feature Area | iOS (`v1.2.2+1`) | Android (`v1.2.2+1`) | Web (`v1.1.0`) | Platform Notes |
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory (24h Scrubber & Sweet Spot)** | ✅ | ✅ | — | Simultaneous 6-city 24h preview, overlapping Business Sweet Spot, tap-to-expand Destination Sky |
 | **Travel Photographer's Sky (Golden/Blue Hour & `-15m`)** | ✅ | ✅ | — | Color-temperature solar arc, NOAA sun elevation/azimuth, one-tap `-15m` watch alarm |
@@ -116,7 +129,7 @@ iOS and Android share the exact same Flutter codebase (`v1.2.1+1`), delivering *
 | **Timezone Change Landing Alert (Opt-In)** | ✅ | ✅ | — | iOS: cell-tower `SignificantLocationChanges` (zero stored coords) · Android: OS `ACTION_TIMEZONE_CHANGED` (zero location permissions, `TravelNotify.kt`) |
 | **Chronometer Precision & Battery Log** | ✅ | ✅ | — | Local 90-sample ring, daily rate (`s/d`), est. remaining days, dual custom sparklines |
 | **GMT Day/Night & 3D Celestial Watch Passport** | ✅ | ✅ | — | Pinch-zoom 3D globe, soft twilight penumbra, seasonal constellation, Antique Moon Face, `Fumé/Noir`, `km/mi`, 2,000-trip archive |
-| **Watch Passport 3× PNG System Share** | ✅ | ✅ | — | iOS: `UIActivityViewController` · Android: `Intent.ACTION_SEND` + `FileProvider` (zero extra packages) |
+| **Watch Passport 3× PNG Share & Auto/JSON Backup** | ✅ | ✅ | — | Native PNG share + auto cloud restore (iOS iCloud KVS / Android selective Auto Backup) + manual JSON export & merge-restore (zero extra packages) |
 | **NOAA Solar Horizon, Constellations & Moon Face** | ✅ | ✅ | — | 100% offline across all 37 Moser cities (identical in-app rendering on iOS & Android) |
 | **Dynamic Island & Lock Screen Live Activity** | ✅ | — | — | iOS `ActivityKit` exclusive (Android uses in-app live countdown + phone notification) |
 | **Home & Lock Screen Widgets (`↻` Sync)** | ✅ | — | — | iOS `WidgetKit` exclusive (Android home widgets not yet implemented) |
@@ -503,7 +516,11 @@ flowchart LR
      - **GMT Day/Night & Business Hours + 3D Celestial Watch Passport (`v1.1.1`)**: Upgrades GMT city rows with offline NOAA `AstronomyInfo.compute` day/night icons and a subtle local business-hours (9:00–18:00) indicator. Automatically logs Home city transitions locally (`moser_travel_journal_v1`, max 2,000 entries, 10-min accidental-return undo, delete confirmation dialog, `moser_distance_miles` for `km / mi` toggle, manual Add Trip defaults destination to `SCHAFFHAUSEN`) with offline Haversine great-circle distance. `TravelJournalSheet` renders an interactive **3D Antique Celestial Globe** (1-finger inertial spin, 2-finger pinch zoom with parent scroll-lock, `3D/2D` toggle, soft feathered solar twilight penumbra, upper-left seasonal constellation, live watch dial + today's `AntiqueMoonFacePainter`, `Fumé / Noir` finishes, Earth-orbit subtitle, and per-trip historical moon phases) and exports a 3× retina 4:5 PNG through the native share sheet: iOS `UIActivityViewController`, Android `ACTION_SEND`, with zero extra packages.
      - **Pure Voice-First Tab (Option B)**: Removed the text field and tappable example chips in favor of a centered Tap-to-Speak voice stage + non-interactive 2×2 visual command guide (Timer / Alarm / GMT City / Watch) + recent history. Bottom tab dynamically switches between `Voice` (mic icon) when On-Device and `AI` (✨ icon) when BYOK AI is configured; changing app language (`setLang`) resets `_voiceLangOverride` so voice recognition automatically tracks the app language by default.
    - **iOS / Android Implementation Parity & Release Handoff Matrix (100% AI-Agent Ready)**:
-     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.2.1+1`) drives Android (`flutter.versionName` / `flutter.versionCode`) and iOS `Runner` & `OffGridWidgetExtension` (`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`). Keep the Settings footer version string (`home_screen.dart`) synced (covered by widget tests).
+     - **Single Source of Version Truth**: `mobile/pubspec.yaml` (`version: 1.2.2+1`) drives Android (`flutter.versionName` / `flutter.versionCode`) and iOS `Runner` & `OffGridWidgetExtension` (`$(FLUTTER_BUILD_NAME)` / `$(FLUTTER_BUILD_NUMBER)`). Keep the Settings footer version string (`home_screen.dart`) synced (covered by widget tests).
+     - **`v1.2.2` Invariants (Watch Passport Logging Fix, OS Auto-Restore & Manual JSON Merge-Restore)**:
+       - **Disconnected `saveCities()` Protection (`watch_view_model.dart`)**: Capture `targetCities = List<int>.from(_cityIndices)` and `preConnectHome` before `_ensureConnected(picker)`; after connecting, compute `prevHomeIdx` from `preConnectHome ?? _watchStatus?.homeCity?.index ?? _watchStatus?.activeCity?.index ?? _lastSyncedHomeCityIndex`, restore `_cityIndices = targetCities` prior to `_ble.writeCities`, and `await _recordTravelTransition(...)`.
+       - **Strict Privacy Boundary (Passport Trips Only)**: iOS `Runner.entitlements` declares `com.apple.developer.ubiquity-kvstore-identifier = $(TeamIdentifierPrefix)$(CFBundleIdentifier)` (never hardcode Team/Bundle IDs) and stores strictly Watch Passport JSON in `NSUbiquitousKeyValueStore`. Android `AndroidManifest.xml` pairs `android:allowBackup="true"` with `res/xml/data_extraction_rules.xml` and `res/xml/backup_rules.xml` whitelisting **only** `files/offgrid_travel_journal_backup.json` while explicitly excluding `sharedpref` (`FlutterSecureStorage` / `m1_user_id`), `database`, `external`, and `root`.
+       - **Idempotent Merge**: `WatchViewModel.mergeTravelJournalEntries` deduplicates by `(epochSec, fromCityIndex, toCityIndex)`, retains non-empty notes, sorts chronologically, and caps at 2,000 entries. Auto-merges on `init()` and on iOS `onTravelJournalCloudUpdated`.
      - **`v1.2.1` Invariants (Triple-Harmonic Tide Engine, 27 Resorts, Opt-In Nearest-Coast GPS & Silky 24h Wave)**:
        - **Longitude-Corrected Triple-Harmonic Formula (`astronomy.dart`)**: Compute local lunar transit via `baseCycles = (6.233333 + lon / 15.0) / 12.0` from the `2000-01-06 18:14 UTC` reference New Moon and synthesize `0.62 * cos(2π * m2) + 0.24 * cos(2π * s2) + 0.14 * cos(2π * k1)` (`M2=12.4206012h`, `S2=12.0h`, `K1=23.9344696h`) to reproduce real diurnal inequality. Never omit `lon` (doing so inverts global tide phases).
        - **27 Curated Coastal Resorts (4 Regions) + 23 Coastal Watch Cities**: Keep `kTideSpots` (`TideRegion`: `asia` 9 incl. Khao Lak, `pacificIndian` 6, `europe` 6, `americas` 6), `_coastalSeaNames` (23 cities), and `_coastalLunitidalHours`, persisting manual selection under `SharedPreferences: moser_tide_spot_v1` (`null` = Auto).
@@ -519,6 +536,8 @@ flowchart LR
        | Capability / Method | Dart Guard (`widget_bridge_service.dart` / `voice_input_service.dart`) | iOS Native (`mobile/ios/Runner/`) | Android Native (`mobile/android/.../moser_offgrid_mobile/`) |
        | :--- | :--- | :--- | :--- |
        | `shareImage` (Watch Passport PNG) | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`UIActivityViewController` + temp PNG) | `MainActivity.kt` + `res/xml/file_paths.xml` (`FileProvider` + `Intent.ACTION_SEND`) |
+       | `load/saveTravelJournalCloudBackup` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`NSUbiquitousKeyValueStore` + `didChangeExternallyNotification` live merge) | `MainActivity.kt` (`files/offgrid_travel_journal_backup.json` + selective Auto Backup XML) |
+       | `export/importTravelJournalFile` (JSON) | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UIActivityViewController` / `UIDocumentPickerViewController`) | `MainActivity.kt` (SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) |
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` on Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, zero stored coords) | `TravelNotify.kt` (`TravelTimezoneReceiver` listening to `ACTION_TIMEZONE_CHANGED`, zero location permissions) |
@@ -528,7 +547,7 @@ flowchart LR
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` only | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | Not implemented (no-op) |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |
        | BLE Handshake & Reconnect | Shared `moser_ble_service.dart` | Direct CoreBluetooth reconnect | Post-disconnect settle cooldown (`androidReconnectSettleRemaining`) + `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` |
-     - **Test Coverage**: `TZ=UTC flutter test` **41/41 passing** (covers longitude-corrected `M2+S2+K1` diurnal inequality, 27-resort catalog & GPS nearest-coast auto-select, `TZ=UTC`-safe astronomy, Android notification permission guards, Android Watch Passport share, Android reconnect settle gap, Bluetooth-off detection, and version footer checks).
+     - **Test Coverage**: `TZ=UTC flutter test` **45/45 passing** (covers disconnected `saveCities` Watch Passport logging, JSON backup/merge-restore, OS cloud auto-restore, longitude-corrected `M2+S2+K1` diurnal inequality, 27-resort catalog & GPS nearest-coast auto-select, `TZ=UTC`-safe astronomy, Android notification permission guards, Android Watch Passport share, Android reconnect settle gap, Bluetooth-off detection, and version footer checks).
 
 ---
 

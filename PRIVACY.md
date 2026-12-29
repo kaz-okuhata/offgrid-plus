@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー — Off-Grid+
 
-**Last Updated / 最終更新日**: 2026-12-28
+**Last Updated / 最終更新日**: 2026-12-29
 
 > **Language**: **English** | [日本語](#日本語プライバシーポリシー)
 
@@ -13,10 +13,11 @@
 ### 1. Data We Collect
 - **None.** Off-Grid+ does not collect, store, sell, or transmit your personal information to the developer.
 
-### 2. Data Stored Locally on Your Device
+### 2. Data Stored Locally on Your Device & Optional OS Backup (Watch Passport Only)
 All settings are stored strictly on your device:
-- **App Preferences** (`UserDefaults` / `SharedPreferences`): display theme, language, chime toggle, last connected watch identifier, selected Tide resort spot (`moser_tide_spot_v1`), recent AI command history, and your optional `m1_user_id`.
-- **Optional BYOK AI API Key** (`iOS Keychain` / `Android Keystore`): encrypted on-device and write-only (never displayed again after saving).
+- **App Preferences** (`UserDefaults` / `SharedPreferences`): display theme, language, chime toggle, last connected watch identifier, selected Tide resort spot (`moser_tide_spot_v1`), recent AI command history, and your optional `m1_user_id`. These are **never** included in cloud backups.
+- **Optional BYOK AI API Key** (`iOS Keychain` / `Android Keystore`): encrypted on-device and write-only (never displayed again after saving, and **never** backed up to the cloud).
+- **Watch Passport Travel Archive (`v1.2.2+`)**: Your Watch Passport trip log (city indices, travel dates, great-circle distances, and optional notes — **zero API keys, zero `m1_user_id`, zero GPS coordinates**) is automatically preserved across app reinstalls via your own OS account: **iCloud Key-Value Storage** on iOS (`NSUbiquitousKeyValueStore`) and **selective Google Auto Backup** on Android (whitelisting strictly `offgrid_travel_journal_backup.json` while excluding `SharedPreferences` and `Keystore`). You can also export or merge-restore your Watch Passport manually as a portable JSON file at any time. The developer cannot access your iCloud or Google backups.
 
 ### 3. Device Permissions Used
 - **Bluetooth (`NSBluetoothAlwaysUsageDescription`)**: Used solely to communicate directly with your compatible watch over BLE GATT to read battery/device info and write alarms, GMT cities, RTC time, and display preferences.
@@ -49,10 +50,11 @@ For questions or issues, please open an issue on the GitHub repository:
 ### 1. 開発者が収集する情報
 - **ありません。** Off-Grid+ はユーザーの個人情報を開発者側へ収集・保存・送信・第三者提供しません。
 
-### 2. 端末内にのみ保存されるデータ
-すべての設定データはユーザーの端末内にのみ保存されます：
-- **アプリ設定**（`UserDefaults` / `SharedPreferences`）：フュメテーマ、表示言語、完了音設定、前回接続した時計の識別子、手動選択した潮汐リゾートスポット（`moser_tide_spot_v1`）、AI 操作履歴、任意設定の `m1_user_id`。
-- **任意の BYOK AI API キー**（`iOS Keychain` / `Android Keystore`）：端末内で暗号化保存され、設定後は画面から再表示できない Write-Only 方式で管理されます。
+### 2. 端末内に保存されるデータ & OS 自動バックアップ（Watch Passport のみ）
+設定データおよび認証情報はすべてユーザーの端末内にのみ保存されます：
+- **アプリ設定**（`UserDefaults` / `SharedPreferences`）：フュメテーマ、表示言語、完了音設定、前回接続した時計の識別子、手動選択した潮汐リゾートスポット（`moser_tide_spot_v1`）、AI 操作履歴、任意設定の `m1_user_id`。これらはクラウドバックアップの**対象外**です。
+- **任意の BYOK AI API キー**（`iOS Keychain` / `Android Keystore`）：端末内で暗号化保存され、設定後は画面から再表示できない Write-Only 方式で管理されます（クラウドバックアップの**対象外**）。
+- **Watch Passport 旅の記録（`v1.2.2+`）**：アプリ再インストール時にも旅の記録を失わないよう、Watch Passport のデータ（都市番号・日付・大圏距離・任意メモのみ。**API キー・`m1_user_id`・GPS 座標は一切含みません**）に限って、ユーザーご自身の OS アカウント（iOS：**iCloud Key-Value Storage**、Android：専用ファイル `offgrid_travel_journal_backup.json` のみを対象とし `SharedPreferences` や `Keystore` を除外する **選択的 Google Auto Backup**）へ自動保存されます。また、端末間で移行できる手動 JSON 書き出し・マージ復元にも対応しています。開発者がユーザーの iCloud や Google バックアップへアクセスすることは一切できません。
 
 ### 3. 使用する端末権限
 - **Bluetooth**：互換時計と BLE GATT で直接通信し、バッテリー・端末情報の読み取り、アラーム・GMT 都市・内部時刻（RTC）・表示設定の書き込みを行うためのみに使用します。

@@ -63,6 +63,7 @@ class WidgetBridgeService {
   Future<void> initialize({
     required void Function(WidgetDeepLinkAction action) onAction,
     void Function(MoserFumeTheme theme)? onThemeSynced,
+    void Function(String payload)? onTravelJournalCloudUpdated,
   }) async {
     if (!_isSupported || _initialized) return;
     _initialized = true;
@@ -74,6 +75,12 @@ class WidgetBridgeService {
         final id = call.arguments?.toString();
         if (id != null && id.isNotEmpty) {
           onThemeSynced(MoserFumeTheme.fromId(id));
+        }
+      } else if (call.method == 'onTravelJournalCloudUpdated' &&
+          onTravelJournalCloudUpdated != null) {
+        final payload = call.arguments?.toString();
+        if (payload != null && payload.isNotEmpty) {
+          onTravelJournalCloudUpdated(payload);
         }
       }
     });
@@ -271,6 +278,68 @@ class WidgetBridgeService {
       return false;
     } catch (_) {
       return false;
+    }
+  }
+
+  /// Loads the Watch Passport JSON payload from OS-managed backup storage:
+  /// - iOS: iCloud Key-Value Store (`NSUbiquitousKeyValueStore`)
+  /// - Android: dedicated Auto Backup file (`files/offgrid_travel_journal_backup.json`)
+  /// Contains ONLY Watch Passport trips (zero API keys, zero `m1_user_id`, zero coordinates).
+  Future<String?> loadTravelJournalCloudBackup() async {
+    if (!_canNotify) return null;
+    try {
+      final raw = await _channel.invokeMethod<String>('loadTravelJournalCloudBackup');
+      return (raw != null && raw.isNotEmpty) ? raw : null;
+    } on MissingPluginException {
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Saves the Watch Passport JSON payload to OS-managed backup storage (iCloud KVS / Android Auto Backup).
+  Future<bool> saveTravelJournalCloudBackup(String jsonPayload) async {
+    if (!_canNotify) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>('saveTravelJournalCloudBackup', {
+        'payload': jsonPayload,
+      });
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Exports a Watch Passport JSON backup file via native OS share/save sheet (Files / iCloud Drive / SAF).
+  Future<bool> exportTravelJournalFile({
+    required String jsonPayload,
+    required String filename,
+  }) async {
+    if (!_canNotify) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>('exportTravelJournalFile', {
+        'payload': jsonPayload,
+        'filename': filename,
+      });
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Prompts the user to pick a Watch Passport JSON backup file via native document picker (iOS / Android SAF).
+  Future<String?> importTravelJournalFile() async {
+    if (!_canNotify) return null;
+    try {
+      return await _channel.invokeMethod<String>('importTravelJournalFile');
+    } on MissingPluginException {
+      return null;
+    } catch (_) {
+      return null;
     }
   }
 

@@ -2,6 +2,7 @@ package com.moseroffgrid.moser_offgrid_mobile
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -26,8 +27,14 @@ class MainActivity : FlutterActivity() {
     private val widgetChannelName = "offgrid/widget"
     private val notificationPermissionCode = 7413
     private val coarseLocationPermissionCode = 7414
+    private val exportPassportRequestCode = 7415
+    private val importPassportRequestCode = 7416
+    private val passportBackupFilename = "offgrid_travel_journal_backup.json"
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var pendingLocationResult: MethodChannel.Result? = null
+    private var pendingExportResult: MethodChannel.Result? = null
+    private var pendingExportPayload: String? = null
+    private var pendingImportResult: MethodChannel.Result? = null
     private var voiceInput: VoiceInput? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -86,6 +93,21 @@ class MainActivity : FlutterActivity() {
                         val url = call.argument<String>("url").orEmpty()
                         result.success(openExternalUrl(url))
                     }
+                    "loadTravelJournalCloudBackup" -> {
+                        result.success(loadTravelJournalBackupFile())
+                    }
+                    "saveTravelJournalCloudBackup" -> {
+                        val payload = call.argument<String>("payload")
+                        result.success(saveTravelJournalBackupFile(payload))
+                    }
+                    "exportTravelJournalFile" -> {
+                        val payload = call.argument<String>("payload")
+                        val filename = call.argument<String>("filename") ?: "offgrid-watch-passport.json"
+                        exportTravelJournalViaSaf(payload, filename, result)
+                    }
+                    "importTravelJournalFile" -> {
+                        importTravelJournalViaSaf(result)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -102,6 +124,127 @@ class MainActivity : FlutterActivity() {
         } catch (_: Exception) {
             false
         }
+    }
+
+    private fun loadTravelJournalBackupFile(): String? {
+        return try {
+            val file = File(filesDir, passportBackupFilename)
+            if (!file.exists() || file.length() <= 0L || file.length() > 5_000_000L) {
+                null
+            } else {
+                file.readText(Charsets.UTF_8)
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun saveTravelJournalBackupFile(payload: String?): Boolean {
+        if (payload == null || payload.toByteArray(Charsets.UTF_8).size > 5_000_000) return false
+        return try {
+            val tmp = File(filesDir, "$passportBackupFilename.tmp")
+            val dest = File(filesDir, passportBackupFilename)
+            tmp.writeText(payload, Charsets.UTF_8)
+            if (!tmp.renameTo(dest)) {
+                dest.writeText(payload, Charsets.UTF_8)
+                tmp.delete()
+            }
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun exportTravelJournalViaSaf(
+        payload: String?,
+        filename: String,
+        result: MethodChannel.Result,
+    ) {
+        if (payload == null) {
+            result.success(false)
+            return
+        }
+        pendingExportResult?.success(false)
+        pendingExportResult = result
+        pendingExportPayload = payload
+        val safeName = filename.replace("/", "_").ifBlank { "offgrid-watch-passport.json" }
+        try {
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "application/json"
+                putExtra(Intent.EXTRA_TITLE, safeName)
+            }
+            startActivityForResult(intent, exportPassportRequestCode)
+        } catch (_: Exception) {
+            pendingExportResult = null
+            pendingExportPayload = null
+            result.success(false)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun importTravelJournalViaSaf(result: MethodChannel.Result) {
+        pendingImportResult?.success(null)
+        pendingImportResult = result
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain"))
+            }
+            startActivityForResult(intent, importPassportRequestCode)
+        } catch (_: Exception) {
+            pendingImportResult = null
+            result.success(null)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        when (requestCode) {
+            exportPassportRequestCode -> {
+                val cb = pendingExportResult
+                val payload = pendingExportPayload
+                pendingExportResult = null
+                pendingExportPayload = null
+                val uri = if (resultCode == Activity.RESULT_OK) data?.data else null
+                if (uri == null || payload == null) {
+                    cb?.success(false)
+                    return
+                }
+                val ok = try {
+                    contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(payload.toByteArray(Charsets.UTF_8))
+                        out.flush()
+                    } != null
+                } catch (_: Exception) {
+                    false
+                }
+                cb?.success(ok)
+                return
+            }
+            importPassportRequestCode -> {
+                val cb = pendingImportResult
+                pendingImportResult = null
+                val uri = if (resultCode == Activity.RESULT_OK) data?.data else null
+                if (uri == null) {
+                    cb?.success(null)
+                    return
+                }
+                val text = try {
+                    contentResolver.openInputStream(uri)?.use { input ->
+                        val bytes = input.readBytes()
+                        if (bytes.size > 5_000_000) "" else String(bytes, Charsets.UTF_8)
+                    } ?: ""
+                } catch (_: Exception) {
+                    ""
+                }
+                cb?.success(text)
+                return
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     private fun shareImage(bytes: ByteArray?, filename: String): Boolean {

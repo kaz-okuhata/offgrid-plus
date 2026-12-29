@@ -4084,7 +4084,7 @@ class _HomeScreenState extends State<HomeScreen>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Off-Grid+ (Mobile) · v1.2.1',
+              'Off-Grid+ (Mobile) · v1.2.2',
               style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
             ),
             const Text(' · ', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),

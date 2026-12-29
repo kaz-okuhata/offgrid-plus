@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +54,10 @@ class _TravelJournalSheetState extends State<TravelJournalSheet> with SingleTick
   int? _selectedYear;
   bool _sharing = false;
   bool _capturing = false;
+  bool _backingUp = false;
+  bool _restoring = false;
+  String? _backupFeedback;
+  bool _backupFeedbackIsError = false;
   bool _is3D = true;
   _PassportCardFinish _finish = _PassportCardFinish.fume;
 
@@ -586,7 +591,109 @@ class _TravelJournalSheetState extends State<TravelJournalSheet> with SingleTick
                         ),
                       ],
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 10),
+                    // Subtle JSON Backup & Merge-Restore bar (cross-platform iOS <-> Android)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            key: const Key('passport-backup-btn'),
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: MoserPalette.card,
+                              foregroundColor: MoserPalette.text.withValues(alpha: 0.90),
+                              side: const BorderSide(color: MoserPalette.border, width: 0.9),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            onPressed: _backingUp ? null : _handleBackupJson,
+                            icon: _backingUp
+                                ? SizedBox(
+                                    width: 13,
+                                    height: 13,
+                                    child: CircularProgressIndicator(strokeWidth: 1.8, color: p.accent),
+                                  )
+                                : const Icon(Icons.upload_file_rounded, size: 15),
+                            label: Text(
+                              s.journalBackupBtn,
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            key: const Key('passport-restore-btn'),
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: MoserPalette.card,
+                              foregroundColor: MoserPalette.text.withValues(alpha: 0.90),
+                              side: const BorderSide(color: MoserPalette.border, width: 0.9),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            onPressed: _restoring ? null : _handleRestoreJson,
+                            icon: _restoring
+                                ? SizedBox(
+                                    width: 13,
+                                    height: 13,
+                                    child: CircularProgressIndicator(strokeWidth: 1.8, color: p.accent),
+                                  )
+                                : const Icon(Icons.download_rounded, size: 15),
+                            label: Text(
+                              s.journalRestoreBtn,
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.cloud_done_outlined,
+                          size: 13,
+                          color: p.accent.withValues(alpha: 0.78),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            defaultTargetPlatform == TargetPlatform.android
+                                ? s.journalCloudCaptionAndroid
+                                : s.journalCloudCaptionIos,
+                            style: const TextStyle(
+                              fontSize: 10.5,
+                              color: MoserPalette.muted,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_backupFeedback != null) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        key: const Key('passport-backup-feedback'),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: (_backupFeedbackIsError ? const Color(0xFFE05A5A) : p.accent)
+                              .withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: (_backupFeedbackIsError ? const Color(0xFFE05A5A) : p.accent)
+                                .withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Text(
+                          _backupFeedback!,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: _backupFeedbackIsError ? const Color(0xFFFF9B9B) : p.accent,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 16),
                     if (summary.entries.isEmpty)
                       Container(
                         padding: const EdgeInsets.all(16),
@@ -610,6 +717,55 @@ class _TravelJournalSheetState extends State<TravelJournalSheet> with SingleTick
         );
       },
     );
+  }
+
+  Future<void> _handleBackupJson() async {
+    if (_backingUp) return;
+    setState(() {
+      _backingUp = true;
+      _backupFeedback = null;
+    });
+    try {
+      final ok = await widget.vm.exportTravelJournalBackup();
+      if (!mounted) return;
+      if (ok) {
+        setState(() {
+          _backupFeedback = widget.strings.journalBackupSaved;
+          _backupFeedbackIsError = false;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _backingUp = false);
+    }
+  }
+
+  Future<void> _handleRestoreJson() async {
+    if (_restoring) return;
+    setState(() {
+      _restoring = true;
+      _backupFeedback = null;
+    });
+    try {
+      final res = await widget.vm.importTravelJournalBackup();
+      if (!mounted || res == null) return;
+      setState(() {
+        _backupFeedback = widget.strings.journalRestoredMsg(res.added, res.total);
+        _backupFeedbackIsError = false;
+        if (_selectedYear != null &&
+            widget.vm.travelJournalSummary(year: _selectedYear).entries.isEmpty &&
+            res.total > 0) {
+          _selectedYear = null;
+        }
+      });
+    } on FormatException {
+      if (!mounted) return;
+      setState(() {
+        _backupFeedback = widget.strings.journalRestoreInvalid;
+        _backupFeedbackIsError = true;
+      });
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
   Widget _segPill(String label, bool active, Color activeColor, VoidCallback onTap) {

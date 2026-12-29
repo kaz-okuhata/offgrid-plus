@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -94,6 +95,7 @@ class WatchViewModel extends ChangeNotifier {
   int? _battery;
   WatchDeviceInfo? _deviceInfo;
   WatchStatus? _watchStatus;
+  int? _lastSyncedHomeCityIndex;
   List<int> _cityIndices = [31]; // Default TOKYO
   List<AlarmItem> _alarms = const [
     AlarmItem(slot: 1, indexByte: 0, hour: 6, minute: 0, repeatMask: 0x3E, enabled: true),
@@ -450,6 +452,141 @@ class WatchViewModel extends ChangeNotifier {
     return next;
   }
 
+  static const String travelJournalBackupSchema = 'offgrid.watch_passport.v1';
+
+  static String encodeTravelJournalBackup(
+    List<TravelJournalEntry> entries, {
+    DateTime? exportedAt,
+  }) {
+    final sorted = List<TravelJournalEntry>.from(entries)
+      ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
+    final capped = sorted.length > 2000 ? sorted.sublist(sorted.length - 2000) : sorted;
+    return const JsonEncoder.withIndent('  ').convert({
+      'schema': travelJournalBackupSchema,
+      'exportedAt': (exportedAt ?? DateTime.now().toUtc()).toIso8601String(),
+      'entries': capped.map((e) => e.toJson()).toList(),
+    });
+  }
+
+  static String encodeTravelJournalCompact(List<TravelJournalEntry> entries) {
+    final sorted = List<TravelJournalEntry>.from(entries)
+      ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
+    final capped = sorted.length > 2000 ? sorted.sublist(sorted.length - 2000) : sorted;
+    return jsonEncode({
+      'schema': travelJournalBackupSchema,
+      'entries': capped.map((e) => e.toJson()).toList(),
+    });
+  }
+
+  static List<TravelJournalEntry>? decodeTravelJournalBackup(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(trimmed);
+      final List<dynamic> list;
+      if (decoded is Map<String, dynamic>) {
+        final entries = decoded['entries'];
+        if (entries is! List) return null;
+        list = entries;
+      } else if (decoded is List) {
+        list = decoded;
+      } else {
+        return null;
+      }
+      final parsed = <TravelJournalEntry>[];
+      for (final item in list) {
+        if (item is! Map) continue;
+        final entry = TravelJournalEntry.fromJson(Map<String, dynamic>.from(item));
+        if (entry == null) continue;
+        if (entry.fromCityIndex == entry.toCityIndex) continue;
+        if (!kCityByIndex.containsKey(entry.fromCityIndex) ||
+            !kCityByIndex.containsKey(entry.toCityIndex)) {
+          continue;
+        }
+        parsed.add(entry);
+      }
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String _travelEntryKey(TravelJournalEntry e) =>
+      '${e.epochSec}_${e.fromCityIndex}_${e.toCityIndex}';
+
+  static List<TravelJournalEntry> mergeTravelJournalEntries(
+    List<TravelJournalEntry> local,
+    List<TravelJournalEntry> incoming,
+  ) {
+    final byKey = <String, TravelJournalEntry>{};
+    for (final e in local) {
+      byKey[_travelEntryKey(e)] = e;
+    }
+    for (final e in incoming) {
+      final key = _travelEntryKey(e);
+      final existing = byKey[key];
+      if (existing == null) {
+        byKey[key] = e;
+      } else if (existing.note.isEmpty && e.note.isNotEmpty) {
+        byKey[key] = existing.copyWith(note: e.note);
+      }
+    }
+    final merged = byKey.values.toList()
+      ..sort((a, b) {
+        final cmp = a.epochSec.compareTo(b.epochSec);
+        return cmp != 0 ? cmp : a.id.compareTo(b.id);
+      });
+    if (merged.length > 2000) {
+      return merged.sublist(merged.length - 2000);
+    }
+    return merged;
+  }
+
+  static bool _journalListsEqual(
+    List<TravelJournalEntry> a,
+    List<TravelJournalEntry> b,
+  ) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final x = a[i];
+      final y = b[i];
+      if (x.id != y.id ||
+          x.epochSec != y.epochSec ||
+          x.fromCityIndex != y.fromCityIndex ||
+          x.toCityIndex != y.toCityIndex ||
+          x.distanceKm != y.distanceKm ||
+          x.note != y.note) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  Future<void> _persistTravelJournal({bool syncCloud = true}) async {
+    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    if (syncCloud) {
+      await _widgetBridge.saveTravelJournalCloudBackup(
+        encodeTravelJournalCompact(_travelJournal),
+      );
+    }
+  }
+
+  Future<void> _mergeIncomingCloudPayload(String rawPayload) async {
+    final incoming = decodeTravelJournalBackup(rawPayload);
+    if (incoming == null) return;
+    final merged = mergeTravelJournalEntries(_travelJournal, incoming);
+    if (!_journalListsEqual(_travelJournal, merged)) {
+      _travelJournal = merged;
+      await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+      notifyListeners();
+    }
+    if (!_journalListsEqual(incoming, merged)) {
+      await _widgetBridge.saveTravelJournalCloudBackup(
+        encodeTravelJournalCompact(_travelJournal),
+      );
+    }
+  }
+
   Future<void> _recordTravelTransition(int fromCityIndex, int toCityIndex) async {
     if (_demoMode || fromCityIndex == toCityIndex) return;
     final updated = applyTravelTransition(
@@ -459,7 +596,7 @@ class WatchViewModel extends ChangeNotifier {
       nowEpochSec: DateTime.now().millisecondsSinceEpoch ~/ 1000,
     );
     _travelJournal = updated;
-    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    await _persistTravelJournal();
     notifyListeners();
   }
 
@@ -488,7 +625,7 @@ class WatchViewModel extends ChangeNotifier {
       )
       ..sort((a, b) => a.epochSec.compareTo(b.epochSec));
     _travelJournal = next.length > 2000 ? next.sublist(next.length - 2000) : next;
-    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    await _persistTravelJournal();
     notifyListeners();
   }
 
@@ -496,20 +633,49 @@ class WatchViewModel extends ChangeNotifier {
     _travelJournal = _travelJournal
         .map((e) => e.id == id ? e.copyWith(note: note.trim()) : e)
         .toList();
-    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    await _persistTravelJournal();
     notifyListeners();
   }
 
   Future<void> deleteTravelEntry(String id) async {
     _travelJournal = _travelJournal.where((e) => e.id != id).toList();
-    await _prefs.setTravelJournal(_travelJournal.map((e) => e.toJson()).toList());
+    await _persistTravelJournal();
     notifyListeners();
   }
 
   Future<void> clearTravelJournal() async {
     _travelJournal = const [];
-    await _prefs.setTravelJournal(const []);
+    await _persistTravelJournal();
     notifyListeners();
+  }
+
+  Future<bool> exportTravelJournalBackup() async {
+    final now = DateTime.now();
+    final dateTag =
+        '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+    final payload = encodeTravelJournalBackup(_travelJournal);
+    return _widgetBridge.exportTravelJournalFile(
+      jsonPayload: payload,
+      filename: 'offgrid-watch-passport-$dateTag.json',
+    );
+  }
+
+  /// Imports a Watch Passport JSON backup file and merges it without deleting existing trips.
+  /// Returns `null` when the user cancels the file picker, or throws [FormatException] for invalid JSON.
+  Future<({int added, int total})?> importTravelJournalBackup() async {
+    final raw = await _widgetBridge.importTravelJournalFile();
+    if (raw == null) return null;
+    final incoming = decodeTravelJournalBackup(raw);
+    if (incoming == null) {
+      throw const FormatException('invalid_passport_backup');
+    }
+    final beforeKeys = _travelJournal.map(_travelEntryKey).toSet();
+    final merged = mergeTravelJournalEntries(_travelJournal, incoming);
+    final added = merged.where((e) => !beforeKeys.contains(_travelEntryKey(e))).length;
+    _travelJournal = merged;
+    await _persistTravelJournal();
+    notifyListeners();
+    return (added: added, total: merged.length);
   }
 
   Future<bool> shareJourneyCardImage(Uint8List bytes, String filename) =>
@@ -566,6 +732,7 @@ class WatchViewModel extends ChangeNotifier {
     final savedCityIdx = await _prefs.getLastActiveCityIndex();
     if (savedCityIdx != null && kCityByIndex.containsKey(savedCityIdx)) {
       _cityIndices = [savedCityIdx];
+      _lastSyncedHomeCityIndex = savedCityIdx;
     } else {
       _cityIndices = [findClosestCityToDevice().index];
     }
@@ -581,6 +748,16 @@ class WatchViewModel extends ChangeNotifier {
         .map(TravelJournalEntry.fromJson)
         .whereType<TravelJournalEntry>()
         .toList();
+    final cloudJournalRaw = await _widgetBridge.loadTravelJournalCloudBackup();
+    if (cloudJournalRaw != null && cloudJournalRaw.isNotEmpty) {
+      await _mergeIncomingCloudPayload(cloudJournalRaw);
+    } else if (_travelJournal.isNotEmpty) {
+      unawaited(
+        _widgetBridge.saveTravelJournalCloudBackup(
+          encodeTravelJournalCompact(_travelJournal),
+        ),
+      );
+    }
     _useMiles = await _prefs.getUseMiles();
     _tideSpotId = TideInfo.spotById(await _prefs.getTideSpotId())?.id;
     if (_tideSpotId == null) {
@@ -639,6 +816,9 @@ class WatchViewModel extends ChangeNotifier {
           _prefs.setThemeId(synced.id);
           notifyListeners();
         }
+      },
+      onTravelJournalCloudUpdated: (payload) {
+        unawaited(_mergeIncomingCloudPayload(payload));
       },
     );
     await _widgetBridge.setTravelNotifyConfig(enabled: _travelNotify, langCode: _langCode);
@@ -1139,6 +1319,7 @@ class WatchViewModel extends ChangeNotifier {
     }
     final syncedCity = wt.effectiveCity;
     if (!_demoMode && syncedCity != null) {
+      _lastSyncedHomeCityIndex = syncedCity.index;
       _prefs.setLastActiveCityIndex(syncedCity.index);
     }
     final cityChanged = prevCityIdx != null && syncedCity != null && prevCityIdx != syncedCity.index;
@@ -1559,7 +1740,8 @@ class WatchViewModel extends ChangeNotifier {
   }
 
   Future<void> saveCities({WatchPicker? picker}) async {
-    final prevHomeIdx = _watchStatus?.homeCity?.index ?? _watchStatus?.activeCity?.index;
+    final targetCities = List<int>.from(_cityIndices);
+    final preConnectHome = _watchStatus?.homeCity?.index ?? _watchStatus?.activeCity?.index;
     _setStatus(strings.msgCitiesBusy, StatusKind.busy);
     if (_demoMode) {
       await Future<void>.delayed(const Duration(milliseconds: 160));
@@ -1569,9 +1751,18 @@ class WatchViewModel extends ChangeNotifier {
     }
     try {
       if (!await _ensureConnected(picker)) return;
+      // After connecting, _watchStatus reflects the watch's prior home city before our write.
+      final prevHomeIdx = preConnectHome ??
+          _watchStatus?.homeCity?.index ??
+          _watchStatus?.activeCity?.index ??
+          _lastSyncedHomeCityIndex;
+      // Restore the user's intended city list in case connect hydration overwrote _cityIndices.
+      if (targetCities.isNotEmpty) {
+        _cityIndices = targetCities;
+      }
       _applyStatus(await _ble.writeCities(_cityIndices), forceWidgetReload: true);
       if (prevHomeIdx != null && _cityIndices.isNotEmpty && prevHomeIdx != _cityIndices.first) {
-        unawaited(_recordTravelTransition(prevHomeIdx, _cityIndices.first));
+        await _recordTravelTransition(prevHomeIdx, _cityIndices.first);
       }
       _setStatus(strings.msgCitiesOk, StatusKind.ok, celebrate: true);
     } catch (e) {

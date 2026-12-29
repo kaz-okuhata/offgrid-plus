@@ -88,6 +88,12 @@ class AppStrings {
     required this.journalHomeBaseLbl,
     required this.journalDeleteTitle,
     required this.journalDeleteBtn,
+    required this.journalBackupBtn,
+    required this.journalRestoreBtn,
+    required this.journalBackupSaved,
+    required this.journalRestoreInvalid,
+    required this.journalCloudCaptionIos,
+    required this.journalCloudCaptionAndroid,
     required this.gmtBusinessHours,
     required this.worldScrubberTitle,
     required this.worldScrubberNow,
@@ -284,6 +290,12 @@ class AppStrings {
   final String journalHomeBaseLbl;
   final String journalDeleteTitle;
   final String journalDeleteBtn;
+  final String journalBackupBtn;
+  final String journalRestoreBtn;
+  final String journalBackupSaved;
+  final String journalRestoreInvalid;
+  final String journalCloudCaptionIos;
+  final String journalCloudCaptionAndroid;
   final String gmtBusinessHours;
   final String worldScrubberTitle;
   final String worldScrubberNow;
@@ -589,6 +601,15 @@ class AppStrings {
         _ => 'Saved m1_user_id = $uid locally',
       };
 
+  String journalRestoredMsg(int added, int total) => switch (code) {
+        'ja' => '復元完了：+$added 件を追加（合計 $total 件）',
+        'fr' => 'Restauré : +$added vols fusionnés ($total au total)',
+        'de' => 'Wiederhergestellt: +$added Reisen ergänzt (gesamt $total)',
+        'it' => 'Ripristinato: +$added viaggi uniti ($total totali)',
+        'es' => 'Restaurado: +$added viajes combinados ($total en total)',
+        _ => 'Restored: +$added trips merged ($total total)',
+      };
+
   String decodeWeekdays(int mask) {
     if (mask == 0) return modeOnce;
     if (mask == MoserProtocol.everydayMask) return everyday;
@@ -701,6 +722,12 @@ class AppStrings {
       journalHomeBaseLbl: '最多滞在',
       journalDeleteTitle: 'この旅の記録を削除しますか？',
       journalDeleteBtn: '削除',
+      journalBackupBtn: 'JSON書き出し',
+      journalRestoreBtn: 'JSON復元',
+      journalBackupSaved: 'Watch Passport を JSON で書き出しました',
+      journalRestoreInvalid: '読み込めないファイルです（Watch Passport の JSON を選んでください）',
+      journalCloudCaptionIos: 'iCloud 自動バックアップ対応（旅の記録のみ・APIキー等は対象外）',
+      journalCloudCaptionAndroid: 'Google 自動バックアップ対応（旅の記録のみ・APIキー等は対象外）',
       gmtBusinessHours: '営業中',
       worldScrubberTitle: '時差スクラバー',
       worldScrubberNow: 'NOW',
@@ -913,6 +940,12 @@ class AppStrings {
       journalHomeBaseLbl: 'HOME BASE',
       journalDeleteTitle: 'Delete this trip?',
       journalDeleteBtn: 'Delete',
+      journalBackupBtn: 'Backup JSON',
+      journalRestoreBtn: 'Restore JSON',
+      journalBackupSaved: 'Watch Passport JSON backup exported',
+      journalRestoreInvalid: 'Invalid backup file (choose a Watch Passport JSON file)',
+      journalCloudCaptionIos: 'Auto-backed up to iCloud (trips only · never API keys or IDs)',
+      journalCloudCaptionAndroid: 'Auto-backed up via Google (trips only · never API keys or IDs)',
       gmtBusinessHours: 'Business',
       worldScrubberTitle: 'TIME SCRUBBER',
       worldScrubberNow: 'NOW',
@@ -1125,6 +1158,12 @@ class AppStrings {
       journalHomeBaseLbl: 'BASE',
       journalDeleteTitle: 'Supprimer ce voyage ?',
       journalDeleteBtn: 'Supprimer',
+      journalBackupBtn: 'Exporter JSON',
+      journalRestoreBtn: 'Importer JSON',
+      journalBackupSaved: 'Sauvegarde JSON du passeport exportée',
+      journalRestoreInvalid: 'Fichier invalide (choisissez un JSON du Passeport de Voyage)',
+      journalCloudCaptionIos: 'Sauvegarde iCloud auto (voyages seuls · jamais clés API ni ID)',
+      journalCloudCaptionAndroid: 'Sauvegarde auto Google (voyages seuls · jamais clés API ni ID)',
       gmtBusinessHours: 'Bureau',
       worldScrubberTitle: 'CURSEUR HORAIRE',
       worldScrubberNow: 'MAINT.',
@@ -1337,6 +1376,12 @@ class AppStrings {
       journalHomeBaseLbl: 'BASIS',
       journalDeleteTitle: 'Diese Reise löschen?',
       journalDeleteBtn: 'Löschen',
+      journalBackupBtn: 'JSON sichern',
+      journalRestoreBtn: 'JSON laden',
+      journalBackupSaved: 'Reise-Journal als JSON gesichert',
+      journalRestoreInvalid: 'Ungültige Datei (bitte eine Reise-Journal-JSON-Datei wählen)',
+      journalCloudCaptionIos: 'Auto-Backup via iCloud (nur Reisen · keine API-Keys/IDs)',
+      journalCloudCaptionAndroid: 'Auto-Backup via Google (nur Reisen · keine API-Keys/IDs)',
       gmtBusinessHours: 'Bürozeit',
       worldScrubberTitle: 'ZEITREGLER',
       worldScrubberNow: 'JETZT',
@@ -1549,6 +1594,12 @@ class AppStrings {
       journalHomeBaseLbl: 'BASE',
       journalDeleteTitle: 'Eliminare questo viaggio?',
       journalDeleteBtn: 'Elimina',
+      journalBackupBtn: 'Esporta JSON',
+      journalRestoreBtn: 'Ripristina JSON',
+      journalBackupSaved: 'Backup JSON del passaporto esportato',
+      journalRestoreInvalid: 'File non valido (scegli un file JSON del Passaporto di Viaggio)',
+      journalCloudCaptionIos: 'Backup auto su iCloud (solo viaggi · mai chiavi API o ID)',
+      journalCloudCaptionAndroid: 'Backup auto su Google (solo viaggi · mai chiavi API o ID)',
       gmtBusinessHours: 'Ufficio',
       worldScrubberTitle: 'CURSORE ORARIO',
       worldScrubberNow: 'ORA',
@@ -1761,6 +1812,12 @@ class AppStrings {
       journalHomeBaseLbl: 'BASE',
       journalDeleteTitle: '¿Eliminar este viaje?',
       journalDeleteBtn: 'Eliminar',
+      journalBackupBtn: 'Exportar JSON',
+      journalRestoreBtn: 'Restaurar JSON',
+      journalBackupSaved: 'Copia JSON del pasaporte exportada',
+      journalRestoreInvalid: 'Archivo no válido (elige un archivo JSON del Pasaporte de Viaje)',
+      journalCloudCaptionIos: 'Copia auto en iCloud (solo viajes · nunca claves API ni ID)',
+      journalCloudCaptionAndroid: 'Copia auto en Google (solo viajes · nunca claves API ni ID)',
       gmtBusinessHours: 'Oficina',
       worldScrubberTitle: 'SELECTOR HORARIO',
       worldScrubberNow: 'AHORA',

@@ -2,15 +2,18 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:moser_offgrid_mobile/data/services/ai_watch_parser_service.dart';
 import 'package:moser_offgrid_mobile/data/services/local_prefs_service.dart';
 import 'package:moser_offgrid_mobile/data/services/moser_ble_service.dart';
 import 'package:moser_offgrid_mobile/data/services/tip_jar_service.dart';
 import 'package:moser_offgrid_mobile/data/services/widget_bridge_service.dart';
 import 'package:moser_offgrid_mobile/domain/models/astronomy.dart';
+import 'package:moser_offgrid_mobile/ui/core/theme.dart';
 import 'package:moser_offgrid_mobile/ui/features/home/view_models/watch_view_model.dart';
+import 'package:moser_offgrid_mobile/ui/features/home/views/widgets/travel_journal_sheet.dart';
 import 'package:moser_offgrid_mobile/domain/models/moser_protocol.dart';
 import 'package:moser_offgrid_mobile/domain/models/watch_models.dart';
 import 'package:moser_offgrid_mobile/main.dart';
@@ -1386,4 +1389,322 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
   });
+
+  test('Watch Passport JSON backup encodes, decodes, validates, and merges without duplicates', () {
+    final t1 = const TravelJournalEntry(
+      id: '1700000000_31_26',
+      epochSec: 1700000000,
+      fromCityIndex: 31, // TOKYO
+      toCityIndex: 26, // BANGKOK
+      distanceKm: 4605,
+    );
+    final t2 = const TravelJournalEntry(
+      id: '1700100000_26_14',
+      epochSec: 1700100000,
+      fromCityIndex: 26, // BANGKOK
+      toCityIndex: 14, // ZURICH
+      distanceKm: 9045,
+      note: 'Geneva Salon',
+    );
+    final encoded = WatchViewModel.encodeTravelJournalBackup(
+      [t2, t1],
+      exportedAt: DateTime.utc(2026, 12, 29),
+    );
+    expect(encoded, contains(WatchViewModel.travelJournalBackupSchema));
+
+    final decoded = WatchViewModel.decodeTravelJournalBackup(encoded);
+    expect(decoded, isNotNull);
+    expect(decoded!.length, 2);
+    expect(decoded.first.fromCityIndex, 31);
+    expect(decoded.last.note, 'Geneva Salon');
+
+    // Raw JSON array compatibility
+    final rawArray = '[{"id":"a","t":1700000000,"from":31,"to":26,"km":4605,"n":"Trip Note"}]';
+    final decodedArr = WatchViewModel.decodeTravelJournalBackup(rawArray);
+    expect(decodedArr, isNotNull);
+    expect(decodedArr!.length, 1);
+
+    // Invalid JSON rejected
+    expect(WatchViewModel.decodeTravelJournalBackup('not json'), isNull);
+    expect(WatchViewModel.decodeTravelJournalBackup('{"schema":"v1"}'), isNull);
+
+    // Merge deduplicates same (epochSec, from, to) and preserves non-empty notes
+    final merged = WatchViewModel.mergeTravelJournalEntries([t1], [...decodedArr, t2]);
+    expect(merged.length, 2);
+    expect(merged.first.note, 'Trip Note');
+    expect(merged.last.toCityIndex, 14);
+  });
+
+  test('saveCities while disconnected preserves target cities, logs Passport leg, and syncs cloud', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    String? syncedCloudPayload;
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'saveTravelJournalCloudBackup') {
+          syncedCloudPayload = (call.arguments as Map?)?['payload'] as String?;
+          return true;
+        }
+        return null;
+      },
+    );
+    try {
+      SharedPreferences.setMockInitialValues({'moser_lang': 'en', 'moser_last_active_city_index': 31});
+      final fakeBle = _FakePassportBleService(initialHomeCityIndex: 31);
+      final vm = WatchViewModel(bleService: fakeBle, prefsService: LocalPrefsService());
+      await vm.init();
+
+      // User switches Home city from TOKYO (31) to BANGKOK (26) while disconnected
+      vm.changeCitySlot(0, 26);
+      expect(vm.isConnected, isFalse);
+
+      await vm.saveCities();
+
+      // Must write target city [26], NOT overwritten back to [31] by connect hydration
+      expect(fakeBle.lastWrittenCities, [26]);
+      expect(vm.travelJournal.length, 1);
+      expect(vm.travelJournal.first.fromCityIndex, 31);
+      expect(vm.travelJournal.first.toCityIndex, 26);
+      expect(vm.travelJournal.first.distanceKm, greaterThan(4000));
+      expect(syncedCloudPayload, isNotNull);
+      expect(WatchViewModel.decodeTravelJournalBackup(syncedCloudPayload!)?.length, 1);
+      vm.dispose();
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  test('WatchViewModel.init restores Watch Passport entries from OS cloud backup after reinstall', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final backupPayload = WatchViewModel.encodeTravelJournalCompact(const [
+      TravelJournalEntry(
+        id: '1700000000_31_14',
+        epochSec: 1700000000,
+        fromCityIndex: 31,
+        toCityIndex: 14,
+        distanceKm: 9580,
+        note: 'Schaffhausen Visit',
+      ),
+      TravelJournalEntry(
+        id: '1700200000_14_28',
+        epochSec: 1700200000,
+        fromCityIndex: 14,
+        toCityIndex: 28,
+        distanceKm: 10300,
+      ),
+    ]);
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        if (call.method == 'loadTravelJournalCloudBackup') return backupPayload;
+        return null;
+      },
+    );
+    try {
+      // Fresh install: SharedPreferences has NO travel journal entries
+      SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+      final vm = WatchViewModel(bleService: MoserBleService(), prefsService: LocalPrefsService());
+      await vm.init();
+
+      expect(vm.travelJournal.length, 2);
+      expect(vm.travelJournal.first.note, 'Schaffhausen Visit');
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('moser_travel_journal_v1'), isNotNull);
+      vm.dispose();
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('TravelJournalSheet Backup JSON and Restore JSON buttons merge and show feedback', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    String? exportedFilename;
+    String? exportedPayload;
+    String? nextImportPayload;
+    const channel = MethodChannel('offgrid/widget');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      channel,
+      (call) async {
+        switch (call.method) {
+          case 'exportTravelJournalFile':
+            final args = call.arguments as Map;
+            exportedFilename = args['filename'] as String?;
+            exportedPayload = args['payload'] as String?;
+            return true;
+          case 'importTravelJournalFile':
+            return nextImportPayload;
+          case 'saveTravelJournalCloudBackup':
+            return true;
+          default:
+            return null;
+        }
+      },
+    );
+    WatchViewModel? vm;
+    try {
+      SharedPreferences.setMockInitialValues({'moser_lang': 'en'});
+      vm = WatchViewModel(bleService: MoserBleService(), prefsService: LocalPrefsService());
+      await tester.runAsync(() async {
+        await vm!.init();
+        await vm!.addManualTravelEntry(
+          fromCityIndex: 31,
+          toCityIndex: 28,
+          date: DateTime(2026, 6, 10),
+          note: 'Initial Trip',
+        );
+      });
+
+      tester.view.physicalSize = const Size(900, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: TravelJournalSheet(
+              vm: vm,
+              strings: AppStrings.of('en'),
+              palette: MoserPalette.of(MoserFumeTheme.blue),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+
+      // Backup JSON
+      final backupBtn = find.byKey(const Key('passport-backup-btn'));
+      expect(backupBtn, findsOneWidget);
+      await tester.tap(backupBtn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(exportedFilename, matches(RegExp(r'^offgrid-watch-passport-\d{8}\.json$')));
+      expect(WatchViewModel.decodeTravelJournalBackup(exportedPayload ?? '')?.length, 1);
+      expect(find.byKey(const Key('passport-backup-feedback')), findsOneWidget);
+
+      // Restore JSON with 1 duplicate + 1 new entry
+      nextImportPayload = WatchViewModel.encodeTravelJournalBackup([
+        vm.travelJournal.first,
+        const TravelJournalEntry(
+          id: '1750000000_28_14',
+          epochSec: 1750000000,
+          fromCityIndex: 28,
+          toCityIndex: 14,
+          distanceKm: 10300,
+          note: 'Imported Trip',
+        ),
+      ]);
+      final restoreBtn = find.byKey(const Key('passport-restore-btn'));
+      await tester.tap(restoreBtn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(vm.travelJournal.length, 2);
+      expect(find.textContaining('+1'), findsOneWidget);
+
+      // Invalid JSON shows error feedback
+      nextImportPayload = '{corrupt';
+      await tester.tap(restoreBtn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.textContaining('Invalid backup file'), findsOneWidget);
+
+      // Unmount widget before disposing WatchViewModel
+      await tester.pumpWidget(const SizedBox.shrink());
+    } finally {
+      vm?.dispose();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+}
+
+class _FakePassportBleService extends MoserBleService {
+  _FakePassportBleService({required this.initialHomeCityIndex});
+
+  final int initialHomeCityIndex;
+  bool _connected = false;
+  List<int>? lastWrittenCities;
+
+  @override
+  bool get isConnected => _connected;
+
+  @override
+  String get deviceName => 'Fake Off-Grid';
+
+  @override
+  Future<BluetoothDevice?> tryFastDirectDevice(String savedRemoteId) async =>
+      BluetoothDevice.fromId(savedRemoteId);
+
+  @override
+  Future<List<DiscoveredWatch>> findMoserWatches({
+    Duration timeout = const Duration(seconds: 6),
+    String? savedRemoteId,
+  }) async =>
+      [
+        DiscoveredWatch(
+          device: BluetoothDevice.fromId('FAKE-WATCH-01'),
+          name: 'Fake Off-Grid',
+        ),
+      ];
+
+  @override
+  Future<void> connectAndAuth({
+    required BluetoothDevice device,
+    required int userId,
+    required void Function(int step) onStep,
+    required String handshakeTimeoutMsg,
+    required String Function(String code, int userId) authErrBuilder,
+  }) async {
+    _connected = true;
+  }
+
+  @override
+  Future<int?> readBattery() async => 90;
+
+  @override
+  Future<WatchStatus> readWatchStatus() async {
+    final home = kCityByIndex[initialHomeCityIndex]!;
+    return WatchStatus(
+      watchUtc: DateTime.now().toUtc(),
+      activeCity: home,
+      homeCity: home,
+      cities: [home],
+      timeFormat24h: true,
+      dstEnabled: false,
+      rtcDriftSec: 0,
+    );
+  }
+
+  @override
+  Future<List<AlarmItem>> readAlarms() async => const [
+        AlarmItem(slot: 1, indexByte: 0, hour: 7, minute: 0, repeatMask: 0x3E, enabled: false),
+        AlarmItem(slot: 2, indexByte: 1, hour: 8, minute: 0, repeatMask: 0x00, enabled: false),
+      ];
+
+  @override
+  Future<WatchDeviceInfo> readDeviceInfo() async => const WatchDeviceInfo(model: 'Calibre D10');
+
+  @override
+  Future<WatchStatus> writeCities(List<int> cityIndices) async {
+    lastWrittenCities = List<int>.from(cityIndices);
+    final cities = cityIndices.map((i) => kCityByIndex[i]).whereType<GmtCity>().toList();
+    return WatchStatus(
+      watchUtc: DateTime.now().toUtc(),
+      activeCity: cities.first,
+      homeCity: cities.first,
+      cities: cities,
+      timeFormat24h: true,
+      dstEnabled: false,
+      rtcDriftSec: 0,
+    );
+  }
 }
