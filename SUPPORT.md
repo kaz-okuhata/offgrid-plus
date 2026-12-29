@@ -100,9 +100,12 @@
 - **27 リゾートを追加した理由**：Off-Grid（Calibre D10）本体に登録されている 37 都市は東京・バンコク・ロンドン・シャフハウゼンなどの **主要都市・内陸都市が中心** であり、プーケット・カオラック・沖縄・湘南・バリ・モルディブ・ボラボラといった **海辺のリゾートの潮汐には対応できないため** です。
 - **独立選択**：潮汐カード上のスポットピルから、時計本体の GMT 都市設定を変えずに 4 地域 27 リゾート＋23 沿岸ウォッチ都市の潮汐を 100% オフラインで確認できます（例：時計は `BANGKOK` のまま、潮汐だけ `Phuket` や `Khao Lak` を表示）。
 
-#### Q13. 潮汐の「GPS 最寄り海岸の自動選択（Auto）」はどうすれば有効になりますか？（iOS）
-- デフォルトの **`自動（Auto）`** では、プライバシー保護のため **位置情報がすでに許可済みのときだけ** 3 km 精度の粗位置をメモリ上で 1 回照合し、250 km 圏内の最寄り海岸（全 50 スポット）を自動表示します（未許可の端末へ勝手に許可ダイアログを出すことはありません）。
-- **有効にする方法**：**設定タブ →「タイムゾーン変更を通知」を ON** にする（または iPhone 本体の **「設定」アプリ → Off-Grid+ → 位置情報** を許可する）と、次回から自動で最寄り海岸に切り替わり `· GPS` が表示されます。位置座標は一切保存・送信しません。内陸（250 km 圏内に海がない場所）では誠実に「月の潮汐力（%）」を表示します。
+#### Q13. 潮汐の「GPS 最寄り海岸の自動選択（Auto）」はどうすれば有効になりますか？（iOS / Android）
+- デフォルトの **`自動（Auto）`** では、プライバシー保護のため **位置情報が許可されているときだけ** 粗位置（約 1〜3 km 精度）をメモリ上で 1 回照合し、250 km 圏内の最寄り海岸（全 50 スポット）を自動表示します。位置座標は一切保存・送信しません。
+- **有効にする方法**：
+  - **iOS**：未許可の端末へ勝手に許可ダイアログを出すことはありません。**設定タブ →「タイムゾーン変更を通知」を ON** にするか、iPhone 本体の **「設定」アプリ → Off-Grid+ → 位置情報** を許可すると、次回から最寄り海岸へ自動で切り替わり `· GPS` が表示されます。
+  - **Android**：潮汐ピッカーで **`自動（Auto）`** を選ぶか、端末設定で概算位置情報（`ACCESS_COARSE_LOCATION`）を許可すると最寄り海岸へ自動切替されます。
+- 内陸（250 km 圏内に海がない場所）では誠実に「月の潮汐力（%）」を表示します。
 
 #### Q14. Watch Passport（3D 地球儀）に旅が記録されない／誤操作の記録を消したいときは？
 - **自動記録の条件**：実機に接続した状態で **Home 都市を切り替えたとき** に自動で旅と大圏距離が記録されます（仮想デモモードでの切替は記録されません）。
@@ -123,8 +126,8 @@
 | アプリ内全機能（BLE・音声・Observatory・27 リゾート潮汐・Watch Passport 共有） | ✅ | ✅ |
 | Dynamic Island & ロック画面 Live Activity | ✅ | —（アプリ内カウントダウン＋端末通知） |
 | ホーム／ロック画面ウィジェット（`↻` 再同期付き） | ✅ | — |
-| 潮汐 Auto の GPS 最寄り海岸自動選択 | ✅（任意許可時） | —（都市連動または手動 27 リゾート選択） |
-| アプリ内 Tip Jar（任意の応援チップ） | ✅（StoreKit 2） | —（完全非課金・Billing 非搭載） |
+| 潮汐 Auto の GPS 最寄り海岸自動選択 | ✅（任意許可時） | ✅（任意許可時） |
+| 任意の応援導線（Tip Jar / Sponsors） | ✅（StoreKit 2） | ✅（GitHub Sponsors リンク・Billing 非搭載） |
 
 #### Q17. Tip Jar（開発者応援）を使わなくても全機能使えますか？返金方法は？
 - はい、**課金なしで全機能が 100% 無料・広告なし**でご利用いただけます。
@@ -236,9 +239,12 @@ Here you will find a quick setup guide, answers to common questions, platform di
 - **Why 27 resorts were added**: The 37 GMT cities stored inside a Calibre D10 / Off-Grid watch focus on **major business & inland hubs** (Tokyo, Bangkok, London, Schaffhausen) and do not cover seaside escapes such as Phuket, Khao Lak, Okinawa, Shonan, Bali, Maldives, or Bora Bora.
 - **Independent selection**: Tap the spot pill on the Tide card to browse **27 curated resorts across 4 regions** + 23 coastal watch cities 100% offline without changing your watch's GMT city (for example, keep your watch on `BANGKOK` while checking live tides for `Phuket` or `Khao Lak`).
 
-#### Q13. How do I enable Auto Nearest-Coast GPS on the Tide card? (iOS)
-- In the default **`Auto`** mode, Off-Grid+ respects privacy and **never triggers an unsolicited permission prompt**—it only performs a single in-memory coarse (~3 km) lookup to match the nearest of 50 coastal spots (within 250 km) when location is **already authorized**.
-- **How to enable**: Turn ON **Settings → Timezone Change Alert**, or grant location access under iPhone **Settings → Off-Grid+ → Location**. Next time you open the Tide card, it snaps automatically to your nearest coast with a `· GPS` indicator. Zero coordinates are stored or transmitted, and inland locations (more than 250 km from the sea) honestly display **Lunar Tidal Force (%)**.
+#### Q13. How do I enable Auto Nearest-Coast GPS on the Tide card? (iOS & Android)
+- In the default **`Auto`** mode, Off-Grid+ respects privacy and only performs a single in-memory coarse (~1–3 km) lookup to match the nearest of 50 coastal spots (within 250 km) when location is **authorized**. Zero coordinates are ever stored or transmitted.
+- **How to enable**:
+  - **iOS**: Never shows an unsolicited permission prompt. Turn ON **Settings → Timezone Change Alert**, or grant location access under iPhone **Settings → Off-Grid+ → Location**.
+  - **Android**: Select **`Auto`** in the Tide location sheet or allow approximate location (`ACCESS_COARSE_LOCATION`) in Android Settings.
+- Inland locations (more than 250 km from the sea) honestly display **Lunar Tidal Force (%)**.
 
 #### Q14. Why wasn't a trip logged to Watch Passport (3D Globe), or how do I delete an accidental entry?
 - **Auto-logging rule**: Journeys and great-circle distances log automatically whenever you switch your **Home city while connected to a real watch** (Virtual Demo Mode is excluded).
@@ -259,8 +265,8 @@ Here you will find a quick setup guide, answers to common questions, platform di
 | All core in-app features (BLE, Voice, Observatory, 27-Resort Tides, Watch Passport PNG share) | ✅ | ✅ |
 | Dynamic Island & Lock Screen Live Activity | ✅ | — (in-app countdown + phone notification) |
 | Home & Lock Screen Widgets (with `↻` sync) | ✅ | — |
-| Opt-in Nearest-Coast GPS Auto-Tide | ✅ (when authorized) | — (city-linked or manual 27-resort picker) |
-| Optional In-App Tip Jar | ✅ (StoreKit 2) | — (100% non-monetized, zero Billing SDK) |
+| Opt-in Nearest-Coast GPS Auto-Tide | ✅ (when authorized) | ✅ (when authorized) |
+| Optional Support (Tip Jar / Sponsors) | ✅ (StoreKit 2) | ✅ (GitHub Sponsors link, zero Billing SDK) |
 
 #### Q17. Do I need to use the Tip Jar to unlock features? How do refunds work?
 - No—every feature of Off-Grid+ is **100% free with zero ads and zero subscriptions**.

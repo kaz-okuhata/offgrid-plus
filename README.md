@@ -9,7 +9,7 @@
 > **Language / 言語**: **日本語** | [English](./README.en.md)
 > **アプリ名**: `Off-Grid+`（Calibre D10 Companion）
 > **構成**: [`web/`](./web)（Webアプリ版 `v1.1.0`） / [`mobile/`](./mobile)（Flutter iOS & Android ネイティブ版 `v1.2.1+1`）
-> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`main` = 公開中 `v1.2.0` · 本ブランチ = 次期 `v1.2.1+1`）
+> **App Store**: **[App Store で Off-Grid+ をダウンロード](https://apps.apple.com/app/id6850928474)**（`v1.2.1` 公開中）
 
 <!-- Quick Navigation Menu -->
 | ドキュメント | ページ内メニュー | リソース & リリース |
@@ -47,7 +47,7 @@
 | :--- | :--- | :--- |
 | **01** | **経度補正・三重調和潮汐エンジン（`M2+S2+K1` 日潮不等）** | 各地の経度（`lon / 15°`）を厳密に反映したローカル月南中計算と **`0.62·M2 + 0.24·S2 + 0.14·K1`** の三重調和モデルへ刷新。満潮・干潮の位相ズレを解消し、1 日 2 回の満潮・干潮の高さが異なるリアルな **日潮不等（Diurnal Inequality）** まで 100% オフラインで再現します。 |
 | **02** | **世界 27 沿岸リゾート & 23 沿岸ウォッチ都市（4 地域別ピッカー）** | **Off-Grid 本体に登録されている 37 都市は主要都市・内陸都市が中心で、海辺のリゾートの潮汐まではカバーできないため**、時計の GMT 都市設定を変えずに選べる専用リゾート 27 カ所を新設。潮汐カードのピルから **アジア・日本（9：プーケット・カオラック・サムイ島・バリ・ダナン・セブ/ボラカイ・沖縄・湘南・グアム）**、**太平洋・インド洋（6：ワイキキ・ボラボラ・フィジー・ゴールドコースト・モルディブ・セーシェル）**、**欧州・地中海（6：ニース・アマルフィ・イビサ・サントリーニ・ビアリッツ・アルガルヴェ）**、**米州・カリブ海（6：マイアミ・バハマ・セントバーツ・カンクン・カボ・マリブ）** を 6 言語で即座に選択・保存（`moser_tide_spot_v1`）。23 の沿岸ウォッチ都市にも海域・港湾名と局地潮汐補正を内蔵しています。 |
-| **03** | **オプトイン最寄り海岸 GPS オートセレクト（座標非保存・iOS）** | デフォルトの **`Auto`** モードでは、iOS で位置情報がすでに許可済みの場合に限り、低消費電力の粗位置（`3km` 精度・2 時間キャッシュ／4 秒単発、**未許可なら確認ダイアログを一切出さず、座標は一切保存・送信しない**）で 250 km 圏内の最寄り海岸（全 50 スポット）を自動選択。GPS 照準アイコン＋`· GPS` バッジで現在地の海を表示し、内陸にいる場合は誠実に「月の潮汐力（%）」へフォールバックします。 |
+| **03** | **オプトイン最寄り海岸 GPS オートセレクト（座標非保存・iOS / Android）** | デフォルトの **`Auto`** モードでは、位置情報が許可済みの場合に低消費電力の粗位置（`1–3km` 精度・**座標は一切保存・送信しない**）で 250 km 圏内の最寄り海岸（全 50 スポット）を自動選択。GPS 照準アイコン＋`· GPS` バッジで現在地の海を表示し、内陸にいる場合は誠実に「月の潮汐力（%）」へフォールバックします。 |
 | **04** | **シルク品質 C1 連続 24 時間潮汐波 & GMT Sweet Spot 都市カード強調** | 2 次ベジェ中点補間による滑らかな 24 時間潮汐波形へ刷新（`NOW` 左は過去・右はマリン発光、`06/12/18` 目盛り）。さらに GMT タブの **Sweet Spot 到達時** に該当する営業時間都市のカード全体がエメラルド・ダークグラス＋発光枠＋白文字時刻で鮮明に浮かび上がり、非営業時間都市との対比がひと目で分かるようになりました。 |
 
 > [!NOTE]
@@ -107,7 +107,7 @@ iOS・Android は同じ Flutter コードベース（`1.2.1+1`）で **アプリ
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory（24h スクラバー & Sweet Spot）** | ✅ | ✅ | — | 24 時間同時プレビュー・ビジネス重複ハイライト・Destination Sky 展開 |
 | **Travel Photographer's Sky（Golden/Blue Hour & `-15m`）** | ✅ | ✅ | — | 色温度太陽弧・太陽高度/方位角・ワンタップ `-15m` 時計アラーム |
-| **Maréographe（3D フリップ潮汐計・27 リゾート & `M2+S2+K1`）** | ✅ | ✅ | — | 経度補正・日潮不等 24h シルク潮汐波・4 地域 27 リゾート＋23 沿岸都市（iOS はオプトイン最寄り海岸 GPS 自動選択にも対応） |
+| **Maréographe（3D フリップ潮汐計・27 リゾート & `M2+S2+K1`）** | ✅ | ✅ | — | 経度補正・日潮不等 24h シルク潮汐波・4 地域 27 リゾート＋23 沿岸都市・オプトイン最寄り海岸粗位置 GPS 自動選択（iOS / Android 両対応） |
 | **BLE 接続・ハンドシェイク・自動再接続** | ✅ | ✅ | ✅ *(手動)* | iOS/Android とも起動時サイレント自動接続対応。Android は切断後の BLE クールダウン待機も内蔵 |
 | **クイックアラーム 2（1回だけ鳴動・±30秒丸め）** | ✅ | ✅ | ✅ | 36目盛りホロジカルゲージ・次回接続時自動 OFF |
 | **クイックアラーム端末通知（任意・デフォルト OFF）** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` / Android: `AlarmManager` 正確アラーム（`QuickAlarmNotify.kt`） |
@@ -120,7 +120,7 @@ iOS・Android は同じ Flutter コードベース（`1.2.1+1`）で **アプリ
 | **NOAA 太陽軌道・季節星座 & アンティーク・ムーンフェイス** | ✅ | ✅ | — | 全 37 都市完全オフライン計算（アプリ本体は iOS/Android 完全同一） |
 | **Dynamic Island & ロック画面 Live Activity** | ✅ | — | — | iOS `ActivityKit` 固有機能（Android はアプリ内ライブカウントダウン＋端末通知で対応） |
 | **Home / Lock Screen ウィジェット（`↻` 即時同期）** | ✅ | — | — | iOS `WidgetKit` 固有機能（Android ウィジェットは未実装） |
-| **アプリ内 Tip Jar（ドネーション）** | ✅ | — | — | iOS は StoreKit 2 消耗型 IAP。Android は Google Play Non-Trader プライバシー保護のため完全非課金（Billing SDK 非搭載）。Web は GitHub Sponsors |
+| **アプリ内 Tip Jar / 応援導線** | ✅ *(StoreKit 2)* | ✅ *(GitHub Sponsors)* | ✅ *(GitHub Sponsors)* | iOS は StoreKit 2 消耗型 IAP（外部課金リンクなし）。Android（`com.offgridplus.companion`）は Billing SDK 非搭載＋設定画面に GitHub Sponsors リンク |
 
 ---
 
@@ -594,7 +594,8 @@ sequenceDiagram
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, 座標非保存) | `TravelNotify.kt` (`TravelTimezoneReceiver` で `ACTION_TIMEZONE_CHANGED` 監視、位置情報権限ゼロ) |
-       | `getCoarseLocation` (Auto 最寄り海岸) | `_isIos` (`invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (既存許可時のみ `3km` 精度・2時間キャッシュ／4秒単発、未許可は即 `nil`、座標非保存) | 未実装（`null` 返却 → 都市連動または手動リゾート選択） |
+       | `getCoarseLocation` (Auto 最寄り海岸) | `_canNotify` (`_isIos \|\| _isAndroid`, `invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (既存許可時のみ `3km` 精度・2時間キャッシュ／4秒単発、未許可は即 `nil`、座標非保存) | `MainActivity.kt` (`ACCESS_COARSE_LOCATION` 粗位置をメモリ上で 1 回照合、座標非保存) |
+       | `openExternalUrl` (Android Sponsors) | `_isAndroid` のみ | 未実装（iOS は StoreKit 2 厳守・外部課金リンク非設置） | `MainActivity.kt` (`Intent.ACTION_VIEW` で GitHub Sponsors を開く) |
        | `syncSnapshot` | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`OffGridSharedSnapshot` + WidgetKit 即時更新) | `MainActivity.kt` (`TravelNotify` 用の保存済み Home 都市タイムゾーン同期のみ) |
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` のみ | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | 未実装（no-op） |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android 両対応 | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |

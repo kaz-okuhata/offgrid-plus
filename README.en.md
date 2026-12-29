@@ -9,7 +9,7 @@
 > **Language / 言語**: [日本語](./README.md) | **English**
 > **App Name**: `Off-Grid+` (Calibre D10 Companion)
 > **Structure**: [`web/`](./web) (Web App Edition `v1.1.0`) / [`mobile/`](./mobile) (Flutter iOS & Android Native Edition `v1.2.1+1`)
-> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`main` = `v1.2.0` Live · this branch = upcoming `v1.2.1+1`)
+> **App Store**: **[Download Off-Grid+ on the App Store](https://apps.apple.com/app/id6850928474)** (`v1.2.1` Live)
 
 <!-- Quick Navigation Menu -->
 | Documents | Jump to Section | Code & Releases |
@@ -47,7 +47,7 @@ An offline-first **Native iOS & Android App (Flutter)** and **Self-Hosted Web Bl
 | :--- | :--- | :--- |
 | **01** | **Longitude-Corrected Triple-Harmonic Tides (`M2+S2+K1`)** | Upgrades the offline tide engine with exact longitude-shifted lunar transit (`baseCycles = (6.233333 + lon / 15.0) / 12.0`) and a **`0.62·M2 + 0.24·S2 + 0.14·K1`** synthesis—eliminating global phase inversions and reproducing real **diurnal inequality** (distinct higher-high / lower-high morning vs. evening peaks) 100% offline. |
 | **02** | **27 Curated Coastal Resorts + 23 Coastal Watch Cities (4 Regions)** | **Because the watch's 37 built-in GMT cities cover major business & inland hubs rather than beach resorts**, `v1.2.1` adds 27 dedicated coastal destinations you can select independently without changing your watch's GMT city. Tap the Maréographe pill to browse 4 regional chapters in 6 languages: **Asia & Japan (9: Phuket, Khao Lak, Koh Samui, Bali, Da Nang, Cebu/Boracay, Okinawa, Shonan, Guam)**, **Pacific & Indian Ocean (6: Waikiki, Bora Bora, Fiji, Gold Coast, Maldives, Seychelles)**, **Europe & Mediterranean (6: Nice, Amalfi, Ibiza, Santorini, Biarritz, Algarve)**, and **Americas & Caribbean (6: Miami Beach, Bahamas, St. Barts, Cancún, Cabo San Lucas, Malibu)** (`moser_tide_spot_v1`), alongside calibrated sea/port names for all 23 coastal watch cities. |
-| **03** | **Opt-In Nearest-Coast GPS Auto-Select (Zero Stored Coords · iOS)** | In the default **`Auto`** mode, when iOS location is already authorized, Off-Grid+ reads a single coarse fix (`3 km` accuracy, 2h cache / 4s single-shot—**never prompts if unauthorized, never stores or transmits coordinates**) to snap to the closest shore within 250 km across all 50 coastal spots with a live GPS crosshair badge (`· GPS`), falling back honestly to Lunar Tidal Force % when inland. |
+| **03** | **Opt-In Nearest-Coast GPS Auto-Select (Zero Stored Coords · iOS & Android)** | In the default **`Auto`** mode, when location is authorized, Off-Grid+ reads a single coarse fix (`1–3 km` accuracy—**never stores or transmits coordinates**) to snap to the closest shore within 250 km across all 50 coastal spots with a live GPS crosshair badge (`· GPS`), falling back honestly to Lunar Tidal Force % when inland. |
 | **04** | **Silky C1-Continuous 24h Tide Wave & Vivid GMT Sweet Spot Cards** | Replaces jagged cubic steps with a smooth quadratic-midpoint 24-hour wave (subdued Past vs. luminous marine Future split at `NOW` with `06/12/18` ticks). Also upgrades the GMT tab so participating business-hours city cards clearly illuminate in deep emerald dark-glass with luminous borders and crisp white clocks whenever the scrubber lands on a **Sweet Spot**, contrasting cleanly against quiet off-hours cities. |
 
 > [!NOTE]
@@ -107,7 +107,7 @@ iOS and Android share the exact same Flutter codebase (`v1.2.1+1`), delivering *
 | :--- | :---: | :---: | :---: | :--- |
 | **World Time Observatory (24h Scrubber & Sweet Spot)** | ✅ | ✅ | — | Simultaneous 6-city 24h preview, overlapping Business Sweet Spot, tap-to-expand Destination Sky |
 | **Travel Photographer's Sky (Golden/Blue Hour & `-15m`)** | ✅ | ✅ | — | Color-temperature solar arc, NOAA sun elevation/azimuth, one-tap `-15m` watch alarm |
-| **Maréographe (3D Tide Flip · 27 Resorts & `M2+S2+K1`)** | ✅ | ✅ | — | Longitude-corrected diurnal-inequality 24h silky wave, 27 resorts in 4 regions + 23 coastal cities (iOS adds opt-in nearest-coast GPS auto-select) |
+| **Maréographe (3D Tide Flip · 27 Resorts & `M2+S2+K1`)** | ✅ | ✅ | — | Longitude-corrected diurnal-inequality 24h silky wave, 27 resorts in 4 regions + 23 coastal cities, and opt-in coarse nearest-coast GPS auto-select (iOS & Android) |
 | **BLE Handshake & Silent Auto-Connect** | ✅ | ✅ | ✅ *(manual)* | Direct launch/resume reconnect on both mobile OSes; Android adds post-disconnect BLE settle delay |
 | **Quick Alarm 2 (One-Shot ±30s Rounding)** | ✅ | ✅ | ✅ | 36-tick horological gauge + auto-OFF on next reconnect |
 | **Quick Alarm Phone Notification (Opt-In)** | ✅ | ✅ | — | iOS: `UNUserNotificationCenter` · Android: `AlarmManager` exact alarm (`QuickAlarmNotify.kt`) |
@@ -120,7 +120,7 @@ iOS and Android share the exact same Flutter codebase (`v1.2.1+1`), delivering *
 | **NOAA Solar Horizon, Constellations & Moon Face** | ✅ | ✅ | — | 100% offline across all 37 Moser cities (identical in-app rendering on iOS & Android) |
 | **Dynamic Island & Lock Screen Live Activity** | ✅ | — | — | iOS `ActivityKit` exclusive (Android uses in-app live countdown + phone notification) |
 | **Home & Lock Screen Widgets (`↻` Sync)** | ✅ | — | — | iOS `WidgetKit` exclusive (Android home widgets not yet implemented) |
-| **In-App Tip Jar (Donationware)** | ✅ | — | — | iOS StoreKit 2 consumable IAP. Android stays 100% non-monetized (zero Billing SDK) to preserve Non-Trader privacy on Google Play. Web via GitHub Sponsors |
+| **In-App Tip Jar / Support** | ✅ *(StoreKit 2)* | ✅ *(GitHub Sponsors)* | ✅ *(GitHub Sponsors)* | iOS uses StoreKit 2 consumable IAP (zero external payment links). Android (`com.offgridplus.companion`) has zero Play Billing SDK and offers an optional GitHub Sponsors link in Settings |
 
 ---
 
@@ -522,7 +522,8 @@ flowchart LR
        | `requestNotificationPermission` | `_canNotify` (`_isIos \|\| _isAndroid`) | `AppDelegate.swift` (`UNUserNotificationCenter`) | `MainActivity.kt` (`POST_NOTIFICATIONS` on Android 13+) |
        | `scheduleQuickAlarmNotification` / `cancel...` | `_canNotify` | `AppDelegate.swift` (`UNTimeIntervalNotificationTrigger`) | `QuickAlarmNotify.kt` (`AlarmManager` `USE_EXACT_ALARM` + `BroadcastReceiver`) |
        | `setTravelNotifyConfig` | `_canNotify` | `AppDelegate.swift` (`CLLocationManager.startMonitoringSignificantLocationChanges`, `UIBackgroundModes: location`, zero stored coords) | `TravelNotify.kt` (`TravelTimezoneReceiver` listening to `ACTION_TIMEZONE_CHANGED`, zero location permissions) |
-       | `getCoarseLocation` (Auto Nearest Coast) | `_isIos` (`invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (only if already authorized: `3 km` accuracy, `<2h` cache / 4s single-shot, never prompts, zero stored coords) | Not implemented (returns `null` → city-linked or manual resort picker) |
+       | `getCoarseLocation` (Auto Nearest Coast) | `_canNotify` (`_isIos \|\| _isAndroid`, `invokeMapMethod<String, dynamic>`) | `AppDelegate.swift` (only if already authorized: `3 km` accuracy, `<2h` cache / 4s single-shot, never prompts, zero stored coords) | `MainActivity.kt` (in-memory `ACCESS_COARSE_LOCATION` lookup, zero stored coords) |
+       | `openExternalUrl` (Android Sponsors) | `_isAndroid` only | Not implemented (iOS strictly uses StoreKit 2 with zero external payment links) | `MainActivity.kt` (`Intent.ACTION_VIEW` for GitHub Sponsors) |
        | `syncSnapshot` | `_isIos \|\| _isAndroid` | `AppDelegate.swift` (`OffGridSharedSnapshot` + immediate WidgetKit reload) | `MainActivity.kt` (persists Home city IANA timezone for `TravelNotify` only) |
        | `startLiveActivity` / `endLiveActivity` / `getSyncedTheme` / DeepLink | `_isIos` only | `AppDelegate.swift` + `OffGridWidgetExtension` (`ActivityKit` / `WidgetKit`) | Not implemented (no-op) |
        | `startListening` / `stopListening` (`offgrid/voice`) | iOS & Android | `AppDelegate.swift` (`SFSpeechRecognizer` + `AVAudioEngine`) | `VoiceInput.kt` (`SpeechRecognizer` + `RECORD_AUDIO`) |
