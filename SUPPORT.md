@@ -110,7 +110,7 @@
 #### Q14. Watch Passport（3D 地球儀）に旅が記録されない／アプリ再インストール時に記録を引き継ぐには？
 - **自動記録の条件**：実機へ **Home 都市を保存（切り替え）したとき** に自動で旅と大圏距離が記録されます（`v1.2.2` より未接続状態から保存した場合も確実に記録されるようになりました。仮想デモモードでの切替は記録されません）。
 - **再インストール・機種変更時の自動復元（`v1.2.2+`）**：Watch Passport の旅の記録**のみ**が自動でバックアップされます（iOS は **iCloud Key-Value Storage**、Android は専用ファイルのみを対象とする **選択的 Google Auto Backup**。API キーや `m1_user_id` は一切含みません）。
-- **手動 JSON 書き出し／復元＆編集**：Watch Passport 画面から **`JSON書き出し`** でバックアップファイルを保存し、**`JSON復元`** で既存の旅を消さずに重複排除マージできます（iOS ⇄ Android 間の移行も可能）。10 分以内の戻し誤操作は自動取消され、**`＋ 旅を追加`** や個別削除、3× 高解像度 PNG シェアにも対応しています。
+- **手動バックアップ保存／復元＆編集**：Watch Passport 画面から **`バックアップ保存`** でバックアップファイルを保存し、**`バックアップ復元`** で既存の旅を消さずに重複排除マージできます（iOS ⇄ Android 間の移行も可能）。10 分以内の戻し誤操作は自動取消され、**`＋ 旅を追加`** や個別削除、3× 高解像度 PNG シェアにも対応しています。
 
 #### Q15. 「タイムゾーン変更を通知」で位置情報の許可が出るのはなぜですか？（iOS）
 - デフォルトは **OFF** です。ON にした場合のみ、アプリを閉じている状態でもフライト着陸後に新しいタイムゾーンを検知できるよう、連続 GPS を使わない低消費電力の基地局切替（`SignificantLocationChanges`）をトリガーとして使用します。Android 版は OS のタイムゾーン変更イベントのみを使うため位置情報権限は一切不要です。どちらの OS でも位置座標の保存・外部送信は一切行いません。
@@ -124,7 +124,7 @@
 
 | 機能 | iOS | Android |
 | :--- | :---: | :---: |
-| アプリ内全機能（BLE・音声・Observatory・27 リゾート潮汐・Watch Passport 共有＆JSON バックアップ） | ✅ | ✅ |
+| アプリ内全機能（BLE・音声・Observatory・27 リゾート潮汐・Watch Passport 共有＆バックアップ保存/復元） | ✅ | ✅ |
 | Watch Passport 自動クラウド復元（旅の記録のみ） | ✅（iCloud KVS） | ✅（選択的 Google Auto Backup） |
 | Dynamic Island & ロック画面 Live Activity | ✅ | —（アプリ内カウントダウン＋端末通知） |
 | ホーム／ロック画面ウィジェット（`↻` 再同期付き） | ✅ | — |
@@ -251,7 +251,7 @@ Here you will find a quick setup guide, answers to common questions, platform di
 #### Q14. Why wasn't a trip logged to Watch Passport (3D Globe), or how do I keep my trips across reinstalls?
 - **Auto-logging rule**: Journeys and great-circle distances log automatically whenever you save a new **Home city to your real watch** (starting in `v1.2.2`, transitions also log reliably when saving from a disconnected state; Virtual Demo Mode is excluded).
 - **Automatic reinstall & new-device restore (`v1.2.2+`)**: Watch Passport entries **only** are backed up automatically through your own OS account—**iCloud Key-Value Storage** on iOS and **selective Google Auto Backup** on Android (whitelisting strictly the Passport file; API keys and `m1_user_id` are never backed up).
-- **Manual JSON Backup / Merge-Restore & editing**: Inside Watch Passport, tap **`Backup JSON`** to export a portable JSON archive and **`Restore JSON`** to merge trips without overwriting existing records (works cross-platform iOS ⇄ Android). Switching back within 10 minutes automatically undoes accidental taps, and you can also **`+ Add Trip`**, delete individual entries, or share 3× high-resolution PNG cards.
+- **Manual Save Backup / Restore & editing**: Inside Watch Passport, tap **`Save Backup`** to export a portable backup file and **`Restore Backup`** to merge trips without overwriting existing records (works cross-platform iOS ⇄ Android). Switching back within 10 minutes automatically undoes accidental taps, and you can also **`+ Add Trip`**, delete individual entries, or share 3× high-resolution PNG cards.
 
 #### Q15. Why does "Timezone Change Alert" request location permission on iOS?
 - This feature is **OFF by default**. Only when you turn it ON does iOS register low-power cellular-tower handovers (`SignificantLocationChanges`, zero continuous GPS) so the app can wake after a flight even when closed and compare your iPhone's timezone against your watch's Home city. Android listens only to the OS timezone-change broadcast and requires zero location permissions. Neither OS stores or transmits coordinates.
@@ -265,7 +265,7 @@ Here you will find a quick setup guide, answers to common questions, platform di
 
 | Feature | iOS | Android |
 | :--- | :---: | :---: |
-| All core in-app features (BLE, Voice, Observatory, 27-Resort Tides, Watch Passport PNG share & JSON backup) | ✅ | ✅ |
+| All core in-app features (BLE, Voice, Observatory, 27-Resort Tides, Watch Passport PNG share & Backup/Restore) | ✅ | ✅ |
 | Automatic Watch Passport cloud restore (trips only) | ✅ (iCloud KVS) | ✅ (Selective Google Auto Backup) |
 | Dynamic Island & Lock Screen Live Activity | ✅ | — (in-app countdown + phone notification) |
 | Home & Lock Screen Widgets (with `↻` sync) | ✅ | — |

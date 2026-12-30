@@ -43,7 +43,7 @@
 | :--- | :--- | :--- |
 | **01** | **未接続時 Home 都市切替の記録バグ修正（`saveCities`）** | 未接続状態から Home 都市を変更して保存した際、再接続時の時計ステータス読み取りで変更前の都市へ上書きされたり、変更前の都市が `null` になって Watch Passport に記録されなかった不具合を修正。接続後に時計側の元の Home 都市を正しく取得し、変更先都市を確実に書き込んで旅を記録します。 |
 | **02** | **OS 自動クラウドバックアップ（旅の記録のみ・iOS / Android）** | アプリ再インストールや機種変更時に Watch Passport を自動復元。**iOS** は `NSUbiquitousKeyValueStore`（iCloud Key-Value Storage）、**Android** は専用ファイル `files/offgrid_travel_journal_backup.json` のみをホワイトリスト指定し `SharedPreferences` / `FlutterSecureStorage`（API キー・`m1_user_id`）を完全除外する **選択的 Google Auto Backup**（`data_extraction_rules.xml` / `backup_rules.xml`）を採用。 |
-| **03** | **手動 JSON 書き出し＆重複排除マージ復元（iOS ⇄ Android）** | Watch Passport 画面に **`JSON書き出し`** / **`JSON復元`** ボタン（6 言語対応）を追加。標準ファイルピッカー（iOS: `UIActivityViewController` / `UIDocumentPickerViewController`、Android: SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`）で `offgrid-watch-passport-YYYYMMDD.json` を書き出し、既存の記録を消さずに重複排除マージ復元できます。 |
+| **03** | **手動バックアップ保存＆重複排除マージ復元（iOS ⇄ Android）** | Watch Passport 画面に **`バックアップ保存`** / **`バックアップ復元`** ボタン（6 言語対応）を追加。標準ファイルピッカー（iOS: `UIActivityViewController` / `UIDocumentPickerViewController`、Android: SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`）で `offgrid-watch-passport-YYYYMMDD.json` を書き出し、既存の記録を消さずに重複排除マージ復元できます。 |
 
 ---
 

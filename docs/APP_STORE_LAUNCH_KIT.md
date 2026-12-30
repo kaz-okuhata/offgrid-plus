@@ -11,12 +11,12 @@ Ready-to-use copy, 8-slide screenshot storyboard, 34-second product tour, and la
 - **Subtitle** (max 30 chars): `Calibre D10 Watch Companion`
 - **Category**: Utilities (Secondary: Lifestyle)
 - **Promotional Text** (164/170 chars):
-  > New in v1.2.2: Automatic iCloud & JSON Backup/Restore for Watch Passport (trips only, zero API keys), plus reliable trip logging even when saving from disconnected.
+  > New in v1.2.2: Automatic iCloud & manual Backup/Restore for Watch Passport (trips only, zero API keys), plus reliable trip logging even when saving from disconnected.
 - **What's New (`whatsNew`)**:
   > Watch Passport Reliability & Heirloom Backup (`v1.2.2`):
   > • Fixed an issue where switching your Home city while disconnected could skip logging a Watch Passport leg or overwrite pending city changes during reconnect.
   > • Automatic iCloud Key-Value Backup (Watch Passport trips only — never backs up API keys, m1_user_id, or location): your 10-year travel archive now survives app reinstalls and new iPhones automatically.
-  > • Manual Backup JSON & Merge-Restore JSON inside Watch Passport: export portable JSON archives to Files / iCloud Drive and merge-restore without overwriting existing trips (works cross-platform iOS <-> Android).
+  > • Manual Save Backup & Restore Backup inside Watch Passport: export portable backup files to Files / iCloud Drive and merge-restore without overwriting existing trips (works cross-platform iOS <-> Android).
 - **Keywords** (100/100 chars):
   > watch,calibre,d10,offgrid,worldtime,goldenhour,tide,passport,widget,dynamicisland,moon,alarm,gmt,ble
 - **Marketing URL**: `https://kaz-okuhata.github.io/offgrid-plus/`
@@ -26,13 +26,13 @@ Ready-to-use copy, 8-slide screenshot storyboard, 34-second product tour, and la
 ### Japanese (`ja`)
 - **App Name**: `Off-Grid+`
 - **Subtitle** (30文字以内): `Calibre D10 互換時計コンパニオン`
-- **Promotional Text** (99/170 chars):
-  > v1.2.2新登場：Watch PassportのiCloud自動バックアップ＆手動JSON書き出し/マージ復元（旅の記録のみ・APIキー等は対象外）。未接続からのHome都市切替記録も修正。
+- **Promotional Text** (96/170 chars):
+  > v1.2.2新登場：Watch PassportのiCloud自動バックアップ＆手動バックアップ保存/復元（旅の記録のみ・APIキー等は対象外）。未接続からのHome都市切替記録も修正。
 - **What's New (`whatsNew`)**:
   > Watch Passport（3D 地球儀・旅の記録）の信頼性と長期バックアップを大幅強化しました：
   > • 未接続状態から Home 都市を変更して保存した際に、再接続時の読み取りで設定が上書きされたり旅の記録が抜け落ちたりする不具合を修正しました。
   > • iCloud 自動バックアップ対応（Watch Passport の旅の記録のみ保存し、API キーや m1_user_id、位置情報は一切含みません）：アプリの再インストールや機種変更後も、大切な旅の記録が自動で復元されます。
-  > • 手動 JSON 書き出し／復元（マージ対応）を追加：ファイルアプリや iCloud Drive へ JSON で書き出し、既存の記録を消さずに重複排除マージ復元できます（iOS ⇄ Android 間のデータ移行にも対応）。
+  > • 手動「バックアップ保存」「バックアップ復元」を追加：ファイルアプリや iCloud Drive へバックアップファイルを保存し、既存の記録を消さずに重複排除マージ復元できます（iOS ⇄ Android 間のデータ移行にも対応）。
 - **Keywords** (90/100 chars):
   > 腕時計,時計,ワールドタイム,ゴールデンアワー,潮汐,タイド,パスポート,ウィジェット,ライブアクティビティ,月齢,天文,タイマー,アラーム,GMT,Bluetooth,オフライン
 
