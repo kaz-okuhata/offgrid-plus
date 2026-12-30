@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Off-Grid+ v1.2.1 — Your Timepiece, Extended Across All of iPhone</title>
-  <meta name="description" content="Off-Grid+ v1.2.1 is an unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. Features longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, zero-tracking nearest-coast GPS, 24h World Time Observatory, Golden &amp; Blue Hour Sky, 3D Watch Passport Globe, Dynamic Island, and 1:1 Fumé Dial Widgets." />
-  <meta property="og:title" content="Off-Grid+ v1.2.1 — Fine Horology Across All of iPhone" />
-  <meta property="og:description" content="27 Coastal Resorts &amp; M2+S2+K1 Lunar Tides, Zero-Tracking Nearest-Coast GPS, World Time Observatory, Golden &amp; Blue Hour, 3D Watch Passport Globe, Dynamic Island &amp; 1:1 Fumé Dial Widgets—100% free &amp; offline." />
+  <title>Off-Grid+ v1.2.2 — Your Timepiece, Extended Across All of iPhone</title>
+  <meta name="description" content="Off-Grid+ v1.2.2 is an unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. Features 3D Watch Passport Globe with automatic iCloud &amp; Google backup (trips only) and cross-platform Save/Restore, longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, 24h World Time Observatory, Golden &amp; Blue Hour Sky, Dynamic Island, and 1:1 Fumé Dial Widgets." />
+  <meta property="og:title" content="Off-Grid+ v1.2.2 — Fine Horology Across All of iPhone" />
+  <meta property="og:description" content="3D Watch Passport with Auto iCloud/Google Backup (Trips Only), 27 Coastal Resorts &amp; M2+S2+K1 Lunar Tides, World Time Observatory, Golden &amp; Blue Hour, Dynamic Island &amp; 1:1 Fumé Widgets—100% free &amp; offline." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kaz-okuhata.github.io/offgrid-plus/" />
   <meta property="og:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Off-Grid+ v1.2.1 — Calibre D10 Companion" />
-  <meta name="twitter:description" content="27 Coastal Resorts &amp; M2+S2+K1 Lunar Tides, Zero-Tracking Nearest-Coast GPS, World Time Observatory, Golden &amp; Blue Hour, 3D Watch Passport Globe &amp; 1:1 Fumé Widgets—100% free &amp; offline." />
+  <meta name="twitter:title" content="Off-Grid+ v1.2.2 — Calibre D10 Companion" />
+  <meta name="twitter:description" content="3D Watch Passport with Auto iCloud/Google Backup (Trips Only), 27 Coastal Resorts &amp; M2+S2+K1 Tides, World Time Observatory, Golden &amp; Blue Hour &amp; 1:1 Fumé Widgets—100% free &amp; offline." />
   <meta name="twitter:image" content="https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=6" />
   <link rel="canonical" href="https://kaz-okuhata.github.io/offgrid-plus/" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -26,14 +26,14 @@
     "alternateName": "Calibre D10 Companion",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "iOS, Android, Web",
-    "softwareVersion": "1.2.1",
+    "softwareVersion": "1.2.2",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. Features longitude-corrected M2+S2+K1 diurnal-inequality lunar tides across 27 curated coastal resorts and 23 coastal watch cities, opt-in zero-tracking nearest-coast GPS, 24h World Time Observatory, Golden & Blue Hour Photographer's Sky, 3D Horological Watch Passport Globe, Silent Auto-Connect, Dynamic Island & Linear Power Reserve Live Activity, 1:1 Fumé Dial Home & Lock Screen widgets, offline astronomy & 4-expression Antique Moon Face, and 6-language offline Voice Control.",
+    "description": "Unofficial, 100% offline-first companion app for compatible Calibre D10 / Off-Grid watches. Features 3D Horological Watch Passport Globe with automatic iCloud & selective Google Auto Backup (trips only, never API keys or IDs) and portable Save/Restore Backup, longitude-corrected M2+S2+K1 diurnal-inequality lunar tides across 27 curated coastal resorts and 23 coastal watch cities, opt-in zero-tracking nearest-coast GPS, 24h World Time Observatory, Golden & Blue Hour Photographer's Sky, Silent Auto-Connect, Dynamic Island & Linear Power Reserve Live Activity, 1:1 Fumé Dial Home & Lock Screen widgets, offline astronomy & 4-expression Antique Moon Face, and 6-language offline Voice Control.",
     "url": "https://kaz-okuhata.github.io/offgrid-plus/",
     "downloadUrl": "https://apps.apple.com/app/id6850928474",
     "image": "https://kaz-okuhata.github.io/offgrid-plus/og-card.png?v=6",
@@ -493,6 +493,61 @@
     .pp-stat-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; color: var(--text); }
     .pp-globe-stage.is-noir .pp-stat-val.accent { color: #e7dbc0; }
     .pp-stat-val.accent { color: var(--accent-light); }
+    .pp-vault-bar {
+      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pp-vault-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pp-vault-btn {
+      border: 1px solid var(--accent-border); background: rgba(255, 255, 255, 0.03);
+      color: var(--text); border-radius: 10px; padding: 8px 10px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .pp-vault-btn:hover, .pp-vault-btn.active {
+      border-color: var(--accent-border-strong); background: var(--accent-soft); color: var(--accent-light);
+    }
+    .pp-globe-stage.is-noir .pp-vault-btn { border-color: rgba(214, 198, 165, 0.30); }
+    .pp-globe-stage.is-noir .pp-vault-btn:hover, .pp-globe-stage.is-noir .pp-vault-btn.active {
+      border-color: rgba(214, 198, 165, 0.62); background: rgba(214, 198, 165, 0.14); color: #f1e6cf;
+    }
+    .pp-vault-meta {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10.5px; color: var(--muted); line-height: 1.4;
+    }
+    .pp-vault-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow); flex-shrink: 0;
+    }
+    .pp-globe-stage.is-noir .pp-vault-dot { background: #d6c6a5; box-shadow: 0 0 8px rgba(214, 198, 165, 0.5); }
+    .pp-vault-toast {
+      font-size: 11px; font-weight: 700; color: var(--accent-light);
+      background: var(--accent-tint); border: 1px solid var(--accent-border);
+      border-radius: 9px; padding: 7px 10px; line-height: 1.45;
+    }
+    .pp-globe-stage.is-noir .pp-vault-toast {
+      color: #f1e6cf; background: rgba(214, 198, 165, 0.10); border-color: rgba(214, 198, 165, 0.34);
+    }
+    .pp-boundary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pp-boundary-col {
+      background: rgba(5, 9, 17, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 11px 12px;
+    }
+    .pp-boundary-col.included {
+      border-color: var(--accent-border-strong); background: var(--accent-tint);
+    }
+    .pp-boundary-tag {
+      font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+      margin-bottom: 5px; display: block;
+    }
+    .pp-boundary-col.included .pp-boundary-tag { color: var(--accent-light); }
+    .pp-boundary-col.excluded .pp-boundary-tag { color: #94a3b8; }
+    .pp-boundary-list { font-size: 11.5px; color: #e2e8f0; line-height: 1.55; }
+    .pp-boundary-col.excluded .pp-boundary-list { color: #94a3b8; }
+    @media (max-width: 600px) {
+      .pp-boundary-grid { grid-template-columns: 1fr; }
+    }
     .pp-comp-stage {
       background: rgba(5, 9, 17, 0.92); border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 20px; padding: 20px; min-height: 256px;
@@ -809,10 +864,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="hero_eyebrow"> iOS · Android · Web · v1.2.1</div>
+          <div class="eyebrow" data-i18n="hero_eyebrow"> iOS · Android · Web · v1.2.2</div>
           <h1 data-i18n-html="hero_h1">Your Timepiece, Extended Across <span>All of iPhone</span>.</h1>
           <p class="lead" data-i18n="hero_lead">
-            A quiet, free companion crafted for Swiss Calibre D10 watches. Explore longitude-corrected M2+S2+K1 lunar tides across 27 curated coastal resorts with zero-tracking nearest-coast GPS, a 24h World Time Observatory, Golden &amp; Blue Hour Sky, 3D Watch Passport Globe, and 1:1 Fumé Dial widgets—without accounts, ads, or cloud servers.
+            A quiet, free companion crafted for Swiss Calibre D10 watches. Preserve a 10-year 3D Watch Passport automatically across reinstalls (trips only, never API keys), explore M2+S2+K1 lunar tides across 27 coastal resorts, 24h World Time Observatory, Golden &amp; Blue Hour Sky, and 1:1 Fumé Dial widgets—without accounts, ads, or developer servers.
           </p>
           <div class="cta-row">
             <a class="cta-primary" href="https://apps.apple.com/app/id6850928474" target="_blank" rel="noopener" data-i18n="cta_ios"> Download on the App Store</a>
@@ -962,7 +1017,7 @@
             <button type="button" class="theme-pill" data-t="green" onclick="setTheme('green')"><span class="swatch green"></span>Cosmic Green</button>
             <button type="button" class="theme-pill" data-t="red" onclick="setTheme('red')"><span class="swatch red"></span>Fiery Red</button>
           </div>
-          <p class="dial-caption" data-i18n="dial_caption">Interactive v1.2.1 preview — switch Day/Night sky or Fumé themes</p>
+          <p class="dial-caption" data-i18n="dial_caption">Interactive v1.2.2 preview — switch Day/Night sky or Fumé themes</p>
         </div>
       </div>
     </section>
@@ -971,7 +1026,7 @@
     <section id="showcase">
       <div class="container">
         <span class="chapter-label" data-i18n="c1_label">01 · IN MOTION</span>
-        <h2 class="chapter-title" data-i18n="c1_title">Experience Off-Grid+ v1.2.1 in Thirty-Four Seconds.</h2>
+        <h2 class="chapter-title" data-i18n="c1_title">Experience Off-Grid+ v1.2.2 in Thirty-Four Seconds.</h2>
 
         <div class="video-stage">
           <div class="video-bezel">
@@ -1277,20 +1332,20 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: WATCH PASSPORT & QUIET COMPANION -->
+    <!-- CHAPTER 3: NEW IN v1.2.2 — WATCH PASSPORT HEIRLOOM BACKUP & QUIET COMPANION -->
     <section id="passport">
       <div class="container">
-        <span class="chapter-label" data-i18n="pp_label">03 · WATCH PASSPORT &amp; QUIET COMPANION</span>
-        <h2 class="chapter-title" data-i18n="pp_title">A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.</h2>
-        <p class="chapter-lead" data-i18n="pp_lead">Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.</p>
+        <span class="chapter-label" data-i18n="pp_label">03 · NEW IN v1.2.2 — WATCH PASSPORT &amp; HEIRLOOM BACKUP</span>
+        <h2 class="chapter-title" data-i18n="pp_title">A 10-Year 3D Travel Heirloom—Safely Preserved Across Reinstalls &amp; New Phones.</h2>
+        <p class="chapter-lead" data-i18n="pp_lead">Every time you switch your Home city on your watch, Off-Grid+ records the route, distance, and that night’s exact moon. Upgraded in v1.2.2 with automatic iCloud &amp; selective Google backup (trips only—never API keys or IDs), plus portable Save &amp; Restore Backup across iOS and Android.</p>
 
         <div class="celestial-showcase">
-          <!-- LEFT: INTERACTIVE 3D WATCH PASSPORT (FUMÉ ⇄ NOIR / KM ⇄ MI) -->
+          <!-- LEFT: INTERACTIVE 3D WATCH PASSPORT (FUMÉ ⇄ NOIR / KM ⇄ MI + v1.2.2 VAULT PREVIEW) -->
           <div class="celestial-card">
             <div class="cel-head">
               <span class="cel-kicker" data-i18n="pp_card1_k">3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM</span>
               <h3 data-i18n="pp_card1_t">Every City &amp; Every Moon, Engraved in Fumé or Noir</h3>
-              <p data-i18n="pp_card1_d">Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.</p>
+              <p data-i18n="pp_card1_d">Switch finishes below or preview the v1.2.2 Backup controls. Up to 2,000 journeys trace luminous arcs across your 3D globe—auto-preserved via your own iCloud or Google account and ready to share as a 3× keepsake card.</p>
             </div>
 
             <div class="obs-controls">
@@ -1391,35 +1446,74 @@
                   <div class="pp-stat-val">1.2×</div>
                 </div>
               </div>
+
+              <!-- v1.2.2 Interactive Heirloom Backup Bar (1:1 with in-app controls) -->
+              <div class="pp-vault-bar">
+                <div class="pp-vault-actions">
+                  <button type="button" class="pp-vault-btn" id="ppVaultSaveBtn" onclick="previewPassportVault('save')">
+                    <span aria-hidden="true">↗</span>
+                    <span data-i18n="pp_btn_save">Save Backup</span>
+                  </button>
+                  <button type="button" class="pp-vault-btn" id="ppVaultRestoreBtn" onclick="previewPassportVault('restore')">
+                    <span aria-hidden="true">↙</span>
+                    <span data-i18n="pp_btn_restore">Restore Backup</span>
+                  </button>
+                </div>
+                <div class="pp-vault-meta">
+                  <span class="pp-vault-dot" aria-hidden="true"></span>
+                  <span data-i18n="pp_vault_caption">Auto-backed up to iCloud / Google (trips only · never API keys or IDs)</span>
+                </div>
+                <div class="pp-vault-toast" id="ppVaultToast" style="display:none;" aria-live="polite"></div>
+              </div>
             </div>
 
-            <div class="cel-footnote" data-i18n="pp_l_note">Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.</div>
+            <div class="cel-footnote" data-i18n="pp_l_note">v1.2.2 reliably logs every Home city switch—even when saving from disconnected—with 10-minute accidental-return undo, zero map servers, and duplicate-free merge restore.</div>
           </div>
 
-          <!-- RIGHT: INTERACTIVE QUIET COMPANION STAGE (ARRIVAL / AUTO-CONNECT / OBSERVATORY) -->
+          <!-- RIGHT: INTERACTIVE QUIET COMPANION STAGE (BACKUP v1.2.2 / ARRIVAL / AUTO-CONNECT / OBSERVATORY) -->
           <div class="celestial-card">
             <div class="cel-head">
               <span class="cel-kicker" data-i18n="pp_card2_k">QUIET COMPANION · EFFORTLESS DAILY RITUAL</span>
-              <h3 data-i18n="pp_card2_t">Silent Reconnect, Arrival Prompt &amp; Observatory Log</h3>
-              <p data-i18n="pp_card2_d">Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.</p>
+              <h3 data-i18n="pp_card2_t">Heirloom Backup, Arrival Prompt, Silent Reconnect &amp; Observatory</h3>
+              <p data-i18n="pp_card2_d">Designed to stay invisible until the exact moment you need it—protecting ten years of journeys privately, noticing when you land in a new city, reconnecting silently, and keeping an accuracy ledger.</p>
             </div>
 
             <div class="constellation-pills" role="tablist" aria-label="Quiet Companion Modes" style="margin-top: 0;">
-              <button type="button" class="con-pill active" data-comp="arrival" onclick="selectCompanionTab('arrival')" data-i18n="pp_tab_arrival">Arrival Prompt</button>
+              <button type="button" class="con-pill active" data-comp="backup" onclick="selectCompanionTab('backup')" data-i18n="pp_tab_backup">Heirloom Backup (v1.2.2)</button>
+              <button type="button" class="con-pill" data-comp="arrival" onclick="selectCompanionTab('arrival')" data-i18n="pp_tab_arrival">Arrival Prompt</button>
               <button type="button" class="con-pill" data-comp="connect" onclick="selectCompanionTab('connect')" data-i18n="pp_tab_connect">Silent Auto-Connect</button>
               <button type="button" class="con-pill" data-comp="chronometer" onclick="selectCompanionTab('chronometer')" data-i18n="pp_tab_chrono">Observatory Log</button>
             </div>
 
             <div class="pp-comp-stage" id="ppCompStage" aria-live="polite">
               <div>
-                <div class="pp-comp-kicker" id="ppCompKicker">FLIGHT ARRIVAL · ZERO GPS TRACKING</div>
-                <div class="pp-comp-title" id="ppCompTitle">One-Tap Home Switch the Moment You Land</div>
+                <div class="pp-comp-kicker" id="ppCompKicker">NEW IN v1.2.2 · STRICT PRIVACY BOUNDARY</div>
+                <div class="pp-comp-title" id="ppCompTitle">Your Trips Stay Forever. Your Secrets Never Leave.</div>
               </div>
               <div class="pp-comp-visual" id="ppCompVisual"></div>
-              <p class="pp-comp-desc" id="ppCompDesc">Opt-in arrival awareness notices when your phone enters a new time zone and offers a single tap to align your watch—never tracking continuous GPS or saving coordinates.</p>
+              <p class="pp-comp-desc" id="ppCompDesc">Automatic OS backup preserves only your Watch Passport journeys inside your own Apple or Google account—explicitly excluding AI API keys, m1_user_id, and location data.</p>
             </div>
 
-            <div class="cel-footnote" data-i18n="pp_r_note">All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.</div>
+            <div class="cel-footnote" data-i18n="pp_r_note">Zero developer servers. All telemetry, arrival alerts, and private keys remain strictly on-device with zero idle battery drain.</div>
+          </div>
+        </div>
+
+        <!-- v1.2.2 Three Pillars of Watch Passport Heirloom Persistence -->
+        <div class="editorial-3" style="margin-top: 28px;">
+          <div class="editorial-col">
+            <span class="editorial-sub" data-i18n="pp1_sub">iOS iCloud · Android Google</span>
+            <h3 data-i18n="pp1_t">Automatic Restore Across Reinstalls</h3>
+            <p data-i18n="pp1_d">Reinstall Off-Grid+ or upgrade your phone and your journeys reappear automatically from your own iCloud (iOS) or selective Google Auto Backup (Android)—zero setup required.</p>
+          </div>
+          <div class="editorial-col">
+            <span class="editorial-sub" data-i18n="pp2_sub">PORTABLE · iOS ⇄ ANDROID</span>
+            <h3 data-i18n="pp2_t">Save Backup &amp; Smart Merge-Restore</h3>
+            <p data-i18n="pp2_d">Export a personal backup file to Files or Drive anytime. Restoring merges journeys without erasing existing trips or creating duplicates—even when moving between iPhone and Android.</p>
+          </div>
+          <div class="editorial-col">
+            <span class="editorial-sub" data-i18n="pp3_sub">PRIVACY BOUNDARY · ZERO SERVERS</span>
+            <h3 data-i18n="pp3_t">Strictly Trips Only—Never API Keys</h3>
+            <p data-i18n="pp3_d">Both iOS and Android backup rules isolate Watch Passport trips alone. Your AI API keys, m1_user_id, and coordinates are explicitly excluded and never leave your device.</p>
           </div>
         </div>
       </div>
@@ -1738,23 +1832,23 @@
     <!-- CHAPTER 7: DOWNLOAD & SUPPORT -->
     <section id="download">
       <div class="container">
-        <span class="chapter-label" data-i18n="c5_label">08 · DOWNLOAD v1.2.1</span>
+        <span class="chapter-label" data-i18n="c5_label">08 · DOWNLOAD v1.2.2</span>
         <h2 class="chapter-title" data-i18n="c5_title">Available Now for iOS &amp; Android.</h2>
 
         <div class="download-grid">
           <div class="dl-card">
             <div>
-              <h3 data-i18n="p_ios_title">iPhone — App Store (v1.2.1)</h3>
-              <p data-i18n="p_ios">Full native experience including longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, zero-tracking nearest-coast GPS, 24h World Time Observatory, Golden &amp; Blue Hour Sky, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.</p>
+              <h3 data-i18n="p_ios_title">iPhone — App Store (v1.2.2)</h3>
+              <p data-i18n="p_ios">Full native experience including 3D Watch Passport with automatic iCloud backup (trips only) &amp; portable Save/Restore, longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, 24h World Time Observatory, Golden &amp; Blue Hour Sky, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.</p>
             </div>
             <a class="pill-btn" style="align-self: flex-start;" href="https://apps.apple.com/app/id6850928474" target="_blank" rel="noopener" data-i18n="p_ios_btn"> Download on App Store →</a>
           </div>
           <div class="dl-card">
             <div>
-              <h3 data-i18n="p_and_title">Android — Release APK (v1.2.1 · Hardware Verified)</h3>
-              <p data-i18n="p_and">Native Bluetooth companion verified on real Android hardware—featuring M2+S2+K1 lunar tides across 27 curated coastal resorts, 24h World Time Observatory, Golden &amp; Blue Hour Sky, 3D Watch Passport Globe, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.</p>
+              <h3 data-i18n="p_and_title">Android — Release APK (v1.2.2 · Hardware Verified)</h3>
+              <p data-i18n="p_and">Native Bluetooth companion verified on real Android hardware—featuring 3D Watch Passport with selective Google Auto Backup (trips only) &amp; portable Save/Restore, M2+S2+K1 lunar tides across 27 curated coastal resorts, 24h World Time Observatory, Golden &amp; Blue Hour Sky, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.</p>
             </div>
-            <a class="pill-btn ghost" style="align-self: flex-start;" href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest" target="_blank" rel="noopener" data-i18n="p_and_btn">Download v1.2.1 APK →</a>
+            <a class="pill-btn ghost" style="align-self: flex-start;" href="https://github.com/kaz-okuhata/offgrid-plus/releases/latest" target="_blank" rel="noopener" data-i18n="p_and_btn">Download v1.2.2 APK →</a>
           </div>
         </div>
 
@@ -1823,7 +1917,7 @@
   <footer>
     <div class="container">
       <div class="foot-row">
-        <strong style="color: var(--text); letter-spacing: 0.8px;">OFF-GRID+ · v1.2.1</strong>
+        <strong style="color: var(--text); letter-spacing: 0.8px;">OFF-GRID+ · v1.2.2</strong>
         <div class="foot-links">
           <a href="https://github.com/kaz-okuhata/offgrid-plus">GitHub</a>
           <a href="https://github.com/kaz-okuhata/offgrid-plus/blob/main/SUPPORT.md" data-i18n="foot_support">Support / FAQ</a>
@@ -1893,20 +1987,20 @@
     const COPY = {
       en: {
         nav_showcase: "Film & Screens", nav_obs: "Observatory", nav_passport: "Passport", nav_celestial: "Moon & Stars", nav_comp: "Complications", nav_voice: "Voice & AI", nav_trust: "Peace of Mind", nav_download: "Download", nav_appstore: " App Store",
-        hero_eyebrow: " iOS · Android · Web · v1.2.1",
+        hero_eyebrow: " iOS · Android · Web · v1.2.2",
         sky_title: "OFFLINE EPHEMERIS · SINGAPORE",
         hero_h1: "Your Timepiece, Extended Across <span>All of iPhone</span>.",
-        hero_lead: "A quiet, free companion crafted for Swiss Calibre D10 watches. Explore longitude-corrected M2+S2+K1 lunar tides across 27 curated coastal resorts with zero-tracking nearest-coast GPS, a 24h World Time Observatory, Golden & Blue Hour Sky, 3D Watch Passport Globe, and 1:1 Fumé Dial widgets—without accounts, ads, or cloud servers.",
+        hero_lead: "A quiet, free companion crafted for Swiss Calibre D10 watches. Preserve a 10-year 3D Watch Passport automatically across reinstalls (trips only, never API keys), explore M2+S2+K1 lunar tides across 27 coastal resorts, 24h World Time Observatory, Golden & Blue Hour Sky, and 1:1 Fumé Dial widgets—without accounts, ads, or developer servers.",
         cta_ios: " Download on the App Store", cta_demo: "▶ Watch 34s Film", cta_apk: "Android APK",
         trust_1: "100% Free · Zero Ads", trust_2: "Works Offline & in Airplane Mode", trust_3: "Virtual Demo Mode Built In",
         island_label: "LIVE ACTIVITY · ONCE",
-        dial_caption: "Interactive v1.2.1 preview — switch Day/Night sky or Fumé themes",
-        c1_label: "01 · IN MOTION", c1_title: "Experience Off-Grid+ v1.2.1 in Thirty-Four Seconds.",
+        dial_caption: "Interactive v1.2.2 preview — switch Day/Night sky or Fumé themes",
+        c1_label: "01 · IN MOTION", c1_title: "Experience Off-Grid+ v1.2.2 in Thirty-Four Seconds.",
         vid_title: "Golden Hour, 27 Resort Tides, Call Sweet Spot & 3D Watch Passport—in One Film.",
         vid_desc: "Catch Golden Hour with a -15m watch alarm, flip in 3D to Phuket’s M2+S2+K1 coastal tide, glide 24 hours to pinpoint the multi-city meeting Sweet Spot, trace your 3D Watch Passport Globe, and launch one-second timers into Dynamic Island.",
         vc_1: "0:00 Golden Hour & Moon", vc_2: "0:04 Resort Tide (27)", vc_3: "0:09 Call Sweet Spot", vc_4: "0:13 3D Passport & Island", vc_5: "0:22 Auto-Connect & Widgets",
         vid_dl: "Save 34s Film →",
-        gal_eyebrow: "IOS GALLERY (v1.2.1 · 8 SCREENS)", gal_hint: "Tap any screen to view full size",
+        gal_eyebrow: "IOS GALLERY (v1.2.2 · 8 SCREENS)", gal_hint: "Tap any screen to view full size",
         sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D Tide & 27 Resorts", sc_4: "Call Sweet Spot", sc_5: "3D Watch Passport", sc_6: "1:1 Fumé Widgets", sc_7: "Voice & AI", sc_8: "Fumé & Privacy",
         obs_label: "02 · NEW IN v1.2.1 — MARÉOGRAPHE 27 RESORTS & WORLD TIME OBSERVATORY",
         obs_title: "Read the Tide, the Golden Light, and Every Time Zone—100% Offline.",
@@ -1935,19 +2029,27 @@
         obs2_d: "Because the watch’s 37 GMT cities don’t cover beach resorts, v1.2.1 adds 27 global resorts across 4 regions independently—plus opt-in 3 km nearest-coast GPS with zero stored coordinates.",
         obs3_sub: "GOLDEN HOUR & 1:1 WIDGETS", obs3_t: "-15m Alarm & Syringe-Hand Widgets",
         obs3_d: "Color-temperature solar arcs arm Alarm 2 + Dynamic Island 15 minutes before Golden Hour, mirrored by 1:1 stepped syringe hands on your iOS Home Screen.",
-        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
-        pp_title: "A Private 3D Chronicle of Every Journey—And a Watch That Greets You Silently.",
-        pp_lead: "Each time you land and switch your Home city, Off-Grid+ quietly records the route, distance, and the exact moon hanging over that night—preserving ten years of travel offline while keeping your timepiece effortlessly poised.",
+        pp_label: "03 · NEW IN v1.2.2 — WATCH PASSPORT & HEIRLOOM BACKUP",
+        pp_title: "A 10-Year 3D Travel Heirloom—Safely Preserved Across Reinstalls & New Phones.",
+        pp_lead: "Every time you switch your Home city on your watch, Off-Grid+ records the route, distance, and that night’s exact moon. Upgraded in v1.2.2 with automatic iCloud & selective Google backup (trips only—never API keys or IDs), plus portable Save & Restore Backup across iOS and Android.",
         pp_card1_k: "3D WATCH PASSPORT · 10-YEAR TRAVEL HEIRLOOM",
         pp_card1_t: "Every City & Every Moon, Engraved in Fumé or Noir",
-        pp_card1_d: "Switch finishes below. Your flights trace luminous arcs across a pinch-to-zoom 3D globe, archived completely offline for up to 2,000 journeys and ready to share as a 3× keepsake card.",
+        pp_card1_d: "Switch finishes below or preview the v1.2.2 Backup controls. Up to 2,000 journeys trace luminous arcs across your 3D globe—auto-preserved via your own iCloud or Google account and ready to share as a 3× keepsake card.",
         pp_stat_dist: "DISTANCE", pp_stat_cities: "CITIES", pp_stat_orbit: "EARTH ORBITS",
-        pp_l_note: "Recorded only on real watch city switches—with a 10-minute accidental-return undo and zero map servers or location tracking.",
+        pp_btn_save: "Save Backup", pp_btn_restore: "Restore Backup",
+        pp_vault_caption: "Auto-backed up to iCloud / Google (trips only · never API keys or IDs)",
+        pp_l_note: "v1.2.2 reliably logs every Home city switch—even when saving from disconnected—with 10-minute accidental-return undo, zero map servers, and duplicate-free merge restore.",
         pp_card2_k: "QUIET COMPANION · EFFORTLESS DAILY RITUAL",
-        pp_card2_t: "Silent Reconnect, Arrival Prompt & Observatory Log",
-        pp_card2_d: "Designed to stay invisible until the exact moment you need it—greeting your timepiece silently on open, noticing when you land in a new city, and keeping a private accuracy ledger.",
-        pp_tab_arrival: "Arrival Prompt", pp_tab_connect: "Silent Auto-Connect", pp_tab_chrono: "Observatory Log",
-        pp_r_note: "All telemetry and arrival alerts stay strictly on-device with zero idle background battery drain.",
+        pp_card2_t: "Heirloom Backup, Arrival Prompt, Silent Reconnect & Observatory",
+        pp_card2_d: "Designed to stay invisible until the exact moment you need it—protecting ten years of journeys privately, noticing when you land in a new city, reconnecting silently, and keeping an accuracy ledger.",
+        pp_tab_backup: "Heirloom Backup (v1.2.2)", pp_tab_arrival: "Arrival Prompt", pp_tab_connect: "Silent Auto-Connect", pp_tab_chrono: "Observatory Log",
+        pp_r_note: "Zero developer servers. All telemetry, arrival alerts, and private keys remain strictly on-device with zero idle battery drain.",
+        pp1_sub: "iOS iCloud · Android Google", pp1_t: "Automatic Restore Across Reinstalls",
+        pp1_d: "Reinstall Off-Grid+ or upgrade your phone and your journeys reappear automatically from your own iCloud (iOS) or selective Google Auto Backup (Android)—zero setup required.",
+        pp2_sub: "PORTABLE · iOS ⇄ ANDROID", pp2_t: "Save Backup & Smart Merge-Restore",
+        pp2_d: "Export a personal backup file to Files or Drive anytime. Restoring merges journeys without erasing existing trips or creating duplicates—even when moving between iPhone and Android.",
+        pp3_sub: "PRIVACY BOUNDARY · ZERO SERVERS", pp3_t: "Strictly Trips Only—Never API Keys",
+        pp3_d: "Both iOS and Android backup rules isolate Watch Passport trips alone. Your AI API keys, m1_user_id, and coordinates are explicitly excluded and never leave your device.",
         cel_label: "04 · CELESTIAL POETICS", cel_title: "An Engraved Moon Face & Six Seasonal Constellations.",
         cel_lead: "Inspired by classic Geneva moonphase pocket watches, Off-Grid+ calculates the sky above all 37 cities completely offline—revealing a living Antique Moon Face and the true constellations of each season and hemisphere.",
         moon_kicker: "ANTIQUE MOON FACE · 29.53-DAY LUNAR CYCLE", moon_title: "Four Subtle Expressions Carved Into Moonlight",
@@ -1991,18 +2093,18 @@
         pm2_tag: "COMPLETELY REVERSIBLE", pm2_t: "Return to the Official App Anytime",
         pm2_d: "Zero lock-in. Unbound watches connect immediately in Guest Mode, and paired watches can coexist cleanly—you can switch back whenever you wish.",
         pm3_tag: "APP STORE REVIEWED · ZERO TRACKING", pm3_t: "Private by Design, Open to Audit",
-        pm3_d: "Reviewed by Apple on the App Store with zero analytics, zero accounts, and 100% open-source code anyone can inspect.",
+        pm3_d: "Reviewed by Apple on the App Store with zero analytics, zero developer servers, and 100% open-source code—even automatic Watch Passport backups store trips only in your own iCloud or Google account.",
         st1_t: "Close the Official Watch App", st1_d: "Bluetooth connects one app at a time, so swipe away the official app first.",
         st2_t: "Tap Connect—or Try Demo Mode", st2_d: "Unbound watches connect instantly with Guest Mode, or explore every feature right now without a watch.",
         st3_t: "Add Your Fumé Widgets", st3_d: "Place the Solar Horizon & Moon Face widget on your Home Screen and set your first one-shot timer.",
         st_faq: "Setup FAQ & Support →",
-        c5_label: "08 · DOWNLOAD v1.2.1", c5_title: "Available Now for iOS & Android.",
-        p_ios_title: "iPhone — App Store (v1.2.1)",
-        p_ios: "Full native experience including longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, zero-tracking nearest-coast GPS, 24h World Time Observatory, Golden & Blue Hour Sky, 3D Watch Passport Globe, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.",
+        c5_label: "08 · DOWNLOAD v1.2.2", c5_title: "Available Now for iOS & Android.",
+        p_ios_title: "iPhone — App Store (v1.2.2)",
+        p_ios: "Full native experience including 3D Watch Passport with automatic iCloud backup (trips only) & portable Save/Restore, longitude-corrected M2+S2+K1 lunar tides across 27 coastal resorts, 24h World Time Observatory, Golden & Blue Hour Sky, Dynamic Island, 1:1 Fumé Dial Widgets, and six-language Voice Control.",
         p_ios_btn: " Download on App Store →",
-        p_and_title: "Android — Release APK (v1.2.1 · Hardware Verified)",
-        p_and: "Native Bluetooth companion verified on real Android hardware—featuring M2+S2+K1 lunar tides across 27 curated coastal resorts, 24h World Time Observatory, Golden & Blue Hour Sky, 3D Watch Passport Globe, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.",
-        p_and_btn: "Download v1.2.1 APK →",
+        p_and_title: "Android — Release APK (v1.2.2 · Hardware Verified)",
+        p_and: "Native Bluetooth companion verified on real Android hardware—featuring 3D Watch Passport with selective Google Auto Backup (trips only) & portable Save/Restore, M2+S2+K1 lunar tides across 27 curated coastal resorts, 24h World Time Observatory, Golden & Blue Hour Sky, Silent Auto-Connect, 37 GMT cities, and encrypted optional AI settings.",
+        p_and_btn: "Download v1.2.2 APK →",
         don_line: "<strong>100% Free Donationware.</strong> No subscriptions, no ads. Optional support is always welcome via the in-app Tip Jar on iPhone, or GitHub Sponsors (Android stays 100% non-monetized).",
         don_sponsor: "♥ Sponsor on GitHub", don_star: "★ GitHub Repository",
         dev_summary: "For Developers & Technical Reviewers — Architecture Diagrams, Self-Hosted Web PWA & Source",
@@ -2020,20 +2122,20 @@
       },
       ja: {
         nav_showcase: "動画・画面", nav_obs: "天文台 & 潮汐", nav_passport: "パスポート", nav_celestial: "月と星", nav_comp: "3大コンプリケーション", nav_voice: "音声 & AI", nav_trust: "安心と接続", nav_download: "ダウンロード", nav_appstore: " App Store",
-        hero_eyebrow: " iOS・Android・Web · v1.2.1",
+        hero_eyebrow: " iOS・Android・Web · v1.2.2",
         sky_title: "オフライン天文計算 · SINGAPORE",
         hero_h1: "腕元の高級時計を、<span>iPhone 全体</span>へ拡張する。",
-        hero_lead: "スイスの Calibre D10 互換時計のために仕立てた、完全無料・広告ゼロの非公式コンパニオン。経度補正 M2+S2+K1 日潮不等タイド・世界27沿岸リゾート・座標非保存の最寄り海岸 GPS・24時間ワールドタイム天文台・Golden & Blue Hour・3D パスポート地球儀・1:1 文字盤ウィジェットを、アカウントも通信もなしで手元に。",
+        hero_lead: "スイスの Calibre D10 互換時計のために仕立てた、完全無料・広告ゼロの非公式コンパニオン。再インストールや機種変更でも 10 年分の旅が消えない 3D Watch Passport 自動バックアップ（旅の記録のみ・API キー等は対象外）、世界 27 沿岸リゾートの M2+S2+K1 潮汐計、24 時間ワールドタイム天文台、Golden & Blue Hour、1:1 文字盤ウィジェットを、アカウントも開発者サーバーもなしで手元に。",
         cta_ios: " App Store からダウンロード", cta_demo: "▶ 34秒ムービーを見る", cta_apk: "Android 版 APK",
         trust_1: "完全無料・広告ゼロ", trust_2: "機内モード・完全オフライン対応", trust_3: "実機なしデモモード内蔵",
         island_label: "ライブアクティビティ · 1回だけ",
-        dial_caption: "インタラクティブ v1.2.1 プレビュー — 昼/夜空とフュメテーマを切替",
-        c1_label: "01 · IN MOTION", c1_title: "Off-Grid+ v1.2.1 の世界観を、34 秒で。",
+        dial_caption: "インタラクティブ v1.2.2 プレビュー — 昼/夜空とフュメテーマを切替",
+        c1_label: "01 · IN MOTION", c1_title: "Off-Grid+ v1.2.2 の世界観を、34 秒で。",
         vid_title: "撮影のゴールデンアワー、海辺のリゾート潮汐、国際 MTG の Sweet Spot まで。",
         vid_desc: "色温度太陽弧と -15分時計アラーム、プーケットなど 27 リゾートの 3D フリップ潮汐計、複数都市の通話 Sweet Spot がエメラルドに浮かぶ 24h スクラバー、3D ウォッチパスポートと Dynamic Island まで 34 秒に凝縮しました。",
         vc_1: "0:00 Golden Hour & 月齢", vc_2: "0:04 リゾート潮汐 (27)", vc_3: "0:09 MTG Sweet Spot", vc_4: "0:13 3D パスポート & Island", vc_5: "0:22 自動接続 & ウィジェット",
         vid_dl: "34秒ムービーを保存 →",
-        gal_eyebrow: "実機スクリーンショット（iOS v1.2.1 · 全8枚）", gal_hint: "各画面をタップすると拡大表示されます",
+        gal_eyebrow: "実機スクリーンショット（iOS v1.2.2 · 全8枚）", gal_hint: "各画面をタップすると拡大表示されます",
         sc_1: "Dynamic Island", sc_2: "Golden & Blue Hour", sc_3: "3D 潮汐 & 27 リゾート", sc_4: "通話の Sweet Spot", sc_5: "3D パスポート", sc_6: "1:1 文字盤ウィジェット", sc_7: "音声 & AI", sc_8: "フュメ & 安心設計",
         obs_label: "02 · NEW IN v1.2.1 — MARÉOGRAPHE 27 リゾート & WORLD TIME OBSERVATORY",
         obs_title: "世界の海辺の潮汐と光、そして世界の時間を — 完全オフラインで読み解く。",
@@ -2062,19 +2164,27 @@
         obs2_d: "Off-Grid の登録都市だけでは賄えない世界 27 リゾート（4 地域）を独立収録。時計の都市を変えずに選べ、Auto なら許可済み端末で最寄り海岸へ自動フィットします。",
         obs3_sub: "GOLDEN HOUR & 1:1 ウィジェット", obs3_t: "-15分時計アラーム & 段差シリンジ針",
         obs3_d: "色温度グラデーション太陽弧から撮影 15 分前に Alarm 2＋Dynamic Island を予約。iOS ウィジェットも実機 1:1 の段差シリンジ針へ統一しました。",
-        pp_label: "03 · WATCH PASSPORT & QUIET COMPANION",
-        pp_title: "時計と巡った旅を 3D 地球儀に刻み、開くだけで静かに寄り添う。",
-        pp_lead: "新しい街に降り立ってホーム都市を切り替えるたび、航路と距離、そしてその夜に浮かんでいた月まで 10 年ぶんオフラインで静かに記録。日常の接続や精度の見守りも、気配を感じさせない自然さに整えました。",
+        pp_label: "03 · NEW IN v1.2.2 — ウォッチパスポート & 永続バックアップ",
+        pp_title: "10 年分の旅を 3D 地球儀に刻み、再インストールや機種変更を越えて残す。",
+        pp_lead: "時計のホーム都市を切り替えるたび、航路・距離・その夜の月齢まで静かに記録。v1.2.2 ではご自身の iCloud / Google アカウントへの自動バックアップ（旅の記録のみ・API キー等は完全対象外）と、iOS ⇄ Android を越えて移行できる「バックアップ保存／復元」に対応しました。",
         pp_card1_k: "3D ウォッチパスポート · 10 年残る旅のアーカイブ",
         pp_card1_t: "巡った都市と月を、Fumé と Noir の 2 つの装いで",
-        pp_card1_d: "下のボタンで仕上げを切り替えられます。最大 2,000 旅を完全オフラインの 3D 地球儀に刻み、Fumé / Noir の 3× 高解像度カードとして大切な記憶を手元に残せます。",
+        pp_card1_d: "下の仕上げ切替や v1.2.2 のバックアップ操作を試してみてください。最大 2,000 旅を 3D 地球儀に刻み、ご自身の iCloud / Google で自動保護しながら Fumé / Noir の 3× 高解像度カードとして共有できます。",
         pp_stat_dist: "総移動距離", pp_stat_cities: "訪問都市", pp_stat_orbit: "地球周回",
-        pp_l_note: "実際の時計での都市切替だけを自動記録（10分以内の誤操作アンドゥ付き）。地図サーバーへの通信も位置追跡も一切ありません。",
+        pp_btn_save: "バックアップ保存", pp_btn_restore: "バックアップ復元",
+        pp_vault_caption: "iCloud / Google 自動バックアップ対応（旅の記録のみ・APIキー等は対象外）",
+        pp_l_note: "v1.2.2 では未接続からの都市保存でも確実に旅を記録（10分以内の誤操作アンドゥ付き）。地図サーバー不要で、既存の旅を消さずに重複排除マージ復元できます。",
         pp_card2_k: "静かなコンパニオン · 気配を消した日常の心地よさ",
-        pp_card2_t: "着陸時の時差提案、開くだけの自動接続、私設天文台ログ",
-        pp_card2_d: "必要な瞬間だけ静かに手を差し伸べる設計。新しい街への着陸、アプリを開いた瞬間の再接続、30 日間の精度とバッテリー残存日数を穏やかに見守ります。",
-        pp_tab_arrival: "着陸時の時差提案", pp_tab_connect: "開くだけの自動接続", pp_tab_chrono: "天文台ログ",
-        pp_r_note: "精度ログも着陸通知もすべて端末内完結。待機中のバッテリー消費はゼロです。",
+        pp_card2_t: "永続バックアップ、着陸時の時差提案、自動接続、天文台ログ",
+        pp_card2_d: "必要な瞬間だけ静かに手を差し伸べる設計。10 年分の旅の記録の安全な保護から、新しい街への着陸、開くだけの再接続、30 日間の精度とバッテリー残存日数まで穏やかに見守ります。",
+        pp_tab_backup: "永続バックアップ (v1.2.2)", pp_tab_arrival: "着陸時の時差提案", pp_tab_connect: "開くだけの自動接続", pp_tab_chrono: "天文台ログ",
+        pp_r_note: "開発者サーバーはゼロ。精度ログ・着陸通知・秘密鍵はすべて端末内完結で、待機中の電池消費もゼロです。",
+        pp1_sub: "iOS iCloud · Android Google", pp1_t: "再インストールや機種変更でも自動で復元",
+        pp1_d: "アプリを入れ直しても、新しい端末へ買い替えても、ご自身の iCloud（iOS）や選択的 Google バックアップ（Android）から旅の記録だけが自動で蘇ります。",
+        pp2_sub: "端末間移行 · iOS ⇄ ANDROID", pp2_t: "バックアップ保存 & 重複排除マージ復元",
+        pp2_d: "いつでも「ファイル」やドライブへ手元保存が可能。復元時は既存の旅を消さずに重複だけ自動で除いて統合するため、iPhone ⇄ Android 間の移行も安心です。",
+        pp3_sub: "プライバシー境界 · 開発者サーバーゼロ", pp3_t: "守るのは旅の記録だけ。API キー等は一切外へ出さない",
+        pp3_d: "iOS / Android 双方でバックアップ対象を Watch Passport の旅の記録だけに厳格限定。AI の API キー・m1_user_id・位置情報は明示的に完全除外しています。",
         cel_label: "04 · CELESTIAL POETICS", cel_title: "月齢で表情を変える月と、季節の 6 星座。",
         cel_lead: "ジュネーブの古典的なムーンフェイズ懐中時計に倣い、GPS も通信も使わずに全 37 都市の空を算出。静かに表情を変えるアンティーク・ムーンフェイスと、その都市・その季節に実際に昇る星座を漆黒の夜空に刻みます。",
         moon_kicker: "アンティーク・ムーンフェイス · 29.53日の朔望周期", moon_title: "月光に彫り出される、4 つの繊細な表情",
@@ -2118,18 +2228,18 @@
         pm2_tag: "いつでも元に戻せる", pm2_t: "公式アプリへいつでもそのまま復帰可能",
         pm2_d: "ロックインは一切ありません。未紐付け時計はゲストモードで即接続でき、公式アプリと使い分けたり元の環境へ戻すことも自由です。",
         pm3_tag: "App Store 審査通過・追跡ゼロ", pm3_t: "完全オフライン。透明なオープンソース",
-        pm3_d: "Apple の App Store 審査を通過済み。アカウント登録もアクセス解析も一切なく、ソースコードはすべて公開されています。",
+        pm3_d: "Apple の App Store 審査を通過済み。アクセス解析も開発者サーバーも一切なく、Watch Passport の自動バックアップもご自身の iCloud / Google に旅の記録だけ保存されます。",
         st1_t: "公式ウォッチアプリを終了", st1_d: "Bluetooth は 1 対 1 接続のため、まずバックグラウンドの公式アプリを閉じます。",
         st2_t: "接続をタップ（デモモードも可）", st2_d: "未紐付け時計はそのまま即接続。実機が手元になくても、仮想デモモードで全機能をお試しいただけます。",
         st3_t: "フュメ・ウィジェットを追加", st3_d: "ホーム／ロック画面へ太陽軌道＆ムーンフェイスを添えて、最初の単発タイマーを体感してください。",
         st_faq: "接続 FAQ・サポートを見る →",
-        c5_label: "08 · DOWNLOAD v1.2.1", c5_title: "iOS・Android ともに、今すぐ無料で。",
-        p_ios_title: "iPhone — App Store (v1.2.1)",
-        p_ios: "経度補正 M2+S2+K1 日潮不等タイド・世界27沿岸リゾート・座標非保存の最寄り海岸 GPS・24時間ワールドタイム天文台・Golden & Blue Hour・3D ウォッチパスポート地球儀・Dynamic Island・実機 1:1 文字盤ウィジェットを備えたネイティブ版。",
+        c5_label: "08 · DOWNLOAD v1.2.2", c5_title: "iOS・Android ともに、今すぐ無料で。",
+        p_ios_title: "iPhone — App Store (v1.2.2)",
+        p_ios: "iCloud 自動バックアップ（旅の記録のみ）＆手動保存/復元を備えた 3D ウォッチパスポート、経度補正 M2+S2+K1 潮汐計（世界 27 リゾート）、24 時間ワールドタイム天文台、Golden & Blue Hour、Dynamic Island、実機 1:1 文字盤ウィジェット対応。",
         p_ios_btn: " App Store で入手 →",
-        p_and_title: "Android — Release APK (v1.2.1 · 実機検証済)",
-        p_and: "Android 実機で動作検証済みのネイティブ版。M2+S2+K1 日潮不等タイド・世界27沿岸リゾート・24時間タイムスクラバー・Golden & Blue Hour・3D ウォッチパスポート地球儀・サイレント自動接続・全37都市 GMT に対応。",
-        p_and_btn: "v1.2.1 APK をダウンロード →",
+        p_and_title: "Android — Release APK (v1.2.2 · 実機検証済)",
+        p_and: "Android 実機で動作検証済みのネイティブ版。選択的 Google 自動バックアップ（旅の記録のみ）＆手動保存/復元を備えた 3D ウォッチパスポート、世界 27 リゾート潮汐計、24 時間タイムスクラバー、Golden & Blue Hour、サイレント自動接続、全 37 都市 GMT に対応。",
+        p_and_btn: "v1.2.2 APK をダウンロード →",
         don_line: "<strong>完全無料・ドネーションウェア。</strong>サブスクリプションも広告もありません。気に入っていただけたら iPhone アプリ内の任意 Tip Jar や GitHub Sponsors で開発を応援していただけます（Android 版は完全非課金）。",
         don_sponsor: "♥ GitHub Sponsors で応援", don_star: "★ GitHub リポジトリ",
         dev_summary: "開発者・技術レビュー向け：アーキテクチャ図解・セルフホスト Web 版・ソースコード",
@@ -2389,7 +2499,34 @@
     // Chapter 3 Interactive Watch Passport & Quiet Companion
     let ppFinish = "fume";
     let ppUnit = "km";
-    let ppCompTab = "arrival";
+    let ppCompTab = "backup";
+    let ppVaultMode = null;
+
+    function previewPassportVault(mode) {
+      ppVaultMode = mode;
+      document.getElementById("ppVaultSaveBtn")?.classList.toggle("active", mode === "save");
+      document.getElementById("ppVaultRestoreBtn")?.classList.toggle("active", mode === "restore");
+      renderPassportVaultToast();
+    }
+
+    function renderPassportVaultToast() {
+      const el = document.getElementById("ppVaultToast");
+      if (!el) return;
+      if (!ppVaultMode) {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      if (ppVaultMode === "save") {
+        el.textContent = lang === "ja"
+          ? "✓ バックアップファイルを保存 — iPhone・Android どちらでも復元できます"
+          : "✓ Backup file saved — portable across both iPhone and Android";
+      } else {
+        el.textContent = lang === "ja"
+          ? "✓ 既存の旅を消さずに重複排除マージ復元完了（最大 2,000 件保持）"
+          : "✓ Merged cleanly without duplicates — existing journeys stay intact";
+      }
+    }
 
     function setPassportFinish(f) {
       ppFinish = f;
@@ -2436,6 +2573,58 @@
     }
 
     const COMPANION_TABS = {
+      backup: {
+        en: {
+          kicker: "NEW IN v1.2.2 · STRICT PRIVACY BOUNDARY",
+          title: "Your Trips Stay Forever. Your Secrets Never Leave.",
+          desc: "Automatic OS backup preserves only your Watch Passport journeys inside your own Apple or Google account—explicitly excluding AI API keys, m1_user_id, and location data.",
+          visual: `<div class="pp-boundary-grid">
+            <div class="pp-boundary-col included">
+              <span class="pp-boundary-tag">✓ AUTO-BACKED UP (TRIPS ONLY)</span>
+              <div class="pp-boundary-list">
+                <strong>Watch Passport Archive</strong><br/>
+                • iOS: Your iCloud account<br/>
+                • Android: Selective Google Backup<br/>
+                • Portable Save / Merge-Restore
+              </div>
+            </div>
+            <div class="pp-boundary-col excluded">
+              <span class="pp-boundary-tag">✕ NEVER BACKED UP</span>
+              <div class="pp-boundary-list">
+                <strong>Strictly On-Device Only</strong><br/>
+                • Optional AI API Keys (Keychain/Keystore)<br/>
+                • Watch m1_user_id &amp; settings<br/>
+                • Zero coordinates · Zero dev servers
+              </div>
+            </div>
+          </div>`
+        },
+        ja: {
+          kicker: "NEW IN v1.2.2 · 厳格なプライバシー境界",
+          title: "旅の記録は 10 年先まで残し、秘密鍵は一歩も外へ出さない。",
+          desc: "自動バックアップの対象はご自身の Apple / Google アカウント内の「Watch Passport の旅の記録」だけに限定。AI の API キー・m1_user_id・位置情報は明示的に完全除外しています。",
+          visual: `<div class="pp-boundary-grid">
+            <div class="pp-boundary-col included">
+              <span class="pp-boundary-tag">✓ 自動バックアップ（旅の記録のみ）</span>
+              <div class="pp-boundary-list">
+                <strong>Watch Passport 旅のアーカイブ</strong><br/>
+                • iOS：ご自身の iCloud 領域<br/>
+                • Android：選択的 Google バックアップ<br/>
+                • 手動バックアップ保存 / 重複排除復元
+              </div>
+            </div>
+            <div class="pp-boundary-col excluded">
+              <span class="pp-boundary-tag">✕ バックアップ完全対象外</span>
+              <div class="pp-boundary-list">
+                <strong>端末内のみに厳重隔離</strong><br/>
+                • 任意の AI API キー（Keychain / Keystore）<br/>
+                • 時計の m1_user_id・各種設定<br/>
+                • 位置情報・開発者サーバーは一切なし
+              </div>
+            </div>
+          </div>`
+        }
+      },
       arrival: {
         en: {
           kicker: "FLIGHT ARRIVAL · ZERO GPS TRACKING",
@@ -2562,6 +2751,7 @@
       renderObsPlace();
       updateObsScrubber(obsScrubMins);
       renderPassportCard();
+      renderPassportVaultToast();
       selectCompanionTab(ppCompTab);
       const sh = document.getElementById("selfHostLink");
       if (sh) {
